@@ -413,16 +413,29 @@ const MAINTENANCE_KEY = 'maintenance:last'
 const MAINTENANCE_INTERVAL = 24 * 3600_000
 
 async function maybeDailyMaintenance(db: ReturnType<typeof createDb>): Promise<void> {
+  // Best-effort: never break a user request, but never advance the marker or
+  // hide a failure silently either — the old blanket catch let purge bugs go
+  // unnoticed for months while `maintenance:last` kept reporting success.
   try {
     const [row] = await db.select().from(settingsTable).where(eq(settingsTable.key, MAINTENANCE_KEY))
     const last = row ? Number(row.value) || 0 : 0
     if (Date.now() - last < MAINTENANCE_INTERVAL) return
-    await purgeExpiredTrash(db)
-    await purgeOldAuditLog()
+
+    let failed = false
+    try { await purgeExpiredTrash(db) }
+    catch (e) { failed = true; console.error('[maintenance] purgeExpiredTrash failed', e) }
+    try { await purgeOldAuditLog() }
+    catch (e) { failed = true; console.error('[maintenance] purgeOldAuditLog failed', e) }
+
+    // Only mark the day as done when both purges succeeded. Otherwise retry
+    // on the next request instead of waiting another 24 hours.
+    if (failed) return
     const now = String(Date.now())
     await db.insert(settingsTable).values({ key: MAINTENANCE_KEY, value: now })
       .onConflictDoUpdate({ target: settingsTable.key, set: { value: now } })
-  } catch { /* maintenance is best-effort — never break user requests */ }
+  } catch (e) {
+    console.error('[maintenance] failed', e)
+  }
 }
 
 // ----------------------------------------------------------------------------
