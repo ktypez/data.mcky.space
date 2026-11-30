@@ -40,7 +40,7 @@
                 border-color var(--dur) var(--ease-out),
                 box-shadow var(--dur) var(--ease-out);
   }
-  .chip:hover { transform: translateY(-1px); color: var(--ink); border-color: var(--line-2); }
+  .chip:hover { transform: translateY(-2px); color: var(--ink); border-color: var(--line-2); box-shadow: var(--shadow-sm); }
   .chip:active { transform: scale(.96); }
   .chip .ic { font-size: 1em; line-height: 1; }
   .chip .c {

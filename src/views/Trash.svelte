@@ -193,7 +193,8 @@
 <style>
   .page { padding-top: 22px; padding-bottom: 56px; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line-2); }
-  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-2xs); font-weight: 700; color: var(--pri); letter-spacing: .08em; text-transform: uppercase; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; color: var(--ink-2); letter-spacing: .13em; text-transform: uppercase; }
+  .eyebrow::after { content: ''; width: 40px; height: 2px; background: linear-gradient(90deg, var(--line-2), transparent); }
   h1 { margin: 4px 0 2px; font-size: var(--fs-3xl); }
   .head p { margin: 0; font-size: var(--fs-sm); }
   .count { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; color: var(--pri); white-space: nowrap; }

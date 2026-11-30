@@ -33,9 +33,10 @@
     align-items: center;
     gap: 10px;
     padding: 12px 18px 12px 14px;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-lg);
     background: var(--paper-2);
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
+    border-left: 6px solid var(--pri);
     box-shadow: var(--shadow-pop-lg);
     color: var(--ink);
     font-weight: 600;
@@ -43,6 +44,10 @@
     animation: toastIn 0.42s var(--ease-spring);
     max-width: min(92vw, 420px);
   }
+  .toast.tone-ok  { border-left-color: hsl(150 55% 62%); }
+  .toast.tone-acc { border-left-color: var(--acc); }
+  .toast.tone-warn { border-left-color: hsl(32 80% 68%); }
+  .toast.tone-info { border-left-color: hsl(212 70% 70%); }
   .toast .ic {
     display: inline-grid; place-items: center;
     width: 28px; height: 28px; border-radius: var(--r-pill);

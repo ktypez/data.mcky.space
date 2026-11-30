@@ -233,7 +233,8 @@
   .close:active { transform: scale(.9); }
 
   .head { flex: none; padding: 24px 22px 14px; border-bottom: 1px solid var(--line); }
-  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--pri); text-transform: uppercase; letter-spacing: .08em; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .13em; }
+  .eyebrow::after { content: ''; width: 40px; height: 2px; background: linear-gradient(90deg, var(--line-2), transparent); }
   .head h1 { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; margin-top: 4px; }
   .body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 30px; }
   .form { display: flex; flex-direction: column; gap: 18px; }

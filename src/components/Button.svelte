@@ -89,9 +89,11 @@
   .full { width: 100%; }
 
   /* tones + variants */
-  .v-solid.t-pri  { background: var(--pri-fill); color: var(--pri-ink); box-shadow: 0 6px 16px hsl(var(--hue-pri) 60% 78% / .45); }
-  .v-solid.t-acc  { background: var(--acc-fill); color: var(--acc-ink); box-shadow: 0 6px 16px hsl(var(--hue-acc) 70% 82% / .45); }
+  .v-solid.t-pri  { background: var(--pri-fill); color: var(--pri-ink); box-shadow: 0 8px 20px var(--glow-pri), var(--inset); }
+  .v-solid.t-acc  { background: var(--acc-fill); color: var(--acc-ink); box-shadow: 0 8px 20px var(--glow-acc), var(--inset); }
   .v-solid.t-default { background: var(--ink); color: var(--paper); }
+  .v-solid.t-pri:hover  { transform: translateY(-3px); box-shadow: 0 14px 28px var(--glow-pri), var(--inset); }
+  .v-solid.t-acc:hover  { transform: translateY(-3px); box-shadow: 0 14px 28px var(--glow-acc), var(--inset); }
 
   .v-soft.t-pri  { background: var(--pri-soft); color: var(--pri); }
   .v-soft.t-acc  { background: var(--acc-soft); color: var(--acc); }

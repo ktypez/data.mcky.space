@@ -69,7 +69,7 @@
   }
   .word { display: flex; flex-direction: column; line-height: 1; text-align: left; }
   .word b { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
-  .word small { font-size: 9px; color: var(--ink-3); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .word small { font-family: var(--font-mono); font-size: 9px; color: var(--ink-3); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 
   .nav { display: flex; gap: 3px; background: var(--paper-3); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px; }
   .nav-btn {

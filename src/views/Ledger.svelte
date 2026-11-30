@@ -119,10 +119,11 @@
     gap: 16px; padding-bottom: 16px; border-bottom: 2px solid var(--line-2);
   }
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: var(--fs-xs); font-weight: 700; color: var(--pri);
-    text-transform: uppercase; letter-spacing: .08em;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; color: var(--ink-2);
+    text-transform: uppercase; letter-spacing: .13em;
   }
+  .eyebrow::after { content: ''; width: 40px; height: 2px; background: linear-gradient(90deg, var(--line-2), transparent); }
   .head h1 {
     font-family: var(--font-display); font-size: var(--fs-2xl);
     font-weight: 700; margin-top: 4px; letter-spacing: -0.01em;
@@ -154,10 +155,11 @@
     background: var(--paper-2); color: var(--ink-2); box-shadow: var(--shadow-pop);
     transition: transform var(--dur-fast) var(--ease-spring), background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
   }
-  .fab:hover { transform: translateY(-2px) scale(1.04); }
+  .fab:hover { transform: translateY(-4px) scale(1.04); box-shadow: var(--shadow-pop-lg); animation: fabSquish .42s var(--ease-spring); }
   .fab:active { transform: scale(.9); }
-  .fab.filter.on { background: var(--pri); color: var(--pri-ink); }
-  .fab.add { background: var(--pri-fill); color: var(--pri-ink); }
+  .fab.filter.on { background: var(--pri); color: var(--pri-ink); box-shadow: 0 10px 26px var(--glow-pri), var(--inset); }
+  .fab.add { background: var(--pri-fill); color: var(--pri-ink); box-shadow: 0 10px 26px var(--glow-pri), var(--inset); }
+  @keyframes fabSquish { 0%, 100% { transform: translateY(-4px) scale(1); } 50% { transform: translateY(-4px) scale(1.03, .96); } }
   .filter-panel {
     display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px;
     max-width: min(440px, calc(100vw - 44px)); padding: 12px;
@@ -169,10 +171,11 @@
 
   .list {
     margin-top: 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
+    border: 2px solid var(--line);
+    border-radius: var(--r-lg);
     overflow: hidden;
     background: var(--paper-2);
+    box-shadow: var(--shadow-md);
   }
   .lhead {
     display: grid;
@@ -180,9 +183,10 @@
     gap: 14px;
     padding: 9px 16px;
     background: var(--paper-3);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    font-family: var(--font-mono);
     font-size: var(--fs-2xs); font-weight: 700; color: var(--ink-3);
-    text-transform: uppercase; letter-spacing: .06em;
+    text-transform: uppercase; letter-spacing: .13em;
   }
   .lhead .r { text-align: right; }
 

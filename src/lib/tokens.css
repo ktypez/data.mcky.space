@@ -6,7 +6,7 @@
      are driven at runtime from Settings (see lib/settings.js).
    ===================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@500;600&family=Prompt:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=JetBrains+Mono:wght@500;700&family=Mali:wght@500;600&family=Prompt:wght@300;400;500;600;700&display=swap');
 
 /* ---------- 1. Primitives ---------- */
 :root {
@@ -42,6 +42,8 @@
   --font-sans: "Itim", "Prompt", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
   --font-display: "Itim", "Prompt", ui-sans-serif, system-ui, "Noto Sans Thai", sans-serif;
   --font-fun: "Mali", "Itim", cursive;
+  /* mono labels — same quiet, technical voice as the attendance terminal */
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --fs-2xs: 11px;
   --fs-xs: 12px;
@@ -136,26 +138,47 @@
 /* ---------- 9. Elevation (driven by Settings → --elev, 0…2) ---------- */
 :root {
   --elev: 1;
+  /* soft, diffuse mochi shadows + a 2px inner highlight — no hard offset */
+  --inset: inset 0 2px 0 rgb(255 255 255 / calc(.7 * (1 - var(--elev) * .35)));
   --shadow-sm:
-    0 1px 2px rgb(var(--shadow-rgb) / calc(.06 * var(--elev))),
-    0 1px 3px rgb(var(--shadow-rgb) / calc(.05 * var(--elev)));
+    0 calc(3px * var(--elev)) calc(12px * var(--elev)) rgb(var(--shadow-rgb) / calc(.10 * var(--elev))),
+    var(--inset);
   --shadow-md:
-    0 calc(6px * var(--elev)) calc(18px * var(--elev)) rgb(var(--shadow-rgb) / calc(.10 * var(--elev))),
-    0 calc(2px * var(--elev)) calc(5px * var(--elev)) rgb(var(--shadow-rgb) / calc(.06 * var(--elev)));
+    0 calc(10px * var(--elev)) calc(28px * var(--elev)) rgb(var(--shadow-rgb) / calc(.14 * var(--elev))),
+    0 calc(2px * var(--elev)) calc(8px * var(--elev)) rgb(var(--shadow-rgb) / calc(.08 * var(--elev))),
+    var(--inset);
   --shadow-lg:
-    0 calc(22px * var(--elev)) calc(54px * var(--elev)) rgb(var(--shadow-rgb) / calc(.16 * var(--elev))),
-    0 calc(8px * var(--elev)) calc(18px * var(--elev)) rgb(var(--shadow-rgb) / calc(.10 * var(--elev)));
-  /* pastel "sticker" pop: solid offset + soft shadow */
-  --shadow-pop: 0 calc(4px * var(--elev)) 0 var(--line-2), var(--shadow-md);
-  --shadow-pop-lg: 0 calc(7px * var(--elev)) 0 var(--line-2), var(--shadow-lg);
+    0 calc(20px * var(--elev)) calc(44px * var(--elev)) rgb(var(--shadow-rgb) / calc(.22 * var(--elev))),
+    0 calc(6px * var(--elev)) calc(16px * var(--elev)) rgb(var(--shadow-rgb) / calc(.12 * var(--elev))),
+    var(--inset);
+  /* pillowy pop: soft glow instead of a hard sticker edge */
+  --shadow-pop: 0 calc(8px * var(--elev)) calc(22px * var(--elev)) rgb(var(--shadow-rgb) / calc(.18 * var(--elev))), var(--inset);
+  --shadow-pop-lg: 0 calc(14px * var(--elev)) calc(34px * var(--elev)) rgb(var(--shadow-rgb) / calc(.24 * var(--elev))), var(--inset);
+  /* pastel accent glow used on active CTA / focus */
+  --glow-pri: hsl(var(--hue-pri) 70% 82% / .55);
+  --glow-acc: hsl(var(--hue-acc) 80% 84% / .55);
 }
 
 /* ---------- 10. Decorative texture (toggle via data-texture) ---------- */
 :root {
   --paper-dot: radial-gradient(circle at center, var(--line) 1px, transparent 1.5px);
+  /* soft radial wash + drifting mochi blobs, tinted by the active palette */
+  --mochi-wash:
+    radial-gradient(900px 620px at 6% -8%, hsl(var(--hue-acc) 80% 90% / .75) 0%, transparent 60%),
+    radial-gradient(820px 620px at 102% 4%, hsl(var(--hue-pri) 70% 88% / .65) 0%, transparent 58%),
+    radial-gradient(760px 720px at 50% 112%, hsl(var(--hue-sec) 60% 88% / .6) 0%, transparent 60%);
+  --mochi-blob-a: radial-gradient(circle at 35% 30%, hsl(var(--hue-acc) 85% 86%), hsl(var(--hue-acc) 70% 78%));
+  --mochi-blob-b: radial-gradient(circle at 35% 30%, hsl(var(--hue-pri) 70% 86%), hsl(var(--hue-pri) 55% 78%));
   --ring: 0 0 0 3px var(--paper-2), 0 0 0 5px var(--pri);
 }
-[data-texture="off"] { --paper-dot: none; }
+[data-texture="off"] { --paper-dot: none; --mochi-wash: none; }
+[data-texture="off"] body::before,
+[data-texture="off"] body::after { display: none; }
+
+@keyframes mochiFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8px, -20px) scale(1.04); }
+}
 
 /* =====================================================================
    BASE RESET + GLOBAL
@@ -168,15 +191,35 @@ body {
   font-size: var(--fs-md);
   line-height: 1.5;
   color: var(--ink);
-  background: var(--paper);
-  background-image: var(--paper-dot);
-  background-size: 22px 22px;
-  background-position: -1px -1px;
+  background-color: var(--paper);
+  background-image: var(--mochi-wash), var(--paper-dot);
+  background-size: auto, 22px 22px;
+  background-position: center, -1px -1px;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
   transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
 }
+/* two soft mochi blobs drift behind the UI (hidden in dark, reduced-motion aware) */
+body::before, body::after {
+  content: ''; position: fixed; z-index: 0; pointer-events: none;
+  border-radius: 50%; filter: blur(2px);
+  animation: mochiFloat 8s ease-in-out infinite;
+}
+body::before {
+  width: 180px; height: 180px; top: 6%; left: -44px;
+  background: var(--mochi-blob-a); opacity: .5;
+}
+body::after {
+  width: 150px; height: 150px; top: 14%; right: -34px;
+  background: var(--mochi-blob-b); opacity: .45; animation-delay: 2.5s;
+}
+[data-theme="dark"] body::before, [data-theme="dark"] body::after { opacity: .16; }
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
+#app { position: relative; z-index: 1; }
 h1, h2, h3, h4, p { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }

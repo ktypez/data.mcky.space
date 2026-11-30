@@ -139,7 +139,8 @@
   .page { padding-top: 22px; padding-bottom: 60px; }
   .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid var(--line-2); }
   .head-actions { display: flex; gap: 8px; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--pri); text-transform: uppercase; letter-spacing: .08em; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .13em; }
+  .eyebrow::after { content: ''; width: 40px; height: 2px; background: linear-gradient(90deg, var(--line-2), transparent); }
   .head h1 { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; margin-top: 4px; }
   .block { margin-top: 26px; }
   .block-title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
