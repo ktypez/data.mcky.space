@@ -286,8 +286,8 @@
 
   .section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
   .section h3 {
-    margin: 0 0 12px; font-size: var(--fs-2xs); font-weight: 700;
-    text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3);
+    margin: 0 0 12px; font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3);
   }
   .meta { display: grid; grid-template-columns: 1fr; gap: 12px 18px; margin: 0; }
   .meta div { display: grid; grid-template-columns: 118px 1fr; gap: 10px; align-items: start; }

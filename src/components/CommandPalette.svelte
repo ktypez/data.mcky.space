@@ -138,7 +138,7 @@
   .head input::placeholder { color: var(--ink-3); }
   .list { max-height: 54vh; overflow-y: auto; padding: 10px; }
   .group-label {
-    font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.08em;
+    font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.13em;
     text-transform: uppercase; color: var(--ink-3);
     padding: 10px 12px 6px;
   }

@@ -74,6 +74,7 @@
     background: var(--paper-2);
     border-bottom: 1px solid var(--line);
     cursor: pointer;
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .5);
     transition: background-color var(--dur-fast) var(--ease-out);
   }
   .row:last-of-type { border-bottom: none; }
