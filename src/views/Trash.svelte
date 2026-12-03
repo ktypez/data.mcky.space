@@ -4,6 +4,7 @@
   import { loadClients } from '../lib/data.js';
   import { fetchTrash, trashAction } from '../lib/write.js';
   import { fmtDateTime } from '../lib/format.js';
+  import { shopValues, personValues, joinNames } from '../lib/names.js';
   import { toast, burstAt } from '../lib/effects.js';
   import { setView } from '../lib/ui.js';
   import Icon from '../components/Icon.svelte';
@@ -14,8 +15,8 @@
 
   const TTL_DAYS = 30;
   const daysLeft = (at) => Math.max(0, TTL_DAYS - Math.floor((Date.now() - Number(at || 0)) / 86_400_000));
-  const displayName = (c) => (c.shopNames?.[0] || c.name?.[0] || c.id || 'ไม่มีชื่อ');
-  const customer = (c) => c.names?.[0] || '';
+  const displayName = (c) => joinNames(shopValues(c)) || c.id || 'ไม่มีชื่อ';
+  const customer = (c) => joinNames(personValues(c));
   const photo = (c) => c.images?.[0] || null;
 
   let items = [];

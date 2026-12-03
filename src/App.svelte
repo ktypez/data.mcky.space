@@ -3,6 +3,7 @@
   import { view, cmdOpen, selected, editing, setView, toggleCmd, closeCmd, openRecord, closeRecord, openEditor } from './lib/ui.js';
   import { toggleTheme, cyclePalette } from './lib/theme.js';
   import { clients } from './lib/data.js';
+  import { shopValues, personValues, joinNames } from './lib/names.js';
   import { auth } from './lib/auth.js';
 
   import TopBar from './components/TopBar.svelte';
@@ -28,10 +29,10 @@
     { id: 'cycle-pal', label: 'เปลี่ยนธีมสีถัดไป', icon: 'palette', group: 'ธีม', hint: ['P'], run: () => cyclePalette() },
     ...recents.map(c => ({
       id: 'c-' + c.id,
-      label: c.name,
+      label: joinNames(shopValues(c)) || c.name,
       icon: 'book',
       group: 'ลูกค้า (ล่าสุด)',
-      keywords: c.customer || '',
+      keywords: [...shopValues(c), ...personValues(c)].join(' '),
       run: () => { setView('ledger'); openRecord(c); }
     }))
   ];
