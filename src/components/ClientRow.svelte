@@ -2,6 +2,7 @@
   import { createEventDispatcher } from 'svelte';
   import { toast, burstAt } from '../lib/effects.js';
   import { fmtDate, clientClip, copyText, branchValue } from '../lib/format.js';
+  import { shopValues, personValues, joinNames } from '../lib/names.js';
   import Monogram from './Monogram.svelte';
   import Badge from './Badge.svelte';
   import Icon from './Icon.svelte';
@@ -12,6 +13,8 @@
 
   $: photo = client.photos && client.photos[0];
   $: branch = branchValue(client.branch);
+  $: shops = joinNames(shopValues(client));
+  $: customers = joinNames(personValues(client));
 
   async function copyCustomer(e) {
     e.stopPropagation();
@@ -38,8 +41,8 @@
   </span>
 
   <span class="who">
-    <span class="name">{client.name}</span>
-    <span class="sub">{client.customer}</span>
+    <span class="name" title={shops}>{shops}</span>
+    {#if customers}<span class="sub" title={customers}>{customers}</span>{/if}
     {#if branch}<span class="branch" title={`สาขา · ${branch}`}>สาขา · {branch}</span>{/if}
   </span>
 

@@ -3,6 +3,7 @@
   import { boom, toast, burstAt } from '../lib/effects.js';
   import { fmtDateFull, fmtDateTime, copyText, clientClip } from '../lib/format.js';
   import { PAYMENT } from '../lib/data.js';
+  import { shopValues, personValues, joinNames, toNameArray } from '../lib/names.js';
   import { auth } from '../lib/auth.js';
   import { openEditor } from '../lib/ui.js';
   import { deleteClient } from '../lib/write.js';
@@ -28,6 +29,10 @@
   let deleting = false;
 
   $: photos = Array.isArray(client.photos) ? client.photos : [];
+  $: shopList = toNameArray(client.shopNames ?? client.shopName);
+  $: nameList = toNameArray(client.names ?? client.name);
+  $: shops = joinNames(shopValues(client));
+  $: customers = joinNames(personValues(client));
   $: if (client && client.id !== lastId) { lastId = client.id; photoIndex = 0; imgOk = true; }
   $: photo = photos[photoIndex];
   $: pay = client.payment ? PAYMENT[client.payment] : null;
@@ -104,9 +109,9 @@
 
     <div class="media" on:pointerdown={onDown} on:pointerup={onUp} role="presentation">
       {#if photo && imgOk}
-        <img src={photo} alt={client.name} on:error={() => (imgOk = false)} />
+        <img src={photo} alt={shops} on:error={() => (imgOk = false)} />
       {:else}
-        <div class="mono-fill"><Monogram name={client.name} size={96} /></div>
+        <div class="mono-fill"><Monogram name={shops || client.name} size={96} /></div>
       {/if}
       {#if photos.length > 1}
         <button class="slide prev" on:click|stopPropagation={(e) => step(-1, e)} aria-label="รูปก่อนหน้า"><Icon name="chevron-right" size={20} /></button>
@@ -123,8 +128,8 @@
         <Badge tone="default">#{client.id.slice(0, 8)}</Badge>
       </div>
 
-      <h2 class="title">{client.name}</h2>
-      {#if client.customer}<p class="subtitle">ลูกค้า · {client.customer}</p>{/if}
+      <h2 class="title">{shops}</h2>
+      {#if customers}<p class="subtitle">ลูกค้า · {customers}</p>{/if}
       {#if client.branch}<p class="subtitle">สาขา · {client.branch}</p>{/if}
 
       <div class="section">
@@ -133,7 +138,8 @@
           <div><dt>ที่อยู่</dt><dd>{client.address || '—'}</dd></div>
           <div><dt>สร้างเมื่อ</dt><dd>{fmtDateTime(client.createdAt)}</dd></div>
           <div><dt>อัปเดตล่าสุด</dt><dd>{fmtDateTime(client.updatedTs)}</dd></div>
-          <div><dt>ลูกค้า</dt><dd>{client.customer || '—'}</dd></div>
+          <div><dt>ชื่อร้าน</dt><dd>{joinNames(shopList) || '—'}</dd></div>
+          <div><dt>ลูกค้า</dt><dd>{joinNames(nameList) || '—'}</dd></div>
           {#if client.branch}<div><dt>สาขา</dt><dd>{client.branch}</dd></div>{/if}
           <div><dt>การชำระ</dt><dd>{pay ? pay.label : 'เก็บเงิน'}</dd></div>
           <div><dt>รหัส</dt><dd class="mono-id">{client.id}</dd></div>
@@ -193,7 +199,7 @@
     <div class="confirm" role="alertdialog" aria-modal="true" aria-label="ลบรายการ">
       <span class="confirm-icon"><Icon name="trash" size={22} /></span>
       <h2>ย้ายไปถังขยะ?</h2>
-      <p>“{client.name}” จะย้ายไปถังขยะ และกู้คืนได้ภายใน 30 วัน</p>
+      <p>“{shops}” จะย้ายไปถังขยะ และกู้คืนได้ภายใน 30 วัน</p>
       <div class="confirm-actions">
         <Button variant="ghost" size="sm" disabled={deleting} on:click={() => (confirmDelete = false)}>ยกเลิก</Button>
         <Button variant="soft" size="sm" icon="trash" disabled={deleting} on:click={softDelete}>{deleting ? 'กำลังลบ…' : 'ย้ายไปถังขยะ'}</Button>
