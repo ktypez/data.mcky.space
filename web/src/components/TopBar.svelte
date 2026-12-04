@@ -2,16 +2,37 @@
   import sunflower from '../assets/sunflower.png'
   import { auth, login, logout } from '../lib/auth.svelte'
   import { prefs, cycleMode } from '../lib/prefs.svelte'
-  import { go } from '../lib/router.svelte'
+  import { go, route } from '../lib/router.svelte'
   import { burstAt } from '../lib/feedback.svelte'
+  import { search, registerSearchBox } from '../lib/search.svelte'
   import Icon from './Icon.svelte'
-  import Kbd from './Kbd.svelte'
+  import SearchInput from './SearchInput.svelte'
 
-  let { onpalette }: { onpalette: () => void } = $props()
+  let box: HTMLInputElement | undefined = $state()
+  let width = $state(1024)
+  $effect(() => registerSearchBox(box))
+
+  const placeholder = $derived(width <= 640 ? 'ค้นหาลูกค้า…' : 'ค้นหาชื่อ ร้าน สาขา หรือโน้ต…')
+
+  // The box always searches the ledger: typing anywhere else jumps there.
+  function oninput(v: string) {
+    if (v && route.page !== 'ledger') go('ledger')
+  }
+  function onkeydown(e: KeyboardEvent) {
+    const el = e.currentTarget as HTMLInputElement
+    if (e.key === 'Escape') {
+      if (search.q) { e.stopPropagation(); search.q = '' } else el.blur()
+    } else if (e.key === 'Enter') {
+      if (route.page !== 'ledger') go('ledger')
+      // touch keyboards: Enter = done, show the results
+      if (matchMedia('(hover: none)').matches) el.blur()
+    }
+  }
   const modeIcon = $derived(prefs.mode === 'auto' ? 'auto' : prefs.mode === 'dark' ? 'moon' : 'sun')
   const modeLabel = $derived(prefs.mode === 'auto' ? 'โหมด: อัตโนมัติ' : prefs.mode === 'dark' ? 'โหมด: มืด' : 'โหมด: สว่าง')
-  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
 </script>
+
+<svelte:window bind:innerWidth={width} />
 
 <header class="top">
   <a class="brand" href="/" onclick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go('ledger') }}>
@@ -19,12 +40,11 @@
     <span class="serif word">DATA Ledger</span>
   </a>
 
+  <div class="find" role="search">
+    <SearchInput compact bind:value={search.q} bind:input={box} {placeholder} label="ค้นหาลูกค้า" hint={['/']} {oninput} {onkeydown} />
+  </div>
+
   <div class="actions">
-    <button class="cmd" onclick={onpalette} aria-label="เปิดคำสั่งด่วน">
-      <Icon name="search" size={15} />
-      <span class="cmd-text">ค้นหา / คำสั่ง</span>
-      <Kbd keys={[isMac ? '⌘' : 'Ctrl', 'K']} />
-    </button>
 
     <button class="icon-btn tap" onclick={(e) => { burstAt(e, { size: 36 }); cycleMode() }} aria-label={modeLabel} title={modeLabel}>
       <Icon name={modeIcon} size={17} />
@@ -54,22 +74,12 @@
     backdrop-filter: saturate(1.4) blur(10px);
     -webkit-backdrop-filter: saturate(1.4) blur(10px);
   }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; color: var(--ink); }
+  .find { flex: 1; min-width: 0; max-width: 480px; margin-inline: auto; }
   .word { font-size: 26px; line-height: 1; letter-spacing: -0.015em; }
   .mini-mark { display: none; height: 30px; width: auto; image-rendering: pixelated; }
 
-  .actions { display: flex; align-items: center; gap: 8px; }
-  .cmd {
-    display: inline-flex; align-items: center; gap: 9px;
-    height: 36px; padding: 0 8px 0 13px;
-    border: 1px solid var(--line); border-radius: var(--r-pill);
-    background: var(--btn-face); color: var(--ink-3);
-    font-size: var(--fs-xs);
-    box-shadow: var(--btn-raised);
-    transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
-  }
-  .cmd:hover { border-color: var(--line-2); color: var(--ink); box-shadow: var(--btn-raised-hover); }
-  .cmd:active { transform: scale(.97); box-shadow: var(--btn-press-soft); }
+  .actions { display: flex; align-items: center; gap: 8px; flex: none; }
   .icon-btn {
     width: 36px; height: 36px; display: grid; place-items: center;
     border-radius: 50%; color: var(--ink-2);
@@ -97,9 +107,9 @@
     .mini-mark { display: block; }
   }
   @media (max-width: 640px) {
-    .word { font-size: 22px; }
-    .cmd { width: 36px; padding: 0; justify-content: center; }
-    .cmd-text, .cmd :global(.kbd) { display: none; }
+    .top { gap: 10px; }
+    .word { display: none; }
+    .actions { gap: 4px; }
     .who { display: none; }
     .pill.outline { padding: 0 8px 0 4px; }
   }
