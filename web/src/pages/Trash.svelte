@@ -96,13 +96,10 @@
 </script>
 
 <div class="page">
-  <PageHeader eyebrow="บทที่ II · ถังขยะ" title="รายการที่ลบ" lead={`กู้คืนได้ภายใน ${TRASH_TTL_DAYS} วัน หลังจากนั้นจะถูกลบถาวรโดยอัตโนมัติ`}>
+  <PageHeader title="ถังขยะ">
     {#snippet aside()}
       {#if auth.signedIn}
-        <div class="aside">
-          <span class="count serif tnum">{items.length}<small>รายการ</small></span>
-          <Button variant="outline" size="sm" icon="restore" onclick={() => load()} disabled={loading}>รีเฟรช</Button>
-        </div>
+        <Button variant="outline" size="sm" icon="restore" onclick={() => load()} disabled={loading}>รีเฟรช</Button>
       {/if}
     {/snippet}
   </PageHeader>
@@ -116,13 +113,6 @@
       <Button iconRight="arrow-right" onclick={() => login()}>เข้าสู่ระบบ</Button>
     </div>
   {:else}
-    <aside class="callout soft">
-      <span class="callout-ic"><Icon name="info" size={18} /></span>
-      <div>
-        <b>ทิปการใช้งาน</b>
-        <p>ใช้ <Kbd keys={['↑', '↓']} /> เพื่อเลือก, <Kbd keys={['↵']} /> เพื่อกู้คืน และ <Kbd keys={['Delete']} /> เพื่อลบถาวร</p>
-      </div>
-    </aside>
 
     {#if error}<p class="err" role="alert">{error}</p>{/if}
 
@@ -162,6 +152,7 @@
         </div>
       {/if}
     </section>
+    <p class="hint">เก็บไว้ {TRASH_TTL_DAYS} วันแล้วลบถาวรอัตโนมัติ<span class="keys"> · <Kbd keys={['↑', '↓']} /> เลือก · <Kbd keys={['↵']} /> กู้คืน · <Kbd keys={['Delete']} /> ลบถาวร</span></p>
   {/if}
 </div>
 
@@ -178,19 +169,16 @@
 
 <style>
   .page { max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
-  .aside { display: flex; align-items: center; gap: 14px; }
-  .count { font-size: 36px; line-height: 1; display: inline-flex; align-items: baseline; gap: 6px; }
-  .count small { font-family: var(--font-body); font-size: var(--fs-xs); color: var(--ink-3); }
-
-  .callout { display: flex; align-items: center; gap: 14px; margin-top: 32px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-  .callout.soft { background: var(--surface-2); }
+  .callout { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
   .callout > div { flex: 1; min-width: 0; }
   .callout b { font-size: var(--fs-sm); font-weight: 600; }
   .callout p { font-size: var(--fs-sm); color: var(--ink-3); margin-top: 2px; line-height: 1.8; }
   .callout-ic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--sun-soft); color: var(--warn); }
   .err { margin-top: 14px; padding: 10px 14px; border-radius: var(--r-sm); background: var(--danger-soft); color: var(--danger); font-size: var(--fs-sm); }
 
-  .card { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .card { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; transition: box-shadow var(--dur) var(--ease); }
+  .hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 12px; font-size: var(--fs-xs); color: var(--ink-3); }
+  .keys { display: inline-flex; align-items: center; gap: 4px; }
   .lhead, .row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 220px; align-items: center; gap: 16px; padding: 0 20px; }
   .lhead { height: 40px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-2xs); color: var(--ink-3); }
   .lhead span:last-child { text-align: right; }
@@ -216,5 +204,6 @@
     .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'who left' 'acts acts'; padding: 4px 14px 12px; gap: 4px 10px; }
     .who { grid-area: who; } .left { grid-area: left; } .acts { grid-area: acts; justify-content: flex-start; }
     .callout { flex-wrap: wrap; }
+    .keys { display: none; }
   }
 </style>

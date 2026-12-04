@@ -38,13 +38,12 @@ export interface LookSettings {
   font: FontId
   texture: boolean  // faint grid paper
   effects: boolean  // confirmation bursts
-  banner: boolean   // pixel landscape in page headers
 }
 
 const KEY_P = 'mochi.palette'
 const KEY_T = 'mochi.theme'
 const KEY_S = 'ledger.settings.v2'
-export const DEFAULTS: LookSettings = { elev: 2, radius: 50, font: 'standard', texture: true, effects: true, banner: true }
+export const DEFAULTS: LookSettings = { elev: 2, radius: 50, font: 'standard', texture: true, effects: true }
 
 function readLS(key: string): string | null {
   try { return localStorage.getItem(key) } catch { return null }
@@ -57,7 +56,8 @@ function readSettings(): LookSettings {
   try {
     const raw = readLS(KEY_S)
     const parsed = raw ? (JSON.parse(raw) as Partial<LookSettings>) : {}
-    const s = { ...DEFAULTS, ...parsed }
+    const s: LookSettings = { ...DEFAULTS }
+    for (const k of Object.keys(DEFAULTS) as (keyof LookSettings)[]) if (parsed[k] !== undefined) (s as unknown as Record<string, unknown>)[k] = parsed[k]
     if (!FONTS.some((f) => f.id === s.font)) s.font = DEFAULTS.font
     return s
   } catch {

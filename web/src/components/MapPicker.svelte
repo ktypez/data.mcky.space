@@ -6,7 +6,8 @@
 
   let { lat, lng, onchange }: { lat: number | null; lng: number | null; onchange: (lat: number, lng: number) => void } = $props()
 
-  const PIN_ZOOM = 16
+  /** Street level — close enough to see which building the pin is on. */
+  const PIN_ZOOM = 17
   let holder: HTMLDivElement | undefined = $state()
   let map: Leaflet.Map | null = $state(null)
   let L: typeof Leaflet | null = null
@@ -38,12 +39,10 @@
         const m = L.map(holder, { attributionControl: false, minZoom: 5, zoomControl: true })
           .setView(has ? [lat!, lng!] : [CENTER.lat, CENTER.lng], has ? PIN_ZOOM : 12)
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, detectRetina: true }).addTo(m)
-        m.on('click', (e: Leaflet.LeafletMouseEvent) => {
-          onchange(e.latlng.lat, e.latlng.lng)
-          m.flyTo(e.latlng, Math.max(m.getZoom(), PIN_ZOOM), { duration: 0.5 })
-        })
+        // The effect below moves the pin and zooms to it.
+        m.on('click', (e: Leaflet.LeafletMouseEvent) => onchange(e.latlng.lat, e.latlng.lng))
         map = m
-        if (has) place(lat!, lng!)
+        if (has) { place(lat!, lng!); lastKey = `${lat},${lng}` }
         setTimeout(() => !cancelled && m.invalidateSize(), 150)
       } catch {
         if (!cancelled) failed = true
@@ -57,17 +56,24 @@
     }
   })
 
-  // External changes (typed coords, geolocation) move the pin and the view.
+  // Any new coordinate (map tap, typed coords / plus code, geolocation)
+  // moves the pin and zooms in on it — never zooms back out.
   let lastKey = ''
   $effect(() => {
-    if (!map || lat == null || lng == null) return
+    if (!map) return
+    if (lat == null || lng == null) {
+      // Coordinates cleared: drop the pin so the next one starts fresh.
+      marker?.remove()
+      marker = null
+      lastKey = ''
+      return
+    }
     const key = `${lat},${lng}`
     if (key === lastKey) return
-    const first = lastKey === ''
     lastKey = key
     place(lat, lng)
-    const inView = map.getBounds().pad(-0.15).contains([lat, lng])
-    if (!first && !inView) map.setView([lat, lng], Math.max(map.getZoom(), PIN_ZOOM), { animate: true })
+    map.invalidateSize()
+    map.flyTo([lat, lng], Math.max(map.getZoom(), PIN_ZOOM), { duration: 0.6 })
   })
 </script>
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Client } from '../lib/model'
-  import { fmtDate, clientClip, copyText, branchValue } from '../lib/format'
+  import { clientClip, copyText, branchValue } from '../lib/format'
   import { shopValues, personValues, joinNames } from '../lib/names'
   import { toast, burstAt } from '../lib/feedback.svelte'
   import { thumbUrl } from '@ledger/shared'
@@ -55,11 +55,13 @@
   <span class="flags">
     {#if client.payment === 'day'}<Badge tone="ok" icon="bolt">วางบิล</Badge>
     {:else if client.payment === 'card'}<Badge tone="info" icon="card">บัตรเครดิต</Badge>{/if}
-    {#if client.note}<Badge tone="sun" icon="note">มีโน้ต</Badge>{/if}
     {#if !photo}<Badge>ไม่มีรูป</Badge>{/if}
   </span>
 
-  <time class="tnum" datetime={client.updatedAt}>{fmtDate(client.updatedAt)}</time>
+  <!-- Note marker (replaces the old updated-date column); hover shows the note. -->
+  <span class="note-slot">
+    {#if client.note}<span class="note" title={client.note}><Badge tone="sun" icon="note">มีโน้ต</Badge></span>{/if}
+  </span>
 
   <button class="copy" aria-label="คัดลอกข้อมูลลูกค้า" title="คัดลอกข้อมูลลูกค้า" onclick={copy}>
     <Icon name="copy" size={15} />
@@ -69,7 +71,7 @@
 <style>
   .row {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1.6fr) minmax(0, 1fr) 72px 36px;
+    grid-template-columns: 44px minmax(0, 1.6fr) minmax(0, 1fr) 80px 36px;
     align-items: center; gap: 16px;
     min-height: 72px; padding: 12px 20px;
     border-bottom: 1px solid var(--line);
@@ -89,7 +91,8 @@
   .sub i { font-style: normal; color: var(--ink-4); }
   .branch { flex: none; max-width: 50%; }
   .flags { display: flex; gap: 5px; flex-wrap: wrap; min-width: 0; }
-  time { font-size: var(--fs-xs); color: var(--ink-3); text-align: right; white-space: nowrap; }
+  .note-slot { display: flex; justify-content: flex-end; min-width: 0; }
+  .note { display: inline-flex; }
   .copy {
     width: 34px; height: 34px; display: grid; place-items: center;
     border-radius: 50%; color: var(--ink-3);
