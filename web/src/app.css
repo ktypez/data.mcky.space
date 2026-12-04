@@ -122,7 +122,8 @@
 /* ------------------------------------------------------------------ base */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; }
+html { scrollbar-gutter: stable; }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -132,8 +133,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow: hidden;
+  min-height: 100dvh;
+  /* clip (not hidden): stops sideways scroll without creating a scroll
+     container, so the document scrolls and sticky rail/top bar still work */
+  overflow-x: clip;
 }
+/* Page scroll is locked only while a sheet/dialog/palette is open (layers.ts). */
+html.layer-open, html.layer-open body { overflow: hidden; }
 /* faint field-guide grid (settings → texture) */
 html[data-texture="on"] body {
   background-image:
