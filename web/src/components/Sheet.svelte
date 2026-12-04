@@ -16,7 +16,7 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-label={label} tabindex="-1" use:layer={onclose}>
     <header class="bar">
       <div class="bar-title">{#if header}{@render header()}{/if}</div>
-      <button class="close" onclick={onclose} aria-label="ปิด"><Icon name="close" size={18} /></button>
+      <button class="close tap" onclick={onclose} aria-label="ปิด"><Icon name="close" size={18} /></button>
     </header>
     <div class="body">{@render children()}</div>
     {#if footer}<footer class="foot">{@render footer()}</footer>{/if}
@@ -48,9 +48,8 @@
   .bar-title { min-width: 0; font-size: var(--fs-xs); color: var(--ink-3); }
   .close {
     width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-pill);
-    color: var(--ink-2); transition: background var(--dur) var(--ease);
+    color: var(--ink-2);
   }
-  .close:hover { background: var(--sunk); color: var(--ink); }
   .body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .foot {
     display: flex; gap: 8px; align-items: center; flex-wrap: wrap;

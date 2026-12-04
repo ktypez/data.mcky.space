@@ -35,16 +35,20 @@
     border: 1px solid var(--line);
     border-radius: var(--r-pill);
     background: var(--sunk);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / .06);
   }
   button {
     height: 30px; padding: 0 13px;
     border-radius: var(--r-pill);
     color: var(--ink-3);
     font-size: var(--fs-xs); font-weight: 500; white-space: nowrap;
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   }
+  button:active { transform: scale(.96); }
   .seg::-webkit-scrollbar { display: none; }
   button { flex: none; }
   button:hover { color: var(--ink); }
-  .on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
+  .on { background: var(--btn-face); color: var(--ink); box-shadow: var(--btn-raised), 0 0 0 1px var(--line); }
+  .on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--hl-soft); }
 </style>

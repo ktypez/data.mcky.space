@@ -70,8 +70,8 @@
     <div class="row"><Slider inline label="ความลึกของการ์ด" display={elevName} min={0} max={4} value={prefs.look.elev} oninput={(v) => updateLook({ elev: v })} /></div>
     <div class="row"><Slider inline label="ขอบโค้ง" display={`× ${radiusScale}`} value={prefs.look.radius} oninput={(v) => updateLook({ radius: v })} /></div>
     <div class="row">
-      <span class="lbl">พื้นกระดาษ <small>เส้นตารางจาง ๆ</small></span>
-      <Toggle label="พื้นกระดาษ" checked={prefs.look.texture} onchange={(v) => updateLook({ texture: v })} />
+      <span class="lbl">พื้นหลัง <small>ภาพทุ่งหญ้าพิกเซลจาง ๆ</small></span>
+      <Toggle label="พื้นหลัง" checked={prefs.look.backdrop} onchange={(v) => updateLook({ backdrop: v })} />
     </div>
     <div class="row">
       <span class="lbl">เอฟเฟกต์ <small>ประกายเมื่อกดปุ่ม</small></span>
@@ -101,21 +101,24 @@
   .sw {
     width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
     background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
-    color: #fff; box-shadow: 0 0 0 1px var(--line);
+    color: #fff; box-shadow: 0 0 0 1px var(--line), inset 0 1px 1px rgb(255 255 255 / .35), 0 2px 5px -1px rgb(0 0 0 / .25);
     transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease-spring);
   }
-  .sw:hover { transform: scale(1.08); }
-  .sw.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+  .sw:hover { transform: scale(1.08) translateY(-1px); }
+  .sw:active { transform: scale(.94); }
+  .sw.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--hl), 0 3px 8px -2px rgb(0 0 0 / .3); }
   .sw-name { min-width: 56px; margin-left: 4px; font-size: var(--fs-xs); color: var(--ink-3); }
 
   .fonts { display: flex; flex-wrap: wrap; gap: 6px; }
   .font {
     height: 34px; padding: 0 14px; border-radius: var(--r-pill);
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sm);
-    transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+    border: 1px solid var(--line); background: var(--btn-face); color: var(--ink-2); font-size: var(--fs-sm);
+    box-shadow: var(--btn-raised);
+    transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   }
-  .font:hover { border-color: var(--line-2); color: var(--ink); }
-  .font.on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .font:hover { border-color: var(--line-2); color: var(--ink); box-shadow: var(--btn-raised-hover); }
+  .font:active { transform: scale(.96); box-shadow: var(--btn-press-soft); }
+  .font.on { border-color: color-mix(in srgb, var(--ink) 80%, #000); background: var(--btn-gloss), var(--ink); color: var(--paper); box-shadow: var(--btn-solid); }
 
   .foot { margin-top: 18px; padding-left: 4px; font-size: var(--fs-xs); color: var(--ink-3); }
   .foot a { color: var(--ink-2); text-underline-offset: 3px; }

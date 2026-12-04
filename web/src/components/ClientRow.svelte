@@ -63,7 +63,7 @@
     {#if client.note}<span class="note" title={client.note}><Badge tone="sun" icon="note">มีโน้ต</Badge></span>{/if}
   </span>
 
-  <button class="copy" aria-label="คัดลอกข้อมูลลูกค้า" title="คัดลอกข้อมูลลูกค้า" onclick={copy}>
+  <button class="copy tap" aria-label="คัดลอกข้อมูลลูกค้า" title="คัดลอกข้อมูลลูกค้า" onclick={copy}>
     <Icon name="copy" size={15} />
   </button>
 </div>
@@ -77,11 +77,11 @@
     border-bottom: 1px solid var(--line);
     cursor: pointer; outline: none;
     content-visibility: auto; contain-intrinsic-size: auto 72px;
-    transition: background var(--dur-fast) var(--ease);
+    transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
   .row:last-child { border-bottom: 0; }
-  .row:hover, .row:focus-visible { background: var(--surface-2); }
-  .row:focus-visible { box-shadow: inset 3px 0 0 var(--acc); }
+  .row:hover, .row:focus-visible { background: color-mix(in srgb, var(--hl-soft) 32%, var(--surface)); box-shadow: inset 3px 0 0 var(--hl); }
+  .row:active { background: color-mix(in srgb, var(--hl-soft) 55%, var(--surface)); }
   .ava { width: 44px; height: 44px; border-radius: var(--r-sm); overflow: hidden; background: var(--sunk); }
   .ava img { width: 100%; height: 100%; object-fit: cover; }
   .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -96,9 +96,7 @@
   .copy {
     width: 34px; height: 34px; display: grid; place-items: center;
     border-radius: 50%; color: var(--ink-3);
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
   }
-  .copy:hover { background: var(--sunk); color: var(--ink); }
 
   @media (max-width: 760px) {
     .row { grid-template-columns: 44px minmax(0, 1fr) auto 34px; gap: 12px; padding: 12px 14px; }

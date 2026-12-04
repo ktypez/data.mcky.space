@@ -36,7 +36,9 @@
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       color: var(--ink-3); text-decoration: none; font-size: 10.5px;
     }
+    a :global(svg) { width: 44px; height: 26px; padding: 4px 12px; border-radius: var(--r-pill); transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+    a:active :global(svg) { transform: scale(.92); }
     a.on { color: var(--ink); font-weight: 500; }
-    a.on :global(svg) { color: var(--acc-text); }
+    a.on :global(svg) { color: var(--hl-ink); background: var(--hl-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hl) 30%, transparent); }
   }
 </style>

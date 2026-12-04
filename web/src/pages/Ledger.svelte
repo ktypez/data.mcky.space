@@ -122,7 +122,7 @@
   .views { flex: none; min-width: 0; max-width: 100%; }
 
   .summary { display: flex; align-items: center; gap: 14px; margin: 18px 0 10px; font-size: var(--fs-sm); color: var(--ink-3); }
-  .summary b { color: var(--ink); font-weight: 600; }
+  .summary b { color: var(--hl-ink); font-weight: 600; }
   .reset { font-size: var(--fs-xs); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
   .sync { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-2xs); }
   .sync i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); animation: pulse 1.2s ease-in-out infinite; }
@@ -148,11 +148,11 @@
   .fab {
     position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(var(--tabbar-h) + 20px + env(safe-area-inset-bottom));
     z-index: 60; width: 56px; height: 56px; display: none; place-items: center;
-    border-radius: 50%; background: var(--ink); color: var(--paper);
-    box-shadow: var(--shadow-lg);
-    transition: transform var(--dur) var(--ease-spring);
+    border-radius: 50%; background: var(--btn-gloss), var(--ink); color: var(--paper);
+    box-shadow: var(--btn-solid-hover);
+    transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
   }
-  .fab:active { transform: scale(.94); }
+  .fab:active { transform: scale(.94); box-shadow: var(--btn-press), var(--btn-solid); }
 
   @keyframes shimmer { to { background-position: -200% 0; } }
   @keyframes pulse { 50% { opacity: .3; } }
