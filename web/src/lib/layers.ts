@@ -14,9 +14,15 @@ if (typeof window !== 'undefined') {
 
 export const hasLayers = () => stack.length > 0
 
+// Lock page scroll while any layer is open; released when the last closes.
+function syncScrollLock() {
+  document.documentElement.classList.toggle('layer-open', stack.length > 0)
+}
+
 export function layer(node: HTMLElement, close: () => void) {
   const entry = { close }
   stack.push(entry)
+  syncScrollLock()
   const previous = document.activeElement as HTMLElement | null
   queueMicrotask(() => {
     if (!node.contains(document.activeElement)) {
@@ -41,6 +47,7 @@ export function layer(node: HTMLElement, close: () => void) {
       node.removeEventListener('keydown', onKey)
       const i = stack.indexOf(entry)
       if (i >= 0) stack.splice(i, 1)
+      syncScrollLock()
       if (previous && document.contains(previous)) previous.focus({ preventScroll: true })
     },
   }
