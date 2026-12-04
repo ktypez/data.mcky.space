@@ -1,12 +1,12 @@
 node_modules/
 dist/
-.env
-.env.local
 .wrangler/
 .cache/
 .design-lab/
 .commandcode/
+.env
+.env.local
+.dev.vars
 secrets.env
 *.key
 *.pem
-node_modules/

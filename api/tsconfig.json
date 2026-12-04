@@ -7,9 +7,10 @@
     "types": ["@cloudflare/workers-types/experimental"],
     "esModuleInterop": true,
     "strict": true,
+    "noUnusedLocals": true,
     "skipLibCheck": true,
-    "outDir": "dist",
-    "rootDir": "src"
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "test/**/*", "../packages/shared/src/**/*"]
 }

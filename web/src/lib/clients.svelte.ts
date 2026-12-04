@@ -1,0 +1,95 @@
+/* Catalog store.
+   1. Paint instantly from the IndexedDB snapshot of the last good load.
+   2. Revalidate GET /api/clients?limit=all — the worker answers with a
+      revision ETag + `no-cache`, so the browser's HTTP cache turns repeat
+      loads into a ~200-byte 304.
+   3. Writes upsert locally and revalidate in the background.
+   4. Revalidate again when the tab comes back after a while, so edits made
+      on another device show up without a manual reload. */
+import type { ClientRow } from '@ledger/shared'
+import { api } from './api'
+import { idbGet, idbSet } from './idb'
+import { normalize, type Client } from './model'
+
+const SNAPSHOT_KEY = 'clients:v1'
+const STALE_AFTER_MS = 60_000
+
+export const catalog = $state({
+  list: [] as Client[],
+  loading: true,
+  error: null as string | null,
+  /** true once data came from the network this session (not just cache). */
+  fresh: false,
+})
+
+let inflight: Promise<void> | null = null
+let lastFetch = 0
+
+async function fetchAll(): Promise<void> {
+  const rows = await api<ClientRow[]>('/api/clients?limit=all')
+  const list = (Array.isArray(rows) ? rows : []).map(normalize)
+  catalog.list = list
+  catalog.error = null
+  catalog.fresh = true
+  lastFetch = Date.now()
+  void idbSet(SNAPSHOT_KEY, rows)
+}
+
+/** First load: snapshot → network. `force` re-runs even after success. */
+export function loadClients(force = false): Promise<void> {
+  if (inflight) return inflight
+  if (catalog.fresh && !force) return Promise.resolve()
+  inflight = (async () => {
+    if (!catalog.fresh && catalog.list.length === 0) {
+      const snap = await idbGet<ClientRow[]>(SNAPSHOT_KEY)
+      if (Array.isArray(snap) && snap.length && !catalog.fresh) {
+        catalog.list = snap.map(normalize)
+        catalog.loading = false
+      }
+    }
+    if (catalog.list.length === 0) catalog.loading = true
+    catalog.error = null
+    try {
+      await fetchAll()
+    } catch (e) {
+      // Keep a cached list visible; only surface the error when empty.
+      if (catalog.list.length === 0) catalog.error = e instanceof Error ? e.message : String(e)
+    } finally {
+      catalog.loading = false
+      inflight = null
+    }
+  })()
+  return inflight
+}
+
+/** Background revalidation — never flips loading/error. */
+export async function refreshClients(): Promise<void> {
+  if (inflight) return inflight
+  try { await fetchAll() } catch { /* a later load will catch up */ }
+}
+
+export function upsertClient(client: Client): void {
+  const i = catalog.list.findIndex((c) => c.id === client.id)
+  if (i >= 0) catalog.list[i] = client
+  else catalog.list.unshift(client)
+}
+
+export function removeClient(id: string): void {
+  catalog.list = catalog.list.filter((c) => c.id !== id)
+}
+
+export function findClient(id: string | null | undefined): Client | undefined {
+  return id ? catalog.list.find((c) => c.id === id) : undefined
+}
+
+export function startAutoRefresh(): () => void {
+  const onVisible = () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastFetch > STALE_AFTER_MS) void refreshClients()
+  }
+  document.addEventListener('visibilitychange', onVisible)
+  window.addEventListener('online', onVisible)
+  return () => {
+    document.removeEventListener('visibilitychange', onVisible)
+    window.removeEventListener('online', onVisible)
+  }
+}
