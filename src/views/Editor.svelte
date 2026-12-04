@@ -1,10 +1,9 @@
 <script>
   import { onMount } from 'svelte';
-  import { get } from 'svelte/store';
   import { editing, closeEditor, swapToRecord } from '../lib/ui.js';
   import { auth } from '../lib/auth.js';
   import { saveClient } from '../lib/write.js';
-  import { loadClients, clients } from '../lib/data.js';
+  import { normalize, upsertClient, refreshClients } from '../lib/data.js';
   import { toast } from '../lib/effects.js';
   import { burstAt } from '../lib/effects.js';
   import Icon from '../components/Icon.svelte';
@@ -99,12 +98,15 @@
         originalImages,
         badge,
         notes: notes.trim() || null,
+        createdAt: source?.createdAt ?? null,
       });
-      await loadClients(true);
+      // Update the list locally and return at once; revalidate in the
+      // background instead of blocking the save on the whole catalog.
+      const record = normalize(saved);
+      upsertClient(record);
       toast('บันทึกระเบียนแล้ว', { tone: 'ok', icon: 'check' });
-      const found = get(clients).find((c) => c.id === saved.id);
-      if (found) swapToRecord(found);
-      else closeEditor();
+      swapToRecord(record);
+      void refreshClients();
     } catch (e) {
       error = e?.message || 'บันทึกไม่สำเร็จ';
     } finally {

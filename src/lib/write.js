@@ -44,12 +44,18 @@ async function uploadPhotos(clientId, base64Images, deletedImages = [], thumbs =
 /**
  * Create or update a client. `client` uses the editor form shape:
  * { id?, name:string[], shopName:string[], branch, address, lat, lng,
- *   images:string[], badge, notes }
+ *   images:string[], badge, notes, thumbs?, originalImages?, createdAt? }
+ *
+ * Returns a raw row (name/shopName arrays, R2 image URLs, timestamps) shaped
+ * for `normalize()` in data.js, so the caller can update its store locally
+ * instead of re-downloading the whole catalog after each save.
  */
 export async function saveClient(client) {
   const base64 = client.images.filter(isBase64);
   const clean = client.images.filter((s) => !isBase64(s));
   const id = client.id || generateId();
+  const isEdit = !!client.id;
+  const now = Date.now();
   const body = {
     id,
     name: client.name,
@@ -62,21 +68,46 @@ export async function saveClient(client) {
     badge: client.badge || null,
     notes: client.notes || null,
   };
-  const isEdit = !!client.id;
-  const res = await fetch(isEdit ? `${API_BASE}/api/clients/${encodeURIComponent(id)}` : `${API_BASE}/api/clients`, {
-    method: isEdit ? 'PUT' : 'POST',
+
+  if (isEdit) {
+    // D1 first: this drops references to photos the user removed before the
+    // R2 objects are deleted below, so a failed cleanup can never leave the
+    // row pointing at a missing file.
+    const res = await fetch(`${API_BASE}/api/clients/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: await headers(),
+      body: JSON.stringify(body),
+    });
+    await json(res);
+    // Photo bookkeeping runs whenever new photos were added OR old ones were
+    // removed — unlike before, deleting a photo with no replacement still
+    // purges its R2 object (otherwise it leaked forever).
+    const deleted = (client.originalImages || []).filter((u) => !clean.includes(u));
+    const images = (base64.length || deleted.length)
+      ? await uploadPhotos(id, base64, deleted, client.thumbs || {})
+      : clean;
+    return { ...body, images, createdAt: client.createdAt ?? now, updatedAt: now };
+  }
+
+  // Create: the row must exist before new photos can be keyed under its id.
+  const res = await fetch(`${API_BASE}/api/clients`, {
+    method: 'POST',
     headers: await headers(),
     body: JSON.stringify(body),
   });
   await json(res);
-
   let images = clean;
   if (base64.length) {
-    // For edits, drop R2 images the user removed from the gallery.
-    const deleted = isEdit ? client.originalImages?.filter((u) => !clean.includes(u)) ?? [] : [];
-    images = await uploadPhotos(id, base64, deleted, client.thumbs || {});
+    try {
+      images = await uploadPhotos(id, base64, [], client.thumbs || {});
+    } catch (e) {
+      // Roll back the just-created row so a failed upload can't leave an
+      // empty client behind (and a retry can't create a duplicate).
+      try { await deleteClient(id); } catch { /* best-effort rollback */ }
+      throw new Error('อัปโหลดรูปไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+    }
   }
-  return { ...client, id, images };
+  return { ...body, images, createdAt: now, updatedAt: now };
 }
 
 /** Fetch soft-deleted clients still inside the 30-day trash window. */
