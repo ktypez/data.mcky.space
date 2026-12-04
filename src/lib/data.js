@@ -72,6 +72,44 @@ export async function loadClients(force = false) {
   }
 }
 
+/** Insert or replace a single normalized client in the store. A new id also
+ *  bumps the running total, so a save can update the UI without a reload. */
+export function upsertClient(client) {
+  const list = get(clients);
+  const idx = list.findIndex((c) => c.id === client.id);
+  if (idx >= 0) {
+    clients.set(list.map((c, i) => (i === idx ? client : c)));
+  } else {
+    clients.set([client, ...list]);
+    total.update((n) => n + 1);
+  }
+}
+
+/** Background revalidation: refreshes the store when it succeeds but never
+ *  flips the global loading/error state, so a save can return immediately and
+ *  reconcile with the server (rounding, counts) a moment later. */
+export async function refreshClients() {
+  try {
+    const r = await fetch(`${API_BASE}/api/clients?limit=all`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rows = await r.json();
+    const list = (Array.isArray(rows) ? rows : []).map(normalize);
+    const maxTs = list.reduce((m, c) => Math.max(m, c.updatedTs), 0);
+    recentCutoff = maxTs - 14 * 24 * 3600 * 1000;
+    clients.set(list);
+    loaded = true;
+    try {
+      const cr = await fetch(`${API_BASE}/api/clients/count`);
+      if (cr.ok) {
+        const j = await cr.json();
+        total.set(Number(j?.count) || list.length);
+      } else total.set(list.length);
+    } catch { total.set(list.length); }
+  } catch {
+    // Keep whatever the caller just upserted; a later load will catch up.
+  }
+}
+
 export const PAYMENT = {
   day:  { id: 'day',  label: 'วางบิล',       short: 'วางบิล',  tone: 'ok' },
   card: { id: 'card', label: 'บัตรเครดิต',    short: 'บัตร',     tone: 'info' }

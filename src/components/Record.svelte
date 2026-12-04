@@ -181,6 +181,7 @@
             images: client.photos,
             badge: client.payment === 'day' ? 'penpay' : client.payment === 'card' ? 'credit' : null,
             notes: client.note,
+            createdAt: client.createdAt,
           })}>แก้ไข</Button>
         {/if}
         {#if $auth.signedIn}
