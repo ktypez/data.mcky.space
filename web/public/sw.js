@@ -4,13 +4,13 @@
    - Cache is a fallback for offline only; every navigation revalidates.
    - Bump CACHE when the shell changes; activate() deletes every other cache
      (including old workbox caches from the previous app). */
-const CACHE = 'data-ledger-shell-v3';
+const CACHE = 'data-ledger-shell-v4';
 
 self.addEventListener('install', (event) => {
   // Do NOT skipWaiting here: the UI shows an update modal first, then asks us.
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(['/', '/index.html', '/favicon.svg', '/manifest.webmanifest']))
+      .then((c) => c.addAll(['/', '/index.html', '/favicon.ico', '/favicon-32.png', '/manifest.webmanifest']))
       .catch(() => {})
   );
 });
