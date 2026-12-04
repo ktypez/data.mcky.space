@@ -3,11 +3,20 @@ main = "src/index.ts"
 compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
 
+# Daily maintenance: expired trash (+ its R2 photos), 90-day audit log,
+# stale idempotency records. GET /api/clients/trash keeps a once-a-day
+# fallback in case the trigger is ever removed.
+[triggers]
+crons = ["17 20 * * *"] # 03:17 Asia/Bangkok
+
 # D1 Database binding (same as Pages)
 [[d1_databases]]
 binding = "DB"
 database_name = "ezzylist-db"
 database_id = "d3f71826-3af4-4950-815a-2965fabb179b"
+# Idempotent baseline of the production schema — used for local dev
+# (`npm run db:local`). Production already has these tables.
+migrations_dir = "migrations"
 
 # R2 bucket for client photos (same as Pages)
 [[r2_buckets]]

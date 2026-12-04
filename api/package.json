@@ -1,23 +1,27 @@
 {
-  "name": "data-api",
-  "version": "0.1.0",
+  "name": "@ledger/api",
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
+    "db:local": "wrangler d1 migrations apply ezzylist-db --local && wrangler d1 execute ezzylist-db --local --file=scripts/seed.sql",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/*.test.mjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.2",
     "@elysiajs/openapi": "^1.4.16",
+    "@ledger/shared": "*",
     "drizzle-orm": "^0.45.2",
-    "elysia": "^1.4.30",
+    "elysia": "^1.4.32",
     "jose": "^6.2.8"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260902.1",
+    "@cloudflare/workers-types": "^5.20261202.1",
     "typescript": "^6.0.3",
-    "wrangler": "^4.0.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
   }
 }

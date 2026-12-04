@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th" data-palette="mochi" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="description" content="สมุดทะเบียนลูกค้า ร้านค้า ที่อยู่ พิกัด และรูปภาพ" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap"
+    />
+    <link rel="preconnect" href="https://data-api.fall3n.workers.dev" crossorigin />
+    <title>DATA Ledger</title>
+    <script>
+      /* Resolve palette + light/dark before first paint (no flash). */
+      (function () {
+        try {
+          var p = localStorage.getItem('mochi.palette') || 'mochi';
+          var t = localStorage.getItem('mochi.theme') || 'auto';
+          var dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          var el = document.documentElement;
+          el.setAttribute('data-palette', p);
+          el.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

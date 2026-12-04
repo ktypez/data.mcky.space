@@ -1,0 +1,104 @@
+<script lang="ts">
+  import type { Client } from '../lib/model'
+  import { fmtDate, clientClip, copyText, branchValue } from '../lib/format'
+  import { shopValues, personValues, joinNames } from '../lib/names'
+  import { toast, burstAt } from '../lib/feedback.svelte'
+  import { thumbUrl } from '@ledger/shared'
+  import Monogram from './Monogram.svelte'
+  import Badge from './Badge.svelte'
+  import Icon from './Icon.svelte'
+
+  let { client, onopen }: { client: Client; onopen: (c: Client) => void } = $props()
+
+  const photo = $derived(client.photos[0])
+  const thumb = $derived(thumbUrl(photo))
+  let src = $state<string | null>(null)
+  let failed = $state(false)
+  // Prefer the 96 px R2 thumbnail; fall back to the full photo, then monogram.
+  $effect(() => { src = thumb ?? photo ?? null; failed = false })
+  function onerror() {
+    if (src && src === thumb && photo) src = photo
+    else failed = true
+  }
+
+  const shops = $derived(joinNames(shopValues(client)))
+  const customers = $derived(joinNames(personValues(client)))
+  const branch = $derived(branchValue(client.branch))
+
+  async function copy(e: MouseEvent) {
+    e.stopPropagation()
+    const ok = await copyText(clientClip(client))
+    burstAt(e, { tone: ok ? 'ok' : 'warn', size: 34 })
+    toast(ok ? 'คัดลอกข้อมูลลูกค้าแล้ว' : 'คัดลอกไม่สำเร็จ', { tone: ok ? 'ok' : 'warn', icon: ok ? 'check' : 'info' })
+  }
+</script>
+
+<div class="row" role="button" tabindex="0" onclick={() => onopen(client)}
+     onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onopen(client) } }}>
+  <span class="ava">
+    {#if src && !failed}
+      <img {src} alt="" loading="lazy" decoding="async" width="44" height="44" {onerror} />
+    {:else}
+      <Monogram name={client.name} size={44} />
+    {/if}
+  </span>
+
+  <span class="who">
+    <span class="name" title={shops}>{shops}</span>
+    <span class="sub">
+      {#if customers}<span title={customers}>{customers}</span>{/if}
+      {#if customers && branch}<i>·</i>{/if}
+      {#if branch}<span class="branch" title={`สาขา · ${branch}`}>สาขา {branch}</span>{/if}
+    </span>
+  </span>
+
+  <span class="flags">
+    {#if client.payment === 'day'}<Badge tone="ok" icon="bolt">วางบิล</Badge>
+    {:else if client.payment === 'card'}<Badge tone="info" icon="card">บัตรเครดิต</Badge>{/if}
+    {#if client.note}<Badge tone="sun" icon="note">มีโน้ต</Badge>{/if}
+    {#if !photo}<Badge>ไม่มีรูป</Badge>{/if}
+  </span>
+
+  <time class="tnum" datetime={client.updatedAt}>{fmtDate(client.updatedAt)}</time>
+
+  <button class="copy" aria-label="คัดลอกข้อมูลลูกค้า" title="คัดลอกข้อมูลลูกค้า" onclick={copy}>
+    <Icon name="copy" size={15} />
+  </button>
+</div>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1.6fr) minmax(0, 1fr) 72px 36px;
+    align-items: center; gap: 16px;
+    min-height: 72px; padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer; outline: none;
+    content-visibility: auto; contain-intrinsic-size: auto 72px;
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row:hover, .row:focus-visible { background: var(--surface-2); }
+  .row:focus-visible { box-shadow: inset 3px 0 0 var(--acc); }
+  .ava { width: 44px; height: 44px; border-radius: var(--r-sm); overflow: hidden; background: var(--sunk); }
+  .ava img { width: 100%; height: 100%; object-fit: cover; }
+  .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .name { font-size: var(--fs-md); font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { display: flex; gap: 6px; min-width: 0; font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+  .sub span { overflow: hidden; text-overflow: ellipsis; }
+  .sub i { font-style: normal; color: var(--ink-4); }
+  .branch { flex: none; max-width: 50%; }
+  .flags { display: flex; gap: 5px; flex-wrap: wrap; min-width: 0; }
+  time { font-size: var(--fs-xs); color: var(--ink-3); text-align: right; white-space: nowrap; }
+  .copy {
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 50%; color: var(--ink-3);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .copy:hover { background: var(--sunk); color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 44px minmax(0, 1fr) auto 34px; gap: 12px; padding: 12px 14px; }
+    .flags { display: none; }
+  }
+</style>

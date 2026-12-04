@@ -1,22 +1,24 @@
 {
-  "name": "mochi-ledger",
+  "name": "data-mcky-space",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
-  "description": "A fun, minimal, decorative redesign of the DATA ledger (data.mcky.space), built with Svelte.",
+  "description": "DATA Ledger monorepo — web (Svelte 5 SPA on Cloudflare Pages) + api (Elysia worker on D1/R2).",
+  "workspaces": [
+    "packages/*",
+    "api",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
-  },
-  "dependencies": {
-    "@clerk/clerk-js": "^6.46.3",
-    "leaflet": "^1.9.4",
-    "open-location-code": "^1.0.3"
-  },
-  "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^3.1.2",
-    "svelte": "^4.2.19",
-    "vite": "^5.4.10"
+    "dev": "npm run dev -w web",
+    "dev:api": "npm run dev -w api",
+    "dev:local": "node scripts/dev-local.mjs",
+    "build": "npm run build -w web",
+    "check": "npm run check -w web && npm run typecheck -w api",
+    "test": "npm test -w api && npm test -w web",
+    "ci": "npm run check && npm test && npm run build"
   }
 }
