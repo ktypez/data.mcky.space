@@ -1,0 +1,10 @@
+# Cloudflare Pages project for web/. Kept at the repo root because the Pages
+# Git integration reads its config from here and builds from the root
+# (`npm run build` → web/dist), so the output dir is relative to this file.
+name = "data-mcky-space"
+compatibility_date = "2026-07-10"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./web/dist"
+
+[vars]
+R2_PUBLIC_URL = "https://pub-462db07575b84a13b83ba0f2632f6ec2.r2.dev"

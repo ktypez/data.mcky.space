@@ -31,9 +31,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Root wrangler.toml points pages_build_output_dir at web/dist.
       - name: Deploy to Cloudflare Pages
-        working-directory: web
-        run: npx wrangler pages deploy ./dist --project-name data-mcky-space --branch main
+        run: npx wrangler pages deploy --project-name data-mcky-space --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
