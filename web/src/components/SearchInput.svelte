@@ -2,19 +2,26 @@
   import Icon from './Icon.svelte'
   import Kbd from './Kbd.svelte'
 
-  let { value = $bindable(''), placeholder = 'ค้นหา…', hint, input = $bindable() }: {
+  let { value = $bindable(''), placeholder = 'ค้นหา…', label, hint, input = $bindable(), compact = false, oninput, onkeydown }: {
     value?: string
     placeholder?: string
+    /** Accessible name; defaults to the placeholder. */
+    label?: string
     hint?: string[]
     input?: HTMLInputElement
+    /** Shorter field for the top bar. */
+    compact?: boolean
+    oninput?: (value: string) => void
+    onkeydown?: (e: KeyboardEvent) => void
   } = $props()
 </script>
 
-<label class="search">
+<label class="search" class:compact>
   <Icon name="search" size={17} />
-  <input bind:this={input} bind:value type="search" {placeholder} autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label={placeholder} />
+  <input bind:this={input} bind:value type="search" {placeholder} autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label={label ?? placeholder}
+         oninput={() => oninput?.(value)} {onkeydown} />
   {#if value}
-    <button class="clear tap" aria-label="ล้างคำค้นหา" onclick={() => { value = ''; input?.focus() }}><Icon name="x" size={15} /></button>
+    <button class="clear tap" aria-label="ล้างคำค้นหา" onclick={() => { value = ''; oninput?.(''); input?.focus() }}><Icon name="x" size={15} /></button>
   {:else if hint}
     <span class="hint"><Kbd keys={hint} /></span>
   {/if}
@@ -38,5 +45,8 @@
   input::-webkit-search-cancel-button { display: none; }
   .clear { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-3); }
   .hint { padding-right: 6px; }
+  .search:focus-within .hint { display: none; }
+  .compact { height: 38px; padding-left: 13px; gap: 9px; }
+  .compact input { font-size: var(--fs-sm); }
   @media (max-width: 640px) { .hint { display: none; } }
 </style>

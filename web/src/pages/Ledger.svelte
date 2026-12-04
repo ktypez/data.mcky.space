@@ -5,7 +5,7 @@
   import { VIEWS, query, viewQuery, type ViewId } from '../lib/model'
   import { burstAt } from '../lib/feedback.svelte'
   import PageHeader from '../components/PageHeader.svelte'
-  import SearchInput from '../components/SearchInput.svelte'
+  import { search } from '../lib/search.svelte'
   import Segmented from '../components/Segmented.svelte'
   import ClientRow from '../components/ClientRow.svelte'
   import Button from '../components/Button.svelte'
@@ -13,13 +13,12 @@
 
   const PAGE = 80
 
-  let q = $state('')
   let view = $state<ViewId>('recent')
   let limit = $state(PAGE)
-  let searchEl: HTMLInputElement | undefined = $state()
   let sentinel: HTMLDivElement | undefined = $state()
 
   const total = $derived(catalog.list.length)
+  const q = $derived(search.q)
   const rows = $derived(query(catalog.list, { q, ...viewQuery(view) }))
   const filtered = $derived(view !== 'recent' && view !== 'name')
   const visible = $derived(rows.slice(0, limit))
@@ -37,22 +36,8 @@
     return () => io.disconnect()
   })
 
-  function onkey(e: KeyboardEvent) {
-    const t = e.target as HTMLElement | null
-    const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
-    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault()
-      searchEl?.focus()
-    } else if (e.key === 'Escape' && t === searchEl && q) {
-      e.stopPropagation()
-      q = ''
-    }
-  }
-
-  function clear() { q = ''; if (filtered) view = 'recent' }
+  function clear() { search.q = ''; if (filtered) view = 'recent' }
 </script>
-
-<svelte:window onkeydown={onkey} />
 
 <div class="page">
   <PageHeader title="สมุดทะเบียน">
@@ -63,9 +48,9 @@
     {/snippet}
   </PageHeader>
 
-  <section class="tools" aria-label="ค้นหาและมุมมอง">
-    <div class="grow"><SearchInput bind:value={q} bind:input={searchEl} placeholder="ค้นหาชื่อ ร้าน สาขา หรือโน้ต…" hint={['/']} /></div>
+  <section class="tools" aria-label="มุมมอง">
     <div class="views"><Segmented options={VIEWS} bind:value={view} label="มุมมอง" /></div>
+    {#if q}<span class="searching">ผลการค้นหา “<b>{q}</b>”</span>{/if}
   </section>
 
   <div class="summary">
@@ -118,7 +103,8 @@
 <style>
   .page { max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
   .tools { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
-  .grow { flex: 1; min-width: 0; }
+  .searching { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--ink-3); }
+  .searching b { color: var(--ink); font-weight: 500; }
   .views { flex: none; min-width: 0; max-width: 100%; }
 
   .summary { display: flex; align-items: center; gap: 14px; margin: 18px 0 10px; font-size: var(--fs-sm); color: var(--ink-3); }

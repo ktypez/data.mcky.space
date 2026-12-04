@@ -34,7 +34,7 @@ npm run ci           # svelte-check + tsc → vitest (api + web) → vite build
 
 ```
 src/
-  App.svelte               shell: rail / top bar / tab bar, หน้า, sheet, ⌘K
+  App.svelte               shell: rail / top bar (ช่องค้นหา) / tab bar, หน้า, sheet
   pages/                   Ledger · Trash · Settings · Tokens · NotFound
   components/              primitives (Button, Chip, Sheet, Dialog, …) + RecordSheet, EditorSheet, MapPicker
   lib/router.svelte.ts     path จริง /, /trash, /settings, /tokens — sheet เป็น query (?c=, ?edit=, ?new=1)
@@ -51,7 +51,7 @@ public/sw.js               service worker: network-first สำหรับห�
 - ลิงก์เก่า `?view=trash|settings|tokens` ถูกแปลงเป็น path ใหม่อัตโนมัติ; ลิงก์ระเบียน `/?c=<id>` ใช้ได้เหมือนเดิม
 - Cloudflare Pages เสิร์ฟ `index.html` ให้ทุก path (ไม่มี `404.html` = โหมด SPA)
 - ค่าตั้งค่า: `mochi.palette`, `mochi.theme` (คงเดิม) และ `ledger.settings.v2`
-- คีย์ลัด: `⌘K`/`Ctrl+K` คำสั่งด่วน · `/` ค้นหา · `Esc` ปิด · `Ctrl/⌘+Enter` บันทึก · ถังขยะ `↑ ↓ ↵ Delete`
+- คีย์ลัด: `/` หรือ `⌘K`/`Ctrl+K` ไปที่ช่องค้นหาบน top bar · `Esc` ปิด · `Ctrl/⌘+Enter` บันทึก · ถังขยะ `↑ ↓ ↵ Delete`
 
 ## API (`api/`)
 
