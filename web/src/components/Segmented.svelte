@@ -31,6 +31,7 @@
 <style>
   .seg {
     display: inline-flex; gap: 2px; padding: 3px; flex: none;
+    max-width: 100%; overflow-x: auto; scrollbar-width: none;
     border: 1px solid var(--line);
     border-radius: var(--r-pill);
     background: var(--sunk);
@@ -42,6 +43,8 @@
     font-size: var(--fs-xs); font-weight: 500; white-space: nowrap;
     transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
+  .seg::-webkit-scrollbar { display: none; }
+  button { flex: none; }
   button:hover { color: var(--ink); }
   .on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
 </style>

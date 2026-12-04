@@ -129,3 +129,18 @@ export function query(list: Client[], { q = '', filter = 'all', sort = 'recent' 
   const s = SORTS.find((x) => x.id === sort) ?? SORTS[0]
   return result.sort(s.cmp)
 }
+
+/* Ledger view bar: one segmented control for sort + the common filters.
+   Filter views list newest first. */
+export type ViewId = 'recent' | 'name' | 'photo' | 'nophoto' | 'card'
+export const VIEWS: { id: ViewId; label: string; filter: FilterId; sort: SortId }[] = [
+  { id: 'recent', label: 'ล่าสุด', filter: 'all', sort: 'recent' },
+  { id: 'name', label: 'ชื่อ', filter: 'all', sort: 'name' },
+  { id: 'photo', label: 'มีรูป', filter: 'photo', sort: 'recent' },
+  { id: 'nophoto', label: 'ไม่มีรูป', filter: 'nophoto', sort: 'recent' },
+  { id: 'card', label: 'บัตรเครดิต', filter: 'card', sort: 'recent' },
+]
+export function viewQuery(view: ViewId): { filter: FilterId; sort: SortId } {
+  const v = VIEWS.find((x) => x.id === view) ?? VIEWS[0]
+  return { filter: v.filter, sort: v.sort }
+}

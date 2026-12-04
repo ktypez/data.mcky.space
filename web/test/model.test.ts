@@ -57,3 +57,13 @@ describe('query', () => {
     expect(recentCutoffOf(rows)).toBe(now - 14 * DAY)
   })
 })
+
+describe('views', () => {
+  it('maps each view to a filter + sort', async () => {
+    const { VIEWS, viewQuery } = await import('../src/lib/model')
+    expect(VIEWS.map((v) => v.label)).toEqual(['ล่าสุด', 'ชื่อ', 'มีรูป', 'ไม่มีรูป', 'บัตรเครดิต'])
+    expect(viewQuery('name')).toEqual({ filter: 'all', sort: 'name' })
+    expect(viewQuery('card')).toEqual({ filter: 'card', sort: 'recent' })
+    expect(query(rows, viewQuery('nophoto')).map((c) => c.id)).toEqual(['c', 'b'])
+  })
+})

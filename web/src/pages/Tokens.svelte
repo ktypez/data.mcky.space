@@ -50,7 +50,7 @@
 </script>
 
 <div class="page">
-  <PageHeader eyebrow="ภาคผนวก · Hidden" title="Design tokens" lead="สีพื้นฐาน ตัวอักษร และคอมโพเนนต์ทั้งหมดที่ใช้ในแอป — เปลี่ยนตามพาเลตและโหมดแบบสด">
+  <PageHeader title="Design tokens">
     {#snippet aside()}
       <div class="acts">
         <Button variant="ghost" size="sm" onclick={() => go('settings')}>กลับตั้งค่า</Button>
@@ -102,7 +102,7 @@
 <style>
   .page { max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
   .acts { display: flex; gap: 8px; flex-wrap: wrap; }
-  .block { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .block { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
   .block h2 { font-size: var(--fs-2xl); margin-bottom: 18px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
   .tok { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
@@ -114,7 +114,7 @@
   .type-row { display: grid; grid-template-columns: 90px 1fr; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .type-row code { font-size: var(--fs-2xs); color: var(--ink-3); }
   .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-  .cell { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  .cell { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-card); }
   .cell h3 { font-size: var(--fs-2xs); color: var(--ink-3); font-weight: 500; margin-bottom: 12px; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .burst { width: 100%; padding: 22px; border: 1px dashed var(--line-2); border-radius: var(--r-md); color: var(--ink-2); font-size: var(--fs-sm); }
