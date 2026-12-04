@@ -219,10 +219,12 @@
   .field { display: flex; flex-direction: column; min-width: 0; }
   .grid2 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
   .multi { display: flex; gap: 8px; }
-  .sq { width: 42px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: var(--r-sm); color: var(--ink-3); background: var(--surface); }
-  .sq:hover { color: var(--danger); border-color: var(--danger); }
+  .sq { width: 42px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: var(--r-sm); color: var(--ink-3); background: var(--btn-face); box-shadow: var(--btn-raised); transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease); }
+  .sq:hover { color: var(--danger); border-color: var(--danger); box-shadow: var(--btn-raised-hover); }
+  .sq:active { transform: scale(.95); box-shadow: var(--btn-press-soft); }
   .add { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); color: var(--ink-2); border: 1px dashed var(--line-2); }
-  .add:hover { color: var(--ink); border-color: var(--ink-3); }
+  .add:hover { color: var(--hl-ink); border-color: var(--hl); background: var(--hl-soft); }
+  .add:active { transform: scale(.96); }
   .clear-loc { margin-left: auto; font-size: var(--fs-2xs); color: var(--ink-3); }
   .clear-loc:hover { color: var(--danger); }
 
@@ -233,7 +235,7 @@
   .rm { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .55); color: #fff; }
   .new { position: absolute; left: 6px; bottom: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--sun); color: #141413; font-size: 10px; font-weight: 600; }
   .upload { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1.5px dashed var(--line-2); color: var(--ink-3); font-size: var(--fs-xs); }
-  .upload:hover { border-color: var(--acc); color: var(--acc-text); background: var(--acc-soft); }
+  .upload:hover { border-color: var(--hl); color: var(--hl-ink); background: var(--hl-soft); }
   .err { padding: 10px 14px; border-radius: var(--r-sm); background: var(--danger-soft); color: var(--danger); font-size: var(--fs-sm); }
   .kb { margin-left: auto; font-size: var(--fs-2xs); }
 

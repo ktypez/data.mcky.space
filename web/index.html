@@ -29,6 +29,8 @@
           var el = document.documentElement;
           el.setAttribute('data-palette', p);
           el.setAttribute('data-theme', dark ? 'dark' : 'light');
+          var look = JSON.parse(localStorage.getItem('ledger.settings.v2') || '{}');
+          el.setAttribute('data-backdrop', look.backdrop === false ? 'off' : 'on');
         } catch (e) {}
       })();
     </script>

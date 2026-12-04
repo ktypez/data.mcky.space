@@ -34,6 +34,7 @@
   input { appearance: none; width: 100%; height: 22px; background: transparent; margin: 0; }
   input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--acc) var(--p), var(--line) var(--p)); }
   input::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--acc) var(--p), var(--line) var(--p)); }
-  input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-md); }
-  input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-md); }
+  input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--btn-face); border: 1px solid var(--line-2); box-shadow: var(--btn-raised-hover), inset 0 0 0 4px var(--surface), inset 0 0 0 9px var(--hl); transition: transform var(--dur-fast) var(--ease); }
+  input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--btn-face); border: 1px solid var(--line-2); box-shadow: var(--btn-raised-hover), inset 0 0 0 4px var(--surface), inset 0 0 0 9px var(--hl); }
+  input:active::-webkit-slider-thumb { transform: scale(1.15); }
 </style>

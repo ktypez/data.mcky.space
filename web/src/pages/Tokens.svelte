@@ -19,6 +19,7 @@
     { n: '--ink', label: 'Ink' }, { n: '--ink-2', label: 'Ink · 2' }, { n: '--ink-3', label: 'Ink · 3' }, { n: '--ink-4', label: 'Ink · 4' },
     { n: '--line', label: 'Line' }, { n: '--line-2', label: 'Line · 2' },
     { n: '--acc', label: 'Accent' }, { n: '--acc-soft', label: 'Accent · soft' }, { n: '--acc-text', label: 'Accent · text' },
+    { n: '--hl', label: 'Highlight' }, { n: '--hl-soft', label: 'Highlight · soft' }, { n: '--hl-ink', label: 'Highlight · text' },
     { n: '--ok', label: 'OK' }, { n: '--warn', label: 'Warn' }, { n: '--info', label: 'Info' }, { n: '--danger', label: 'Danger' }, { n: '--sun', label: 'Sun' },
   ]
   const TYPE = ['--fs-3xl', '--fs-2xl', '--fs-xl', '--fs-lg', '--fs-md', '--fs-sm', '--fs-xs', '--fs-2xs']

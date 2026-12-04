@@ -36,14 +36,14 @@ export interface LookSettings {
   elev: number      // 0…4
   radius: number    // 0…100
   font: FontId
-  texture: boolean  // faint grid paper
+  backdrop: boolean // faded pixel-art landscape behind the app
   effects: boolean  // confirmation bursts
 }
 
 const KEY_P = 'mochi.palette'
 const KEY_T = 'mochi.theme'
 const KEY_S = 'ledger.settings.v2'
-export const DEFAULTS: LookSettings = { elev: 2, radius: 50, font: 'standard', texture: true, effects: true }
+export const DEFAULTS: LookSettings = { elev: 2, radius: 50, font: 'standard', backdrop: true, effects: true }
 
 function readLS(key: string): string | null {
   try { return localStorage.getItem(key) } catch { return null }
@@ -99,7 +99,7 @@ export function applyPrefs(): void {
   const f = FONTS.find((x) => x.id === s.font) ?? FONTS[0]
   ensureFont(f.href)
   el.style.setProperty('--font-body', f.stack)
-  el.dataset.texture = s.texture ? 'on' : 'off'
+  el.dataset.backdrop = s.backdrop ? 'on' : 'off'
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#121211' : '#F7F6F2')
   writeLS(KEY_P, prefs.palette)
   writeLS(KEY_T, prefs.mode)

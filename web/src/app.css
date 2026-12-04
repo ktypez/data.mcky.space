@@ -1,7 +1,7 @@
 /* =====================================================================
    DATA Ledger — design tokens
-   Editorial "field guide" look: warm paper, hairline grids, serif
-   display type, black pill actions, pixel-art accents.
+   Editorial "field guide" look: warm paper, serif display type,
+   tactile pill actions, a faded dithered pixel-art backdrop.
    Palettes keep their legacy ids (mochi/matcha/soda/sakura) so saved
    preferences carry over; each now only tints the accent.
    ===================================================================== */
@@ -66,7 +66,6 @@
   --ink-3: #8a8882;
   --ink-4: #b7b4ad;
   --scrim: rgb(20 19 16 / 0.28);
-  --grid-line: rgb(20 18 12 / 0.035);
 
   /* status */
   --ok: #2f7d4f;      --ok-soft: #e7f3ea;
@@ -80,6 +79,26 @@
   --acc-ink: #ffffff;
   --acc-soft: #efede7;
   --acc-text: #141413;
+  /* highlight: a second accent, used sparingly (active nav, focus, row
+     hover, title marker, selected view). Ink palette → sunflower. */
+  --hl: #e9a800;
+  --hl-soft: #fcefc2;
+  --hl-ink: #8a5a00;
+
+  /* tactile buttons (cofounder-style): raised light pills, glossy dark pills */
+  --btn-raised: inset 0 -1px 0 rgb(20 18 12 / .05), 0 1px 1px rgb(20 18 12 / .05), 0 2px 5px -1px rgb(20 18 12 / .09);
+  --btn-raised-hover: inset 0 -1px 0 rgb(20 18 12 / .05), 0 1px 2px rgb(20 18 12 / .06), 0 7px 16px -5px rgb(20 18 12 / .18);
+  --btn-solid: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -2px 0 rgb(0 0 0 / .24), 0 1px 2px rgb(20 18 12 / .22), 0 4px 10px -3px rgb(20 18 12 / .32);
+  --btn-solid-hover: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -2px 0 rgb(0 0 0 / .24), 0 2px 3px rgb(20 18 12 / .18), 0 10px 22px -6px rgb(20 18 12 / .40);
+  --btn-press: inset 0 2px 5px rgb(0 0 0 / .28);
+  --btn-press-soft: inset 0 1px 3px rgb(20 18 12 / .14);
+  --btn-gloss: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / 0) 60%);
+  --btn-face: linear-gradient(180deg, var(--surface), var(--surface-2));
+  --sheen: rgb(255 226 140 / .45);
+
+  /* backdrop (settings → พื้นหลัง) */
+  --backdrop-img: url("./assets/backdrop-day.png");
+  --backdrop-opacity: .45;
 
   color-scheme: light;
 }
@@ -96,7 +115,6 @@
   --ink-3: #8f8d86;
   --ink-4: #5d5b56;
   --scrim: rgb(0 0 0 / 0.55);
-  --grid-line: rgb(255 255 255 / 0.035);
 
   --ok: #6cc28c;      --ok-soft: #1c2c21;
   --warn: #e3ad4b;    --warn-soft: #2e2615;
@@ -108,6 +126,20 @@
   --acc-ink: #141413;
   --acc-soft: #262623;
   --acc-text: #f3f2ed;
+  --hl: #f6c843;
+  --hl-soft: #2f2812;
+  --hl-ink: #f6c843;
+
+  --btn-raised: inset 0 1px 0 rgb(255 255 255 / .05), 0 1px 2px rgb(0 0 0 / .45), 0 3px 8px -2px rgb(0 0 0 / .45);
+  --btn-raised-hover: inset 0 1px 0 rgb(255 255 255 / .07), 0 1px 2px rgb(0 0 0 / .5), 0 9px 20px -6px rgb(0 0 0 / .7);
+  --btn-solid: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -2px 0 rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .5), 0 4px 12px -3px rgb(0 0 0 / .6);
+  --btn-solid-hover: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -2px 0 rgb(0 0 0 / .14), 0 2px 3px rgb(0 0 0 / .5), 0 10px 26px -6px color-mix(in srgb, var(--hl) 38%, transparent);
+  --btn-press: inset 0 2px 5px rgb(0 0 0 / .3);
+  --btn-press-soft: inset 0 1px 3px rgb(0 0 0 / .5);
+  --btn-gloss: linear-gradient(180deg, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 60%);
+  --sheen: color-mix(in srgb, var(--hl) 40%, transparent);
+  --backdrop-img: url("./assets/backdrop-night.png");
+  --backdrop-opacity: .6;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / calc(0.3 * var(--elev)));
   --shadow-md: 0 1px 2px rgb(0 0 0 / calc(0.3 * var(--elev))), 0 8px 22px -8px rgb(0 0 0 / calc(0.5 * var(--elev)));
@@ -125,6 +157,13 @@
 [data-theme="dark"][data-palette="matcha"] { --acc: #7cc49b; --acc-ink: #0f1f16; --acc-soft: #1b2a21; --acc-text: #8fd1ab; }
 [data-theme="dark"][data-palette="soda"]   { --acc: #82a9f2; --acc-ink: #0d1830; --acc-soft: #19243a; --acc-text: #99b9f5; }
 [data-theme="dark"][data-palette="sakura"] { --acc: #ec92b2; --acc-ink: #2a0f19; --acc-soft: #321c25; --acc-text: #f2a6c1; }
+/* palettes: highlight */
+[data-palette="matcha"] { --hl: #4c9d63; --hl-soft: #e1f0e5; --hl-ink: #2f6b4a; }
+[data-palette="soda"]   { --hl: #3b8de0; --hl-soft: #e0edfc; --hl-ink: #2459b8; }
+[data-palette="sakura"] { --hl: #df6f98; --hl-soft: #fbe3ec; --hl-ink: #b8436b; }
+[data-theme="dark"][data-palette="matcha"] { --hl: #7cc49b; --hl-soft: #1b2a21; --hl-ink: #8fd1ab; }
+[data-theme="dark"][data-palette="soda"]   { --hl: #82a9f2; --hl-soft: #19243a; --hl-ink: #99b9f5; }
+[data-theme="dark"][data-palette="sakura"] { --hl: #ec92b2; --hl-soft: #321c25; --hl-ink: #f2a6c1; }
 
 /* ------------------------------------------------------------------ base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -147,12 +186,18 @@ body {
 }
 /* Page scroll is locked only while a sheet/dialog/palette is open (layers.ts). */
 html.layer-open, html.layer-open body { overflow: hidden; }
-/* faint field-guide grid (settings → texture) */
-html[data-texture="on"] body {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Dithered pixel-art landscape behind everything (settings → พื้นหลัง).
+   Fixed, so it never repaints on scroll; faded hard at the top where page
+   titles sit and strongest along the bottom edge. */
+html[data-backdrop="on"] body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  pointer-events: none;
+  background: var(--backdrop-img) center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  opacity: var(--backdrop-opacity);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / .18), rgb(0 0 0 / .5) 45%, #000 92%);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / .18), rgb(0 0 0 / .5) 45%, #000 92%);
 }
 
 h1, h2, h3, h4 { margin: 0; font-weight: 400; color: var(--ink); line-height: 1.15; }
@@ -163,13 +208,33 @@ button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
-::selection { background: var(--sun-soft); color: var(--ink); }
+::selection { background: var(--hl-soft); color: var(--ink); }
 
 .serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
 .mono { font-family: var(--font-mono); }
 .tnum { font-variant-numeric: tabular-nums; }
 .muted { color: var(--ink-3); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------------------------------------------------------- tactile bits */
+/* Light sweep across glossy dark pills on hover. */
+.fx-shine { position: relative; overflow: hidden; isolation: isolate; }
+.fx-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 32%, var(--sheen) 50%, transparent 68%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) {
+  .fx-shine:hover:not(:disabled)::after { transform: translateX(120%); transition: transform .8s var(--ease); }
+}
+/* Round icon buttons: lift into a little raised disc on hover, press in on tap. */
+.tap {
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+@media (hover: hover) {
+  .tap:hover:not(:disabled) { background: var(--btn-face); color: var(--ink); box-shadow: var(--btn-raised-hover), 0 0 0 1px var(--line); transform: translateY(-1px); }
+}
+.tap:active:not(:disabled) { background: var(--sunk); box-shadow: var(--btn-press-soft); transform: scale(.94); }
 
 /* text inputs share one look */
 .field-input {
@@ -185,7 +250,7 @@ button:disabled { cursor: default; }
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .field-input::placeholder { color: var(--ink-4); }
-.field-input:focus { border-color: var(--ink-3); box-shadow: 0 0 0 3px var(--acc-soft); }
+.field-input:focus { border-color: var(--hl); box-shadow: 0 0 0 3px var(--hl-soft); }
 textarea.field-input { resize: vertical; min-height: 88px; line-height: 1.5; }
 
 /* scrollbars */
