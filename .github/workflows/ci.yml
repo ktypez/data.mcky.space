@@ -10,10 +10,13 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Runner: InstaBox (instabox.sh). The InstaBox GitHub App registers a fresh
+# Ubuntu 24.04 box per job and deletes it when the job ends.
+# Rollback: set runs-on back to ubuntu-latest.
 jobs:
   checks:
     name: check · test · build
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v5
 
