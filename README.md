@@ -72,6 +72,7 @@ npm run deploy -w api    # wrangler deploy — เปลี่ยน production 
 ```
 
 - ทุก endpoint เดิมยังอยู่และตอบรูปแบบเดิม (`/api/clients`, `/list`, `/map`, `/count`, `/search`, `/:id`, `/trash`, `/api/photo-request`, `/api/profile/theme`, `/api/audit`, `/api/auth`, `/api/ping`)
+- `GET /api/clients/clip?name=<ชื่อ>` — ข้อความคลิปบอร์ด (`text/plain`) แบบเดียวกับปุ่มคัดลอกบนเว็บ ค้นจากชื่อลูกค้า/ชื่อร้าน/สาขา เลือกรายการที่อัปเดตล่าสุด (ใช้ `clientClip` ร่วมกับเว็บผ่าน `@ledger/shared`); ไม่พบ → `404`
 - อ่านข้อมูล: revision ETag + `no-cache` → โหลดซ้ำได้ 304; ถังขยะเก็บ 30 วัน; maintenance รายวัน (cron `17 20 * * *`) ล้างรายการหมดอายุและ audit log เก่า
 - ในเครื่อง: `DEV_ADMIN_TOKEN` ใน `api/.dev.vars` (gitignored) ใช้เป็น bearer token ได้เฉพาะ localhost
 

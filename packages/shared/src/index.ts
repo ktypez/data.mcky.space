@@ -89,3 +89,45 @@ export function thumbUrl(full: string | null | undefined): string | null {
   if (!m) return null
   return `${m[1]}t/${m[2]}.jpg${m[3] ?? ''}`
 }
+
+// ---------------------------------------------------------------------------
+// Clipboard text — the single format behind the web copy button and
+// GET /api/clients/clip. Lives here so both sides can never drift apart.
+// ---------------------------------------------------------------------------
+
+const stripLabel = (v: string, label: string) => (v || '').trim().replace(new RegExp(`^${label}[\\s:]*\\s*`), '')
+const shopNameValue = (v: string) => stripLabel(v, 'ร้าน') || (v || '').trim()
+
+/** Branch text with a leading "สาขา" label removed. */
+export const branchValue = (v: string) => stripLabel(v, 'สาขา')
+export const googleMapsUrl = (lat: number, lng: number) => `https://maps.google.com/?q=${lat},${lng}`
+
+/** Minimal decoded fields needed to render the clipboard text. */
+export interface ClipSource {
+  names?: string[]
+  shopNames?: string[]
+  /** Display title fallback: first shop name, else first customer name. */
+  name?: string
+  /** First customer name fallback. */
+  customer?: string
+  branch?: string
+  address?: string
+  lat?: number | null
+  lng?: number | null
+}
+
+/** Name / shop / branch / address / maps — exactly the legacy copy output. */
+export function clientClip(c: ClipSource): string {
+  const names = c.names ?? []
+  const shops = c.shopNames ?? []
+  const customer = c.customer ?? names[0] ?? ''
+  const title = c.name ?? shops[0] ?? names[0] ?? ''
+  const parts: string[] = []
+  for (const n of names.length ? names : customer ? [customer] : []) parts.push(`👤 : ${n}`)
+  for (const s of shops.length ? shops : title ? [title] : []) parts.push(`🏠 : ${shopNameValue(s)}`)
+  const branch = branchValue(c.branch ?? '')
+  if (branch) parts.push(`สาขา : ${branch}`)
+  if (c.address) parts.push(`ที่อยู่ : ${c.address}`)
+  if (typeof c.lat === 'number' && typeof c.lng === 'number') parts.push(`แผนที่ : ${googleMapsUrl(c.lat, c.lng)}`)
+  return parts.join('\n')
+}

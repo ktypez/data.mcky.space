@@ -1,4 +1,8 @@
-import type { Client } from './model'
+import { branchValue, clientClip, googleMapsUrl } from '@ledger/shared'
+
+// Clipboard text lives in @ledger/shared — the web button and the API's
+// /api/clients/clip endpoint share the exact same formatter.
+export { branchValue, clientClip, googleMapsUrl }
 
 const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
@@ -47,23 +51,7 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-// --- clipboard text: identical output to the previous ledger ---
-const stripLabel = (v: string, label: string) => (v || '').trim().replace(new RegExp(`^${label}[\\s:]*\\s*`), '')
-const shopNameValue = (v: string) => stripLabel(v, 'ร้าน') || (v || '').trim()
-export const branchValue = (v: string) => stripLabel(v, 'สาขา')
-export const googleMapsUrl = (lat: number, lng: number) => `https://maps.google.com/?q=${lat},${lng}`
-
-/** Name / shop / branch / address / maps — exactly the old copy output. */
-export function clientClip(c: Pick<Client, 'names' | 'customer' | 'shopNames' | 'name' | 'branch' | 'address' | 'lat' | 'lng'>): string {
-  const parts: string[] = []
-  for (const n of c.names?.length ? c.names : c.customer ? [c.customer] : []) parts.push(`👤 : ${n}`)
-  for (const s of c.shopNames?.length ? c.shopNames : c.name ? [c.name] : []) parts.push(`🏠 : ${shopNameValue(s)}`)
-  const branch = branchValue(c.branch)
-  if (branch) parts.push(`สาขา : ${branch}`)
-  if (c.address) parts.push(`ที่อยู่ : ${c.address}`)
-  if (typeof c.lat === 'number' && typeof c.lng === 'number') parts.push(`แผนที่ : ${googleMapsUrl(c.lat, c.lng)}`)
-  return parts.join('\n')
-}
+// --- clipboard text: re-exported from @ledger/shared (one format for web + api) ---
 
 export const fmtBytes = (b: number) =>
   b < 1024 ? `${b} B` : b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`

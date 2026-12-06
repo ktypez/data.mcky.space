@@ -17,9 +17,10 @@ import {
   RawClientShape, THEME_IDS,
 } from './models'
 import {
-  countClients, createClient, getClient, listClients, listLite, mapPoints, searchClients,
+  countClients, createClient, findClientForClip, getClient, listClients, listLite, mapPoints, searchClients,
   softDeleteClient, updateClient, type Result,
 } from './services/clients'
+import { rowClip } from './lib/clip'
 import { cachedByRevision } from './services/edge-cache'
 import { maybeDailyMaintenance, runMaintenance } from './services/maintenance'
 import { handlePhotoRequest } from './services/photos'
@@ -107,6 +108,19 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   }, {
     query: t.Object({ q: t.Optional(t.String({ maxLength: 200 })) }),
     response: t.Array(RawClientShape),
+  })
+
+  // Plain-text clipboard, matched by name/shop/branch. Declared before
+  // /:id so "clip" is never parsed as a client id. Text is byte-identical
+  // to the web copy button (both use clientClip from @ledger/shared).
+  .get('/api/clients/clip', async ({ query, set }) => {
+    const row = await findClientForClip(query.name ?? '')
+    if (!row) return status(404, { error: 'Not found' })
+    set.headers['Content-Type'] = 'text/plain; charset=utf-8'
+    return rowClip(row)
+  }, {
+    query: t.Object({ name: t.Optional(t.String({ maxLength: 200 })) }),
+    response: { 404: ErrorShape },
   })
 
   // ------------------------------------------------------------- writes

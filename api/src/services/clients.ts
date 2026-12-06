@@ -102,6 +102,23 @@ export async function getClient(id: string) {
   return row ?? null
 }
 
+/** Most-recent client whose name/shop/branch matches every keyword — backs
+ *  GET /api/clients/clip (same matching rules as /search, but one row). */
+export async function findClientForClip(name: string) {
+  const keywords = name.trim().split(/\s+/).filter(Boolean).slice(0, 5)
+  if (keywords.length === 0) return null
+  const conditions = keywords.map((kw) => {
+    const pattern = likeContains(kw)
+    return or(
+      sql`${clients.name} LIKE ${pattern} ESCAPE '\\'`,
+      sql`${clients.shopName} LIKE ${pattern} ESCAPE '\\'`,
+      sql`${clients.branch} LIKE ${pattern} ESCAPE '\\'`,
+    )
+  })
+  const [row] = await getDb().select().from(clients).where(and(...conditions)).orderBy(...byRecent).limit(1)
+  return row ?? null
+}
+
 // ---------------------------------------------------------------- writes
 // Every mutation is ONE atomic D1 batch: row change + revision bump + audit
 // row + idempotency record. Before, these were 3–4 sequential round trips
