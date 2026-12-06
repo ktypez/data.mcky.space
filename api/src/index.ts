@@ -116,7 +116,9 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   .get('/api/clients/clip', async ({ query, set }) => {
     const row = await findClientForClip(query.name ?? '')
     if (!row) return status(404, { error: 'Not found' })
-    set.headers['Content-Type'] = 'text/plain; charset=utf-8'
+    // Lowercase key: Elysia checks `set.headers['content-type']` before adding
+    // its own default, so a capitalized key would duplicate the header.
+    set.headers['content-type'] = 'text/plain; charset=utf-8'
     return rowClip(row)
   }, {
     query: t.Object({ name: t.Optional(t.String({ maxLength: 200 })) }),
