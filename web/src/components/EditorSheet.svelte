@@ -45,9 +45,10 @@
   let error = $state('')
   let confirmLeave = $state(false)
 
-  const snapshot = () => JSON.stringify([names, shops, branch, address, lat, lng, images, badge, notes])
-  const initial = snapshot()
-  const dirty = $derived(snapshot() !== initial)
+  const fieldsSnapshot = () => JSON.stringify([names, shops, branch, address, lat, lng, badge, notes])
+  const initialFields = fieldsSnapshot()
+  const imagesChanged = $derived(images.length !== originalImages.length || images.some((src, i) => src !== originalImages[i]))
+  const dirty = $derived(imagesChanged || fieldsSnapshot() !== initialFields)
   const hasName = $derived(names.some((n) => n.trim()) || shops.some((s) => s.trim()))
 
   function requestClose() {

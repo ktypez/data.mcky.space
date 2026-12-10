@@ -4,7 +4,8 @@
    - Cache is a fallback for offline only; every navigation revalidates.
    - Bump CACHE when the shell changes; activate() deletes every other cache
      (including old workbox caches from the previous app). */
-const CACHE = 'data-ledger-shell-v4';
+const CACHE = 'data-ledger-shell-v5';
+const NETWORK_FALLBACK_TIMEOUT_MS = 4000;
 
 self.addEventListener('install', (event) => {
   // Do NOT skipWaiting here: the UI shows an update modal first, then asks us.
@@ -53,13 +54,17 @@ async function networkFirst(req, isNav) {
   const cache = await caches.open(CACHE);
   // Every SPA route (/, /trash, /?c=id …) is the same document: store it once.
   const key = isNav ? '/index.html' : req;
+  const hit = await cache.match(key);
+  const controller = hit ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), NETWORK_FALLBACK_TIMEOUT_MS) : null;
   try {
-    const res = await fetch(req, { cache: 'no-store' });
+    const res = await fetch(req, { cache: 'no-store', signal: controller?.signal });
     if (res && res.ok && res.type === 'basic') cache.put(key, res.clone());
     return res;
   } catch (err) {
-    const hit = await cache.match(key);
     if (hit) return hit;
     throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }

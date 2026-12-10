@@ -23,10 +23,11 @@ export const catalog = $state({
 })
 
 let inflight: Promise<void> | null = null
+let inflightAbort: AbortController | null = null
 let lastFetch = 0
 
-async function fetchAll(): Promise<void> {
-  const rows = await api<ClientRow[]>('/api/clients?limit=all')
+async function fetchAll(signal?: AbortSignal): Promise<void> {
+  const rows = await api<ClientRow[]>('/api/clients?limit=all', { signal })
   const list = (Array.isArray(rows) ? rows : []).map(normalize)
   catalog.list = list
   catalog.error = null
@@ -35,13 +36,20 @@ async function fetchAll(): Promise<void> {
   void idbSet(SNAPSHOT_KEY, rows)
 }
 
-/** First load: snapshot → network. `force` re-runs even after success. */
+/** First load: snapshot → network. `force` cancels any stalled load and re-runs. */
 export function loadClients(force = false): Promise<void> {
-  if (inflight) return inflight
+  if (inflight) {
+    if (!force) return inflight
+    inflightAbort?.abort()
+    inflight = null
+  }
   if (catalog.fresh && !force) return Promise.resolve()
+  const controller = new AbortController()
+  inflightAbort = controller
   inflight = (async () => {
     if (!catalog.fresh && catalog.list.length === 0) {
       const snap = await idbGet<ClientRow[]>(SNAPSHOT_KEY)
+      if (controller.signal.aborted) return
       if (Array.isArray(snap) && snap.length && !catalog.fresh) {
         catalog.list = snap.map(normalize)
         catalog.loading = false
@@ -50,13 +58,17 @@ export function loadClients(force = false): Promise<void> {
     if (catalog.list.length === 0) catalog.loading = true
     catalog.error = null
     try {
-      await fetchAll()
+      await fetchAll(controller.signal)
     } catch (e) {
+      if (controller.signal.aborted) return
       // Keep a cached list visible; only surface the error when empty.
       if (catalog.list.length === 0) catalog.error = e instanceof Error ? e.message : String(e)
     } finally {
-      catalog.loading = false
-      inflight = null
+      if (inflightAbort === controller) {
+        catalog.loading = false
+        inflight = null
+        inflightAbort = null
+      }
     }
   })()
   return inflight

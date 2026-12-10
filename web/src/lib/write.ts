@@ -30,6 +30,7 @@ async function uploadPhotos(clientId: string, base64: string[], deleted: string[
   const data = await api<{ images: string[] }>('/api/photo-request', {
     method: 'POST',
     auth: true,
+    timeoutMs: 45_000,
     body: { clientId, images: base64, deletedImages: deleted, thumbs: base64.map((u) => thumbs[u] ?? null) },
   })
   return data.images ?? []
