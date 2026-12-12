@@ -11,7 +11,7 @@ self.addEventListener('install', (event) => {
   // Do NOT skipWaiting here: the UI shows an update modal first, then asks us.
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(['/', '/index.html', '/favicon.ico', '/favicon-32.png', '/manifest.webmanifest']))
+      .then((c) => c.addAll(['/', '/index.html', '/favicon.ico', '/favicon-32.png', '/favicon.svg', '/apple-touch-icon.png', '/manifest.webmanifest']))
       .catch(() => {})
   );
 });

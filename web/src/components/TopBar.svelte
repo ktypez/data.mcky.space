@@ -1,5 +1,4 @@
 <script lang="ts">
-  import sunflower from '../assets/sunflower.png'
   import { auth, login, logout } from '../lib/auth.svelte'
   import { prefs, cycleMode } from '../lib/prefs.svelte'
   import { go, route } from '../lib/router.svelte'
@@ -36,7 +35,7 @@
 
 <header class="top">
   <a class="brand" href="/" onclick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go('ledger') }}>
-    <img class="mini-mark" src={sunflower} alt="" width="16" height="48" />
+    <img class="mini-mark" src="/favicon.svg" alt="" width="28" height="28" />
     <span class="serif word">DATA Ledger</span>
   </a>
 
@@ -77,7 +76,7 @@
   .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; color: var(--ink); }
   .find { flex: 1; min-width: 0; max-width: 480px; margin-inline: auto; }
   .word { font-size: 26px; line-height: 1; letter-spacing: -0.015em; }
-  .mini-mark { display: none; height: 30px; width: auto; image-rendering: pixelated; }
+  .mini-mark { display: none; height: 28px; width: 28px; border-radius: 8px; }
 
   .actions { display: flex; align-items: center; gap: 8px; flex: none; }
   .icon-btn {

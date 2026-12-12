@@ -1,5 +1,5 @@
 <script lang="ts">
-  import sunflower from '../assets/sunflower.png'
+  // brand mark now served from /favicon.svg
   import { route, go, pathFor } from '../lib/router.svelte'
   import { auth } from '../lib/auth.svelte'
   import { catalog } from '../lib/clients.svelte'
@@ -20,7 +20,7 @@
 
 <aside class="rail" aria-label="เมนูหลัก">
   <a class="mark" href="/" onclick={(e) => nav(e, 'ledger')} aria-label="DATA Ledger — หน้าแรก">
-    <img src={sunflower} alt="" width="62" height="190" />
+    <img src="/favicon.svg" alt="" width="40" height="40" />
   </a>
 
   <nav>
@@ -48,7 +48,7 @@
   }
   .mark { display: block; width: max-content; padding: 2px 8px; margin-left: 4px; border-radius: var(--r-sm); }
   .mark img {
-    width: 52px; height: auto; image-rendering: pixelated;
+    width: 40px; height: 40px; border-radius: 10px;
     transform-origin: 50% 100%;
     transition: transform var(--dur-slow) var(--ease-spring);
   }
