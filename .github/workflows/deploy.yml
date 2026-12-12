@@ -9,12 +9,9 @@ concurrency:
   group: deploy-web
   cancel-in-progress: false
 
-# Runner: InstaBox (instabox.sh). The InstaBox GitHub App registers a fresh
-# Ubuntu 24.04 box per job and deletes it when the job ends.
-# Rollback: set runs-on back to ubuntu-latest.
 jobs:
   deploy:
-    runs-on: instabox-medium
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
