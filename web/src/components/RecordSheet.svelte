@@ -130,7 +130,7 @@
       </section>
     {/if}
 
-    <section class="section">
+    <section class="section details-card">
       <h3>รายละเอียด</h3>
       <dl>
         <div><dt>ที่อยู่</dt><dd>{client.address || '—'}</dd></div>
@@ -228,6 +228,10 @@
   h3 { font-size: var(--fs-xs); color: var(--ink-3); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   dl { margin: 0; }
   dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .details-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+  .details-card h3 { padding: 14px 18px 10px; }
+  .details-card dl div { padding: 11px 18px; }
+  .details-card dl div:last-child { border-bottom: 0; }
   dt { font-size: var(--fs-sm); color: var(--ink-3); }
   dd { margin: 0; font-size: var(--fs-sm); color: var(--ink); word-break: break-word; }
   dd.mono, .foot { font-size: var(--fs-xs); }
