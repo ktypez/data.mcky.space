@@ -1,10 +1,9 @@
 /* History router.
    Pages are real paths:  /  /settings  /trash  /tokens
-   Sheets are query params on top of the current page, so they are
-   deep-linkable and the browser back button closes them naturally:
-     ?c=<id>      record sheet   (same link format as the old app)
-     ?edit=<id>   editor for an existing record
-     ?new=1       editor for a new record
+   Record details and editors use real pages:
+      /c/<id>      record detail (legacy ?c=<id> links remain supported)
+      /edit/<id>   editor for an existing record
+      /add         editor for a new record
    Legacy links ?view=trash / ?view=tokens are rewritten on load. */
 
 export type Page = 'ledger' | 'settings' | 'trash' | 'tokens' | 'notfound'
@@ -25,11 +24,13 @@ function pageOf(pathname: string): Page {
 
 function snapshot() {
   const url = new URL(window.location.href)
+  const editPath = url.pathname.match(/^\/edit\/([^/]+)\/?$/)
+  const recordPath = url.pathname.match(/^\/c\/([^/]+)\/?$/)
   return {
-    page: pageOf(url.pathname),
-    record: url.searchParams.get('c'),
-    edit: url.searchParams.get('edit'),
-    isNew: url.searchParams.has('new'),
+    page: url.pathname === '/add' || editPath || recordPath ? 'ledger' : pageOf(url.pathname),
+    record: recordPath ? decodeURIComponent(recordPath[1]) : url.searchParams.get('c'),
+    edit: editPath ? decodeURIComponent(editPath[1]) : url.searchParams.get('edit'),
+    isNew: url.pathname.replace(/\/+$/, '') === '/add' || url.searchParams.has('new'),
   }
 }
 
@@ -56,6 +57,12 @@ export function initRouter(): () => void {
     url.pathname = PATHS[legacy]
     write(url, true)
   }
+  const legacyRecord = url.searchParams.get('c')
+  if (legacyRecord) {
+    url.searchParams.delete('c')
+    url.pathname = `/c/${encodeURIComponent(legacyRecord)}`
+    write(url, true)
+  }
   window.addEventListener('popstate', sync)
   return () => window.removeEventListener('popstate', sync)
 }
@@ -76,24 +83,28 @@ function withSheet(params: Record<string, string | null>): URL {
 }
 
 export function openRecord(id: string): void {
-  // Switching sheets reuses the overlay entry instead of stacking history.
-  write(withSheet({ c: id }), isOverlayEntry(), { overlay: true })
+  write(new URL(`/c/${encodeURIComponent(id)}`, window.location.origin), false)
 }
 
 export function openEditor(id: string | null = null): void {
-  write(withSheet(id ? { edit: id } : { new: '1' }), isOverlayEntry(), { overlay: true })
+  const url = new URL(id ? `/edit/${encodeURIComponent(id)}` : '/add', window.location.origin)
+  write(url, false)
 }
 
 /** Save finished: swap editor → record without adding history. */
 export function swapToRecord(id: string): void {
-  write(withSheet({ c: id }), true)
+  const url = new URL(`/c/${encodeURIComponent(id)}`, window.location.origin)
+  write(url, true)
 }
 
 export function closeSheet(): void {
-  if (isOverlayEntry()) history.back()
+  if (route.isNew || route.edit || route.record) {
+    if (history.length > 1) history.back()
+    else write(new URL('/', window.location.origin), true)
+  } else if (isOverlayEntry()) history.back()
   else write(withSheet({}), true)
 }
 
 export function recordLink(id: string): string {
-  return `${window.location.origin}/?c=${encodeURIComponent(id)}`
+  return `${window.location.origin}/c/${encodeURIComponent(id)}`
 }
