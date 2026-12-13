@@ -7,7 +7,6 @@
   import { upsertClient, refreshClients } from '../lib/clients.svelte'
   import { closeSheet, swapToRecord } from '../lib/router.svelte'
   import { toast, burstAt } from '../lib/feedback.svelte'
-  import Sheet from './Sheet.svelte'
   import Dialog from './Dialog.svelte'
   import Button from './Button.svelte'
   import Icon from './Icon.svelte'
@@ -114,13 +113,13 @@
 
 <svelte:window onkeydown={onkey} />
 
-<Sheet label={isEdit ? 'แก้ไขลูกค้า' : 'เพิ่มลูกค้าใหม่'} onclose={requestClose}>
-  {#snippet header()}
-    <span>{isEdit ? 'แก้ไขระเบียน' : 'ระเบียนใหม่'}{#if dirty} · <span class="dirty">ยังไม่บันทึก</span>{/if}</span>
-  {/snippet}
-
+<section class="editor-page" aria-label={isEdit ? 'แก้ไขลูกค้า' : 'เพิ่มลูกค้าใหม่'}>
+  <header class="page-header">
+    <div><span class="eyebrow">{isEdit ? 'แก้ไขระเบียน' : 'ระเบียนใหม่'}{#if dirty} · <span class="dirty">ยังไม่บันทึก</span>{/if}</span>
+      <h1 class="serif">{isEdit ? 'แก้ไขลูกค้า' : 'เพิ่มลูกค้าใหม่'}</h1></div>
+    <Button variant="ghost" onclick={requestClose}>ยกเลิก</Button>
+  </header>
   <form class="form" onsubmit={(e) => { e.preventDefault(); void save() }}>
-    <h2 class="serif">{isEdit ? 'แก้ไขลูกค้า' : 'เพิ่มลูกค้าใหม่'}</h2>
 
     <fieldset>
       <legend>ชื่อลูกค้า</legend>
@@ -187,12 +186,12 @@
     {#if error}<p class="err" role="alert">{error}</p>{/if}
   </form>
 
-  {#snippet footer()}
+  <footer class="page-footer">
     <Button icon="check" onclick={save} disabled={saving}>{saving ? 'กำลังบันทึก…' : 'บันทึก'}</Button>
     <Button variant="ghost" onclick={requestClose} disabled={saving}>ยกเลิก</Button>
     <span class="kb muted">Ctrl/⌘ + Enter</span>
-  {/snippet}
-</Sheet>
+  </footer>
+</section>
 
 {#if photoModal}
   <PhotoUpload onclose={() => (photoModal = false)} onadd={(data, thumb) => {
@@ -212,8 +211,12 @@
 
 <style>
   .dirty { color: var(--warn); }
-  .form { display: flex; flex-direction: column; gap: 22px; padding: 22px 24px 32px; }
-  h2 { font-size: var(--fs-2xl); letter-spacing: -0.015em; }
+  .editor-page { width: min(100% - 40px, 780px); margin: 0 auto; padding: 28px 0 calc(40px + env(safe-area-inset-bottom)); }
+  .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: var(--fs-xs); color: var(--ink-3); }
+  h1 { margin-top: 5px; font-size: var(--fs-2xl); letter-spacing: -0.015em; }
+  .form { display: flex; flex-direction: column; gap: 22px; padding: 24px 0; }
+  .page-footer { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
   legend, .lbl { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; margin-bottom: 8px; font-size: var(--fs-xs); font-weight: 500; color: var(--ink-2); }
   fieldset legend { margin-bottom: 0; padding-bottom: 8px; }
@@ -241,7 +244,7 @@
   .kb { margin-left: auto; font-size: var(--fs-2xs); }
 
   @media (max-width: 640px) {
-    .form { padding: 18px 18px 28px; }
+    .editor-page { width: min(100% - 36px, 780px); padding-top: 20px; }
     .grid2 { grid-template-columns: 1fr; }
     .kb { display: none; }
   }

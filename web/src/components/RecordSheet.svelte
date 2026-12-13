@@ -10,7 +10,6 @@
   import { toast, burstAt } from '../lib/feedback.svelte'
   import { plusCode } from '../lib/geo'
   import { layer } from '../lib/layers'
-  import Sheet from './Sheet.svelte'
   import Dialog from './Dialog.svelte'
   import Button from './Button.svelte'
   import Badge from './Badge.svelte'
@@ -85,11 +84,11 @@
   }
 </script>
 
-<Sheet label="รายละเอียดลูกค้า" onclose={closeSheet}>
-  {#snippet header()}
+<article class="detail-page" aria-label="รายละเอียดลูกค้า">
+  <header class="page-header">
+    <button class="back" onclick={closeSheet}><Icon name="chevron-left" size={17} /> กลับ</button>
     <span class="crumb">สมุดทะเบียน <Icon name="chevron-right" size={12} /> <span class="mono">#{client.id.slice(0, 8)}</span></span>
-  {/snippet}
-
+  </header>
   <div class="content">
     <div class="media" role="presentation" onpointerdown={onDown} onpointerup={onUp}>
       {#if photo && !broken[photo]}
@@ -161,7 +160,7 @@
 
     <p class="foot mono">record {client.id} · สร้าง {fmtDateTime(client.createdAt)}</p>
   </div>
-</Sheet>
+</article>
 
 {#if confirmDelete}
   <Dialog title="ย้ายไปถังขยะ?" icon="trash" tone="warn" onclose={() => !deleting && (confirmDelete = false)}>
@@ -190,7 +189,11 @@
 <style>
   .crumb { display: inline-flex; align-items: center; gap: 6px; }
   .crumb .mono { font-size: var(--fs-2xs); }
-  .content { padding: 22px 24px 28px; }
+  .detail-page { width: min(100% - 40px, 900px); margin: 0 auto; padding: 18px 0 40px; }
+  .page-header { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .back { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: var(--r-pill); color: var(--ink-2); font-size: var(--fs-sm); }
+  .back:hover { background: var(--surface-2); color: var(--ink); }
+  .content { padding: 0 0 28px; }
 
   .media {
     position: relative; aspect-ratio: 4 / 3;
@@ -254,5 +257,5 @@
   .lb-count { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: rgb(255 255 255 / .8); font-size: var(--fs-xs); }
   .lb-close { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: rgb(255 255 255 / .12); color: #fff; font-size: var(--fs-sm); }
   @keyframes fade { from { opacity: 0; } }
-  @media (max-width: 640px) { .content { padding: 16px 18px 24px; } dl div { grid-template-columns: 96px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .detail-page { width: min(100% - 36px, 900px); padding-top: 14px; } dl div { grid-template-columns: 96px minmax(0, 1fr); } }
 </style>

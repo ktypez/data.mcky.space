@@ -57,6 +57,13 @@
   <div class="main">
     <TopBar />
     <main id="content">
+      {#if route.isNew || route.edit}
+        {#if canEdit}
+          {#key route.edit ?? 'new'}<EditorSheet client={editClient ?? null} />{/key}
+        {:else if !auth.checking && !auth.signedIn}
+          {#if editClient}<RecordSheet client={editClient} />{/if}
+        {/if}
+      {:else}
       {#key route.page}
         <div class="page-in">
           {#if route.page === 'ledger'}<Ledger />
@@ -66,19 +73,13 @@
           {:else}<NotFound />{/if}
         </div>
       {/key}
+      {/if}
     </main>
   </div>
 </div>
 <TabBar />
 
-{#if route.isNew || route.edit}
-  {#if canEdit}
-    {#key route.edit ?? 'new'}<EditorSheet client={editClient ?? null} />{/key}
-  {:else if !auth.checking && !auth.signedIn}
-    <!-- Signed-out deep link to the editor: fall back to the record view. -->
-    {#if editClient}<RecordSheet client={editClient} />{/if}
-  {/if}
-{:else if recordClient}
+{#if !route.isNew && !route.edit && recordClient}
   <RecordSheet client={recordClient} />
 {/if}
 {#if sheetMissing}<span class="sr-only" role="status">ไม่พบระเบียนนี้</span>{/if}
