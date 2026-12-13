@@ -63,6 +63,8 @@
         {:else if !auth.checking && !auth.signedIn}
           {#if editClient}<RecordSheet client={editClient} />{/if}
         {/if}
+      {:else if recordClient}
+        <RecordSheet client={recordClient} />
       {:else}
       {#key route.page}
         <div class="page-in">
@@ -79,9 +81,6 @@
 </div>
 <TabBar />
 
-{#if !route.isNew && !route.edit && recordClient}
-  <RecordSheet client={recordClient} />
-{/if}
 {#if sheetMissing}<span class="sr-only" role="status">ไม่พบระเบียนนี้</span>{/if}
 
 <Toaster />
