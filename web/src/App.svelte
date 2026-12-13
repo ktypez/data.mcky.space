@@ -81,9 +81,6 @@
 </div>
 <TabBar />
 
-{#if !route.isNew && !route.edit && recordClient}
-  <RecordSheet client={recordClient} />
-{/if}
 {#if sheetMissing}<span class="sr-only" role="status">ไม่พบระเบียนนี้</span>{/if}
 
 <Toaster />
