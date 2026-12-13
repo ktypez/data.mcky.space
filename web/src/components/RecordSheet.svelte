@@ -145,7 +145,7 @@
     </section>
 
     {#if hasCoords}
-      <section class="section">
+      <section class="section details-card coords-card">
         <h3>พิกัด</h3>
         <a class="coord" href={googleMapsUrl(client.lat!, client.lng!)} target="_blank" rel="noreferrer">
           <span class="pin"><Icon name="pin" size={18} /></span>
@@ -232,6 +232,8 @@
   .details-card h3 { padding: 14px 18px 10px; }
   .details-card dl div { padding: 11px 18px; }
   .details-card dl div:last-child { border-bottom: 0; }
+  .coords-card .coord { margin: 0; padding: 12px 18px; border: 0; border-radius: 0; }
+  .coords-card .coord:hover { background: var(--surface-2); }
   dt { font-size: var(--fs-sm); color: var(--ink-3); }
   dd { margin: 0; font-size: var(--fs-sm); color: var(--ink); word-break: break-word; }
   dd.mono, .foot { font-size: var(--fs-xs); }
