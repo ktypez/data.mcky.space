@@ -63,6 +63,8 @@
         {:else if !auth.checking && !auth.signedIn}
           {#if editClient}<RecordSheet client={editClient} />{/if}
         {/if}
+      {:else if recordClient}
+        <RecordSheet client={recordClient} />
       {:else}
       {#key route.page}
         <div class="page-in">
