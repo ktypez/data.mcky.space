@@ -7,15 +7,23 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const target = env.API_PROXY || 'https://data-api.fall3n.workers.dev'
+  // Dev bind (opt-in LAN): default localhost only. Set a single interface to
+  // reach the dev server from another device, e.g.
+  //   VITE_DEV_HOST=192.168.1.47 npm run dev    (trusted LAN only)
+  //   VITE_DEV_HOST=100.122.103.62 npm run dev  (Tailscale only — preferred)
+  // Named hosts (preview proxy/tunnel): add via
+  //   __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=<hostname>
+  // Never host:true/0.0.0.0 or allowedHosts:true — all interfaces + DNS rebinding.
+  const devHost = env.VITE_DEV_HOST || 'localhost'
   return {
     plugins: [svelte()],
     server: {
-      host: true,
+      host: devHost,
       port: 5173,
-      allowedHosts: true,
+      strictPort: true,
       proxy: { '/api': { target, changeOrigin: true, secure: true } },
     },
-    preview: { host: true, port: 4173 },
+    preview: { host: devHost, port: 4173, strictPort: true },
     build: {
       target: 'es2022',
       cssCodeSplit: true,
