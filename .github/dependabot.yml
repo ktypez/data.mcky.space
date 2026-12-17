@@ -16,6 +16,10 @@ updates:
       dev-tooling:
         dependency-type: development
         update-types: [patch, minor]
+    ignore:
+      # svelte-check@4.8.1 requires typescript ^5.0.0 || ^6.0.0 || ^7.1.0.
+      - dependency-name: "typescript"
+        versions: [">= 7.0.0 < 7.1.0"]
 
   - package-ecosystem: github-actions
     directory: /
