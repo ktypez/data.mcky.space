@@ -34,3 +34,6 @@ jobs:
 
       - name: Build web
         run: npm run build
+
+      - name: Runtime dependency audit
+        run: npm run audit:runtime
