@@ -162,7 +162,7 @@
     “{title(c)}” จะถูกลบถาวร รวมถึงรูปภาพทั้งหมด และไม่สามารถกู้คืนได้
     {#snippet actions()}
       <Button variant="ghost" size="sm" disabled={!!busyId} onclick={() => (confirmItem = null)}>ยกเลิก</Button>
-      <Button variant="danger" size="sm" icon="trash" disabled={!!busyId} onclick={() => forceDelete(c)}>{busyId ? 'กำลังลบ…' : 'ลบถาวร'}</Button>
+      <Button variant="danger" size="sm" icon="trash" disabled={!!busyId} onclick={() => forceDelete(c)} reserve={['กำลังลบ…', 'ลบถาวร']}>{busyId ? 'กำลังลบ…' : 'ลบถาวร'}</Button>
     {/snippet}
   </Dialog>
 {/if}
@@ -176,7 +176,7 @@
   .callout-ic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--sun-soft); color: var(--warn); }
   .err { margin-top: 14px; padding: 10px 14px; border-radius: var(--r-sm); background: var(--danger-soft); color: var(--danger); font-size: var(--fs-sm); }
 
-  .card { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; transition: box-shadow var(--dur) var(--ease); }
+  .card { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: clip; transition: box-shadow var(--dur) var(--ease); }
   .hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 12px; font-size: var(--fs-xs); color: var(--ink-3); }
   .keys { display: inline-flex; align-items: center; gap: 4px; }
   .lhead, .row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 220px; align-items: center; gap: 16px; padding: 0 20px; }

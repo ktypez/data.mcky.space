@@ -33,6 +33,7 @@
     width: min(100%, 400px); padding: 24px;
     border: 1px solid var(--line); border-radius: var(--r-lg);
     background: var(--surface); box-shadow: var(--shadow-lg);
+    overflow: clip;
     outline: none;
     animation: pop var(--dur-slow) var(--ease-spring);
   }

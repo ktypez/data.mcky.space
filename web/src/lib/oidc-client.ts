@@ -69,6 +69,8 @@ export class MckyOidc {
   private tokens: TokenSet | null = null
   private claims: Claims | null = null
   private listeners = new Set<() => void>()
+  private loginPrep: Promise<{ verifier: string; state: string; challenge: string }> | null = null
+  private loginStart: Promise<void> | null = null
 
   constructor(
     private readonly clientId: string,
@@ -161,25 +163,53 @@ export class MckyOidc {
     sessionStorage.setItem(key('return_to', this.clientId), url)
   }
 
-  async login(): Promise<void> {
-    const verifier = randomOpaque()
-    const state = randomOpaque()
-    const challenge = await pkceChallenge(verifier)
-    sessionStorage.setItem(key('pkce', this.clientId), verifier)
-    sessionStorage.setItem(key('state', this.clientId), state)
-    const url = new URL(AUTH_ENDPOINT)
-    url.searchParams.set('client_id', this.clientId)
-    url.searchParams.set('redirect_uri', this.redirectUri)
-    url.searchParams.set('response_type', 'code')
-    url.searchParams.set('scope', this.scopes)
-    url.searchParams.set('state', state)
-    url.searchParams.set('code_challenge', challenge)
-    url.searchParams.set('code_challenge_method', 'S256')
-    // Route through the portal page: it holds the Clerk session and will
-    // replay this authorize request with the proper Authorization header.
-    const portal = new URL('https://me.mcky.space/')
-    portal.searchParams.set('authorize', url.toString())
-    window.location.assign(portal.toString())
+  /** Precompute PKCE so a later login tap can redirect without a main-thread hash. */
+  prepareLogin(): Promise<{ verifier: string; state: string; challenge: string }> {
+    if (!this.loginPrep) {
+      this.loginPrep = (async () => {
+        const verifier = randomOpaque()
+        const state = randomOpaque()
+        return { verifier, state, challenge: await pkceChallenge(verifier) }
+      })().catch((err) => {
+        this.loginPrep = null
+        throw err
+      })
+    }
+    return this.loginPrep
+  }
+
+  login(): Promise<void> {
+    if (this.loginStart) return this.loginStart
+    this.loginStart = (async () => {
+      try {
+        const { verifier, state, challenge } = this.loginPrep
+          ? await this.loginPrep
+          : await this.prepareLogin()
+        this.loginPrep = null
+        // Give the click handler its own task before doing crypto-adjacent
+        // work and navigating. This avoids a >100ms long task on slower CPUs.
+        await new Promise<void>((resolve) => setTimeout(resolve, 0))
+        sessionStorage.setItem(key('pkce', this.clientId), verifier)
+        sessionStorage.setItem(key('state', this.clientId), state)
+        const url = new URL(AUTH_ENDPOINT)
+        url.searchParams.set('client_id', this.clientId)
+        url.searchParams.set('redirect_uri', this.redirectUri)
+        url.searchParams.set('response_type', 'code')
+        url.searchParams.set('scope', this.scopes)
+        url.searchParams.set('state', state)
+        url.searchParams.set('code_challenge', challenge)
+        url.searchParams.set('code_challenge_method', 'S256')
+        // Route through the portal page: it holds the Clerk session and will
+        // replay this authorize request with the proper Authorization header.
+        const portal = new URL('https://me.mcky.space/')
+        portal.searchParams.set('authorize', url.toString())
+        window.location.assign(portal.toString())
+      } catch (err) {
+        this.loginStart = null
+        throw err
+      }
+    })()
+    return this.loginStart
   }
 
   /** Returns a valid access token, refreshing it silently when needed. */

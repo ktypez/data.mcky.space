@@ -87,7 +87,7 @@
   .group { margin: 24px 0 8px 4px; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); }
   .card {
     border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
-    box-shadow: var(--shadow-card); overflow: hidden;
+    box-shadow: var(--shadow-card); overflow: clip; contain: layout paint;
     transition: box-shadow var(--dur) var(--ease), border-radius var(--dur) var(--ease);
   }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
@@ -99,26 +99,31 @@
 
   .swatches { display: flex; align-items: center; gap: 8px; }
   .sw {
-    width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
+    position: relative; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
     background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
     color: #fff; box-shadow: 0 0 0 1px var(--line), inset 0 1px 1px rgb(255 255 255 / .35), 0 2px 5px -1px rgb(0 0 0 / .25);
     transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease-spring);
   }
-  .sw:hover { transform: scale(1.08) translateY(-1px); }
+  @media (hover: hover) {
+    .sw:hover { transform: scale(1.08) translateY(-1px); }
+  }
   .sw:active { transform: scale(.94); }
-  .sw.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--hl), 0 3px 8px -2px rgb(0 0 0 / .3); }
+  .sw.on::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--hl); }
   .sw-name { min-width: 56px; margin-left: 4px; font-size: var(--fs-xs); color: var(--ink-3); }
 
   .fonts { display: flex; flex-wrap: wrap; gap: 6px; }
   .font {
-    height: 34px; padding: 0 14px; border-radius: var(--r-pill);
+    position: relative; height: 34px; padding: 0 14px; border-radius: var(--r-pill);
     border: 1px solid var(--line); background: var(--btn-face); color: var(--ink-2); font-size: var(--fs-sm);
     box-shadow: var(--btn-raised);
     transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   }
-  .font:hover { border-color: var(--line-2); color: var(--ink); box-shadow: var(--btn-raised-hover); }
+  @media (hover: hover) {
+    .font:hover { border-color: var(--line-2); color: var(--ink); }
+  }
   .font:active { transform: scale(.96); box-shadow: var(--btn-press-soft); }
-  .font.on { border-color: color-mix(in srgb, var(--ink) 80%, #000); background: var(--btn-gloss), var(--ink); color: var(--paper); box-shadow: var(--btn-solid); }
+  .font.on { border-color: color-mix(in srgb, var(--ink) 80%, #000); background: var(--btn-gloss), var(--ink); color: var(--paper); }
+  .font.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: var(--btn-solid); }
 
   .foot { margin-top: 18px; padding-left: 4px; font-size: var(--fs-xs); color: var(--ink-3); }
   .foot a { color: var(--ink-2); text-underline-offset: 3px; }

@@ -88,7 +88,10 @@
     color: var(--ink-3); font-size: var(--fs-xs);
     transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
   }
-  .drop:hover, .drop.over, .drop:focus-within { border-color: var(--acc); background: var(--acc-soft); }
+  .drop.over, .drop:focus-within { border-color: var(--acc); background: var(--acc-soft); }
+  @media (hover: hover) {
+    .drop:hover { border-color: var(--acc); background: var(--acc-soft); }
+  }
   .drop b { color: var(--ink); font-size: var(--fs-sm); font-weight: 500; }
   .ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--sunk); color: var(--ink-2); margin-bottom: 4px; }
   .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

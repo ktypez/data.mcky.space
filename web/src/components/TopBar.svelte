@@ -92,10 +92,14 @@
   }
   button.pill:active { transform: scale(.97); }
   .pill.solid { background: var(--btn-gloss), var(--ink); color: var(--paper); border-color: color-mix(in srgb, var(--ink) 80%, #000); box-shadow: var(--btn-solid); }
-  .pill.solid:hover { background: var(--btn-gloss), color-mix(in srgb, var(--ink) 88%, var(--paper)); box-shadow: var(--btn-solid-hover); }
+  @media (hover: hover) {
+    .pill.solid:hover { background: var(--btn-gloss), color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+  }
   .pill.solid:active { box-shadow: var(--btn-press); }
   .pill.outline { padding: 0 12px 0 4px; border-color: var(--line-2); background: var(--btn-face); color: var(--ink-2); box-shadow: var(--btn-raised); }
-  .pill.outline:hover { border-color: var(--ink-4); color: var(--ink); box-shadow: var(--btn-raised-hover); }
+  @media (hover: hover) {
+    .pill.outline:hover { border-color: var(--ink-4); color: var(--ink); }
+  }
   .pill.outline:active { box-shadow: var(--btn-press-soft); }
   .pill.ghost { color: var(--ink-4); }
   .avatar { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--hl-soft); color: var(--hl-ink); font-size: var(--fs-xs); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hl) 35%, transparent); }

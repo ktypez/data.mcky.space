@@ -113,7 +113,7 @@
   .sync { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-2xs); }
   .sync i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); animation: pulse 1.2s ease-in-out infinite; }
 
-  .card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; transition: box-shadow var(--dur) var(--ease); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: clip; transition: box-shadow var(--dur) var(--ease); }
   .more { padding: 18px; text-align: center; font-size: var(--fs-xs); color: var(--ink-4); }
 
   .skel { display: flex; align-items: center; gap: 16px; height: 72px; padding: 0 20px; border-bottom: 1px solid var(--line); }

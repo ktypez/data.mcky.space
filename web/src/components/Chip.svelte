@@ -20,7 +20,9 @@
     box-shadow: var(--btn-raised);
     transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   }
-  .chip:hover { border-color: var(--line-2); color: var(--ink); box-shadow: var(--btn-raised-hover); }
+  @media (hover: hover) {
+    .chip:hover { border-color: var(--line-2); color: var(--ink); }
+  }
   .chip:active { transform: scale(.96); box-shadow: var(--btn-press-soft); }
   b { font-weight: 500; color: var(--ink-3); font-size: var(--fs-2xs); }
   .on { background: var(--btn-gloss), var(--acc); border-color: var(--acc); color: var(--acc-ink); box-shadow: var(--btn-solid); }

@@ -91,7 +91,7 @@
 </div>
 
 <style>
-  .map-wrap { position: relative; border: 1px solid var(--line-2); border-radius: var(--r-md); overflow: hidden; background: var(--sunk); }
+  .map-wrap { position: relative; border: 1px solid var(--line-2); border-radius: var(--r-md); overflow: clip; background: var(--sunk); }
   .map { height: 240px; z-index: 0; }
   .dark .map :global(.leaflet-tile-pane) { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7); }
   .fail { padding: 36px 16px; text-align: center; color: var(--ink-3); font-size: var(--fs-sm); }

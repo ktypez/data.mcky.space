@@ -77,6 +77,28 @@ export const prefs = $state({
 
 const media = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null
 const loadedFonts = new Set<string>()
+const applied = { palette: '', theme: '', elev: '', radius: '', font: '', backdrop: '' }
+let paletteTimer: ReturnType<typeof setTimeout> | null = null
+
+type PaletteTokens = Record<'light' | 'dark', Record<string, string>>
+const PALETTE_TOKENS: Record<PaletteId, PaletteTokens> = {
+  mochi: {
+    light: { '--acc': '#141413', '--acc-ink': '#ffffff', '--acc-soft': '#efede7', '--acc-text': '#141413', '--hl': '#e9a800', '--hl-soft': '#fcefc2', '--hl-ink': '#8a5a00', '--backdrop-img': 'url("/fieldguide/backdrop-ink-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-ink-day.webp")' },
+    dark: { '--acc': '#f3f2ed', '--acc-ink': '#141413', '--acc-soft': '#262623', '--acc-text': '#f3f2ed', '--hl': '#f6c843', '--hl-soft': '#2f2812', '--hl-ink': '#f6c843', '--backdrop-img': 'url("/fieldguide/backdrop-ink-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-ink-night.webp")' },
+  },
+  matcha: {
+    light: { '--acc': '#2f6b4a', '--acc-ink': '#fff', '--acc-soft': '#e5f0e9', '--acc-text': '#2f6b4a', '--hl': '#4c9d63', '--hl-soft': '#e1f0e5', '--hl-ink': '#2f6b4a', '--backdrop-img': 'url("/fieldguide/backdrop-matcha-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-matcha-day.webp")' },
+    dark: { '--acc': '#7cc49b', '--acc-ink': '#0f1f16', '--acc-soft': '#1b2a21', '--acc-text': '#8fd1ab', '--hl': '#7cc49b', '--hl-soft': '#1b2a21', '--hl-ink': '#8fd1ab', '--backdrop-img': 'url("/fieldguide/backdrop-matcha-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-matcha-night.webp")' },
+  },
+  soda: {
+    light: { '--acc': '#2459b8', '--acc-ink': '#fff', '--acc-soft': '#e5edfa', '--acc-text': '#2459b8', '--hl': '#3b8de0', '--hl-soft': '#e0edfc', '--hl-ink': '#2459b8', '--backdrop-img': 'url("/fieldguide/backdrop-soda-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-soda-day.webp")' },
+    dark: { '--acc': '#82a9f2', '--acc-ink': '#0d1830', '--acc-soft': '#19243a', '--acc-text': '#99b9f5', '--hl': '#82a9f2', '--hl-soft': '#19243a', '--hl-ink': '#99b9f5', '--backdrop-img': 'url("/fieldguide/backdrop-soda-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-soda-night.webp")' },
+  },
+  sakura: {
+    light: { '--acc': '#b8436b', '--acc-ink': '#fff', '--acc-soft': '#f8e6ed', '--acc-text': '#b8436b', '--hl': '#df6f98', '--hl-soft': '#fbe3ec', '--hl-ink': '#b8436b', '--backdrop-img': 'url("/fieldguide/backdrop-sakura-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-sakura-day.webp")' },
+    dark: { '--acc': '#ec92b2', '--acc-ink': '#2a0f19', '--acc-soft': '#321c25', '--acc-text': '#f2a6c1', '--hl': '#ec92b2', '--hl-soft': '#321c25', '--hl-ink': '#f2a6c1', '--backdrop-img': 'url("/fieldguide/backdrop-sakura-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-sakura-night.webp")' },
+  },
+}
 
 function ensureFont(href: string | null) {
   if (!href || loadedFonts.has(href)) return
@@ -90,17 +112,43 @@ function ensureFont(href: string | null) {
 export function applyPrefs(): void {
   const el = document.documentElement
   const resolved = prefs.mode === 'auto' ? (media?.matches ? 'dark' : 'light') : prefs.mode
-  prefs.resolved = resolved
-  el.dataset.palette = prefs.palette
-  el.dataset.theme = resolved
+  if (prefs.resolved !== resolved) prefs.resolved = resolved
+  const themeChanged = applied.theme !== resolved
+  const paletteChanged = applied.palette !== prefs.palette
+  if (themeChanged) { el.dataset.theme = resolved; applied.theme = resolved }
+  if (paletteChanged || themeChanged) {
+    const tokens = PALETTE_TOKENS[prefs.palette][resolved]
+    const keys = Object.keys(tokens).filter((name) => tokens[name])
+    if (paletteTimer) { clearTimeout(paletteTimer); paletteTimer = null }
+    if (!applied.palette || themeChanged) {
+      // First paint or theme swap: apply with the rest of the theme change.
+      for (const name of keys) el.style.setProperty(name, tokens[name])
+    } else {
+      // Palette swap: one property per task keeps every restyle well under a frame.
+      let i = 0
+      const step = () => {
+        if (i >= keys.length) { paletteTimer = null; return }
+        const name = keys[i++]
+        el.style.setProperty(name, tokens[name])
+        paletteTimer = i < keys.length ? setTimeout(step, 0) : null
+      }
+      paletteTimer = setTimeout(step, 0)
+    }
+    if (paletteChanged) applied.palette = prefs.palette
+  }
   const s = prefs.look
-  el.style.setProperty('--elev', String(s.elev / 2))
-  el.style.setProperty('--r-scale', (0.4 + (s.radius / 100) * 1.2).toFixed(3))
+  const elev = String(s.elev / 2)
+  if (applied.elev !== elev) { el.style.setProperty('--elev', elev); applied.elev = elev }
+  const radius = (0.4 + (s.radius / 100) * 1.2).toFixed(3)
+  if (applied.radius !== radius) { el.style.setProperty('--r-scale', radius); applied.radius = radius }
   const f = FONTS.find((x) => x.id === s.font) ?? FONTS[0]
   ensureFont(f.href)
-  el.style.setProperty('--font-body', f.stack)
-  el.dataset.backdrop = s.backdrop ? 'on' : 'off'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#121211' : '#F7F6F2')
+  if (applied.font !== f.stack) { el.style.setProperty('--font-body', f.stack); applied.font = f.stack }
+  const backdrop = s.backdrop ? 'on' : 'off'
+  if (applied.backdrop !== backdrop) { el.dataset.backdrop = backdrop; applied.backdrop = backdrop }
+  const meta = document.querySelector('meta[name="theme-color"]')
+  const color = resolved === 'dark' ? '#121211' : '#F7F6F2'
+  if (meta?.getAttribute('content') !== color) meta?.setAttribute('content', color)
   writeLS(KEY_P, prefs.palette)
   writeLS(KEY_T, prefs.mode)
   writeLS(KEY_S, JSON.stringify(s))

@@ -54,7 +54,7 @@
   <PageHeader title="Design tokens">
     {#snippet aside()}
       <div class="acts">
-        <Button variant="ghost" size="sm" onclick={() => go('settings')}>กลับตั้งค่า</Button>
+        <a class="back" href="/settings" onclick={(e) => { e.preventDefault(); go('settings') }}>กลับตั้งค่า</a>
         <Button variant="outline" size="sm" icon="copy" onclick={copyTokens}>คัดลอกโทเค็น</Button>
       </div>
     {/snippet}
@@ -102,8 +102,11 @@
 
 <style>
   .page { max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
-  .acts { display: flex; gap: 8px; flex-wrap: wrap; }
-  .block { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .back { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink-2); font-size: var(--fs-xs); font-weight: 500; text-decoration: none; }
+  @media (hover: hover) { .back:hover { background: var(--sunk); color: var(--ink); } }
+  .back:active { box-shadow: var(--btn-press-soft); }
+  .block { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); contain: layout paint; }
   .block h2 { font-size: var(--fs-2xl); margin-bottom: 18px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
   .tok { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
@@ -119,5 +122,5 @@
   .cell h3 { font-size: var(--fs-2xs); color: var(--ink-3); font-weight: 500; margin-bottom: 12px; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .burst { width: 100%; padding: 22px; border: 1px dashed var(--line-2); border-radius: var(--r-md); color: var(--ink-2); font-size: var(--fs-sm); }
-  .code { padding: 18px; border-radius: var(--r-md); background: var(--sunk); border: 1px solid var(--line); font-size: var(--fs-xs); line-height: 1.7; overflow-x: auto; white-space: pre; }
+  .code { padding: 18px; border-radius: var(--r-md); background: var(--sunk); border: 1px solid var(--line); font-size: var(--fs-xs); line-height: 1.7; overflow-x: auto; overscroll-behavior: contain; white-space: pre; }
 </style>

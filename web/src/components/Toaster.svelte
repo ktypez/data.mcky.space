@@ -17,7 +17,7 @@
     position: fixed; z-index: 1000; left: 50%; transform: translateX(-50%);
     bottom: calc(20px + var(--tabbar-h) + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; align-items: center; gap: 8px;
-    pointer-events: none; width: max-content; max-width: calc(100vw - 32px);
+    pointer-events: none; width: max-content; max-width: calc(100% - 32px);
   }
   .toast {
     pointer-events: auto;
@@ -33,5 +33,9 @@
   .ok .ic { background: var(--ok); color: #fff; }
   .warn .ic, .danger .ic { background: var(--warn); color: #fff; }
   .info .ic { background: var(--info); color: #fff; }
+  :global([data-theme="dark"]) .ok .ic,
+  :global([data-theme="dark"]) .warn .ic,
+  :global([data-theme="dark"]) .danger .ic,
+  :global([data-theme="dark"]) .info .ic { color: var(--paper); }
   @keyframes in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 </style>
