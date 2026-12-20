@@ -80,7 +80,10 @@
     transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
   .row:last-child { border-bottom: 0; }
-  .row:hover, .row:focus-visible { background: color-mix(in srgb, var(--hl-soft) 32%, var(--surface)); box-shadow: inset 3px 0 0 var(--hl); }
+  .row:focus-visible { background: color-mix(in srgb, var(--hl-soft) 32%, var(--surface)); box-shadow: inset 3px 0 0 var(--hl); }
+  @media (hover: hover) {
+    .row:hover { background: color-mix(in srgb, var(--hl-soft) 32%, var(--surface)); box-shadow: inset 3px 0 0 var(--hl); }
+  }
   .row:active { background: color-mix(in srgb, var(--hl-soft) 55%, var(--surface)); }
   .ava { width: 44px; height: 44px; border-radius: var(--r-sm); overflow: hidden; background: var(--sunk); }
   .ava img { width: 100%; height: 100%; object-fit: cover; }

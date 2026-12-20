@@ -115,8 +115,8 @@
     {#if client.branch}<p class="subtitle">สาขา · {client.branch}</p>{/if}
 
     <div class="actions">
-      <Button icon={copied === 'all' ? 'check' : 'copy'} onclick={(e) => copy('all', e)}>{copied === 'all' ? 'คัดลอกแล้ว' : 'คัดลอกข้อมูล'}</Button>
-      <Button variant="outline" icon={copied === 'link' ? 'check' : 'link'} onclick={(e) => copy('link', e)}>{copied === 'link' ? 'คัดลอกแล้ว' : 'ลิงก์'}</Button>
+      <Button icon={copied === 'all' ? 'check' : 'copy'} onclick={(e) => copy('all', e)} reserve={['คัดลอกแล้ว', 'คัดลอกข้อมูล']}>{copied === 'all' ? 'คัดลอกแล้ว' : 'คัดลอกข้อมูล'}</Button>
+      <Button variant="outline" icon={copied === 'link' ? 'check' : 'link'} onclick={(e) => copy('link', e)} reserve={['คัดลอกแล้ว', 'ลิงก์']}>{copied === 'link' ? 'คัดลอกแล้ว' : 'ลิงก์'}</Button>
       {#if auth.signedIn}
         <Button variant="outline" icon="edit" onclick={() => openEditor(client.id)}>แก้ไข</Button>
         <Button variant="ghost" icon="trash" onclick={(e) => { burstAt(e, { tone: 'warn', size: 36 }); confirmDelete = true }}>ลบ</Button>
@@ -167,7 +167,7 @@
     “{shops}” จะย้ายไปถังขยะ และกู้คืนได้ภายใน 30 วัน
     {#snippet actions()}
       <Button variant="ghost" size="sm" disabled={deleting} onclick={() => (confirmDelete = false)}>ยกเลิก</Button>
-      <Button variant="solid" size="sm" icon="trash" disabled={deleting} onclick={softDelete}>{deleting ? 'กำลังลบ…' : 'ย้ายไปถังขยะ'}</Button>
+      <Button variant="solid" size="sm" icon="trash" disabled={deleting} onclick={softDelete} reserve={['กำลังลบ…', 'ย้ายไปถังขยะ']}>{deleting ? 'กำลังลบ…' : 'ย้ายไปถังขยะ'}</Button>
     {/snippet}
   </Dialog>
 {/if}
@@ -192,12 +192,14 @@
   .detail-page { width: min(100% - 40px, 900px); margin: 0 auto; padding: 18px 0 40px; }
   .page-header { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
   .back { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: var(--r-pill); color: var(--ink-2); font-size: var(--fs-sm); }
-  .back:hover { background: var(--surface-2); color: var(--ink); }
+  @media (hover: hover) {
+    .back:hover { background: var(--surface-2); color: var(--ink); }
+  }
   .content { padding: 0 0 28px; }
 
   .media {
     position: relative; aspect-ratio: 4 / 3;
-    border-radius: var(--r-md); overflow: hidden;
+    border-radius: var(--r-md); overflow: clip;
     background: var(--sunk); border: 1px solid var(--line);
     touch-action: pan-y; user-select: none; cursor: zoom-in;
   }
@@ -228,12 +230,14 @@
   h3 { font-size: var(--fs-xs); color: var(--ink-3); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   dl { margin: 0; }
   dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .details-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+  .details-card { overflow: clip; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
   .details-card h3 { padding: 14px 18px 10px; }
   .details-card dl div { padding: 11px 18px; }
   .details-card dl div:last-child { border-bottom: 0; }
   .coords-card .coord { margin: 0; padding: 12px 18px; border: 0; border-radius: 0; }
-  .coords-card .coord:hover { background: var(--surface-2); }
+  @media (hover: hover) {
+    .coords-card .coord:hover { background: var(--surface-2); }
+  }
   dt { font-size: var(--fs-sm); color: var(--ink-3); }
   dd { margin: 0; font-size: var(--fs-sm); color: var(--ink); word-break: break-word; }
   dd.mono, .foot { font-size: var(--fs-xs); }
@@ -243,7 +247,9 @@
     border: 1px solid var(--line); border-radius: var(--r-md);
     text-decoration: none; transition: border-color var(--dur) var(--ease);
   }
-  .coord:hover { border-color: var(--line-2); }
+  @media (hover: hover) {
+    .coord:hover { border-color: var(--line-2); }
+  }
   .pin { width: 38px; height: 38px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--acc-soft); color: var(--acc-text); flex: none; }
   .coord-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .coord-txt b { font-weight: 500; font-size: var(--fs-sm); }

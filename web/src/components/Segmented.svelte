@@ -31,14 +31,14 @@
 <style>
   .seg {
     display: inline-flex; gap: 2px; padding: 3px; flex: none;
-    max-width: 100%; overflow-x: auto; scrollbar-width: none;
+    max-width: 100%; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none;
     border: 1px solid var(--line);
     border-radius: var(--r-pill);
     background: var(--sunk);
     box-shadow: inset 0 1px 2px rgb(0 0 0 / .06);
   }
   button {
-    height: 30px; padding: 0 13px;
+    position: relative; height: 30px; padding: 0 13px;
     border-radius: var(--r-pill);
     color: var(--ink-3);
     font-size: var(--fs-xs); font-weight: 500; white-space: nowrap;
@@ -48,7 +48,13 @@
   button:active { transform: scale(.96); }
   .seg::-webkit-scrollbar { display: none; }
   button { flex: none; }
-  button:hover { color: var(--ink); }
-  .on { background: var(--btn-face); color: var(--ink); box-shadow: var(--btn-raised), 0 0 0 1px var(--line); }
-  .on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--hl); box-shadow: 0 0 0 2px var(--hl-soft); }
+  @media (hover: hover) {
+    button:hover { color: var(--ink); }
+  }
+  .on { background: var(--btn-face); color: var(--ink); }
+  .on::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: var(--btn-raised), 0 0 0 1px var(--line);
+    background: radial-gradient(circle at 8px 50%, var(--hl) 0 3px, var(--hl-soft) 3.5px 5px, transparent 5.5px);
+  }
 </style>

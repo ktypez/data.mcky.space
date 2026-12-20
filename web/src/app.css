@@ -114,7 +114,7 @@
   --ink: #f3f2ed;
   --ink-2: #c4c2bb;
   --ink-3: #8f8d86;
-  --ink-4: #5d5b56;
+  --ink-4: #85837c;
   --scrim: rgb(0 0 0 / 0.55);
 
   --ok: #6cc28c;      --ok-soft: #1c2c21;
@@ -186,8 +186,7 @@ body {
      container, so the document scrolls and sticky rail/top bar still work */
   overflow-x: clip;
 }
-/* Page scroll is locked only while a sheet/dialog/palette is open (layers.ts). */
-html.layer-open, html.layer-open body { overflow: hidden; }
+/* Layers mark <html> with .layer-open for keyboard routing; background scroll is intercepted in layers.ts without mutating root overflow. */
 /* Dithered pixel-art landscape behind everything (settings → พื้นหลัง).
    Fixed, so it never repaints on scroll; faded hard at the top where page
    titles sit and strongest along the bottom edge. */
@@ -212,6 +211,10 @@ img { display: block; max-width: 100%; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 button:disabled { cursor: default; }
+a, button, [role="button"], input, select, textarea, summary, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
 ::selection { background: var(--hl-soft); color: var(--ink); }
 
@@ -219,11 +222,11 @@ button:disabled { cursor: default; }
 .mono { font-family: var(--font-mono); }
 .tnum { font-variant-numeric: tabular-nums; }
 .muted { color: var(--ink-3); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* ---------------------------------------------------------- tactile bits */
 /* Light sweep across glossy dark pills on hover. */
-.fx-shine { position: relative; overflow: hidden; isolation: isolate; }
+.fx-shine { position: relative; overflow: clip; isolation: isolate; }
 .fx-shine::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(110deg, transparent 32%, var(--sheen) 50%, transparent 68%);
@@ -237,7 +240,7 @@ button:disabled { cursor: default; }
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
 }
 @media (hover: hover) {
-  .tap:hover:not(:disabled) { background: var(--btn-face); color: var(--ink); box-shadow: var(--btn-raised-hover), 0 0 0 1px var(--line); transform: translateY(-1px); }
+  .tap:hover:not(:disabled) { background: var(--btn-face); color: var(--ink); transform: translateY(-1px); }
 }
 .tap:active:not(:disabled) { background: var(--sunk); box-shadow: var(--btn-press-soft); transform: scale(.94); }
 
@@ -271,4 +274,33 @@ textarea.field-input { resize: vertical; min-height: 88px; line-height: 1.5; }
 /* Mobile: bottom tab bar replaces the rail. */
 @media (max-width: 960px) {
   :root { --tabbar-h: 60px; }
+}
+
+/* Mobile & coarse-pointer safeguards (desktop layout unchanged). */
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  button:not(.fab):not(.rm):not(.nav):not(.lb-nav):not(.lb-close),
+  a[href]:not(p a):not(li a),
+  [role="button"]:not(.fab):not(.nav):not(.lb-nav):not(.lb-close) {
+    position: relative;
+  }
+  button:not(.fab):not(.rm):not(.nav):not(.lb-nav):not(.lb-close)::before,
+  a[href]:not(p a):not(li a)::before,
+  [role="button"]:not(.fab):not(.nav):not(.lb-nav):not(.lb-close)::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
 }

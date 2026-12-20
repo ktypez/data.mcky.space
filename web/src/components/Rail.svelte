@@ -52,7 +52,9 @@
     transform-origin: 50% 100%;
     transition: transform var(--dur-slow) var(--ease-spring);
   }
-  .mark:hover img { transform: rotate(-4deg); }
+  @media (hover: hover) {
+    .mark:hover img { transform: rotate(-4deg); }
+  }
 
   nav { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
   .nav-label { padding: 0 10px 8px; font-size: var(--fs-2xs); color: var(--ink-4); letter-spacing: .02em; }
@@ -65,7 +67,9 @@
     text-decoration: none;
     transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
-  nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--sunk) 60%, transparent); }
+  @media (hover: hover) {
+    nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--sunk) 60%, transparent); }
+  }
   nav a:active { box-shadow: var(--btn-press-soft); }
   nav a.on { background: var(--btn-face); color: var(--ink); font-weight: 500; box-shadow: var(--btn-raised), 0 0 0 1px var(--line); }
   nav a.on :global(svg) { color: var(--hl-ink); }

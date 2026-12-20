@@ -1,7 +1,9 @@
 /* Overlay stack: Escape closes only the top-most layer (palette over
    dialog over lightbox over sheet), and focus returns to whatever opened
    it. Use as `use:layer={onclose}` on the overlay root. */
-const stack: { close: () => void }[] = []
+const stack: { close: () => void; node: HTMLElement }[] = []
+let intercepting = false
+let lastTouchY = 0
 
 if (typeof window !== 'undefined') {
   window.addEventListener('keydown', (e) => {
@@ -14,13 +16,65 @@ if (typeof window !== 'undefined') {
 
 export const hasLayers = () => stack.length > 0
 
-// Lock page scroll while any layer is open; released when the last closes.
+// Mark <html> for keyboard routing while a layer is open. Background scroll is
+// intercepted below without mutating root overflow (avoids full-page restyle).
+function scrollableWithin(target: EventTarget | null, root: HTMLElement): HTMLElement | null {
+  let el = target instanceof Element ? target : null
+  while (el && el !== root.parentElement) {
+    const style = getComputedStyle(el)
+    if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+      return el as HTMLElement
+    }
+    if (el === root) break
+    el = el.parentElement
+  }
+  return null
+}
+
+function topEntry() {
+  return stack[stack.length - 1]
+}
+
+function onWheel(e: WheelEvent) {
+  const entry = topEntry()
+  if (!entry) return
+  const scroller = scrollableWithin(e.target, entry.node)
+  if (!scroller) { e.preventDefault(); return }
+  const canScroll = e.deltaY > 0
+    ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
+    : e.deltaY < 0 ? scroller.scrollTop > 0 : true
+  if (!canScroll) e.preventDefault()
+}
+
+function onTouchStart(e: TouchEvent) {
+  if (e.touches.length === 1) lastTouchY = e.touches[0].clientY
+}
+
+function onTouchMove(e: TouchEvent) {
+  const entry = topEntry()
+  if (!entry) return
+  if (!scrollableWithin(e.target, entry.node)) { e.preventDefault(); return }
+  if (e.touches.length === 1) lastTouchY = e.touches[0].clientY
+}
+
 function syncScrollLock() {
-  document.documentElement.classList.toggle('layer-open', stack.length > 0)
+  const open = stack.length > 0
+  document.documentElement.classList.toggle('layer-open', open)
+  if (open && !intercepting) {
+    intercepting = true
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true })
+  } else if (!open && intercepting) {
+    intercepting = false
+    window.removeEventListener('wheel', onWheel, { capture: true })
+    window.removeEventListener('touchstart', onTouchStart, { capture: true })
+    window.removeEventListener('touchmove', onTouchMove, { capture: true })
+  }
 }
 
 export function layer(node: HTMLElement, close: () => void) {
-  const entry = { close }
+  const entry = { close, node }
   stack.push(entry)
   syncScrollLock()
   const previous = document.activeElement as HTMLElement | null

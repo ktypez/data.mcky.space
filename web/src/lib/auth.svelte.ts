@@ -51,6 +51,7 @@ export function initAuth(): Promise<void> {
     } catch {
       // Portal unreachable — stay in guest mode.
     }
+    setTimeout(() => void oidc.prepareLogin().catch(() => null), 0)
     sync()
   })()
   return started

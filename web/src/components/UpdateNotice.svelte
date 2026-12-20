@@ -21,7 +21,7 @@
   }
   b { font-weight: 600; font-size: var(--fs-sm); }
   span { font-size: var(--fs-xs); color: var(--ink-3); }
-  .track { display: block; height: 3px; margin-top: 8px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .track { display: block; height: 3px; margin-top: 8px; border-radius: 3px; background: var(--line); overflow: clip; }
   .track i { display: block; height: 100%; width: 40%; background: var(--acc); animation: slide 1.1s var(--ease) infinite; }
   @keyframes drop { from { opacity: 0; transform: translate(-50%, -10px); } }
   @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }

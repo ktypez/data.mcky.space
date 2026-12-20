@@ -6,7 +6,6 @@
   import { catalog, loadClients, findClient, startAutoRefresh } from './lib/clients.svelte'
   import { startUpdater } from './lib/updater.svelte'
   import { focusSearch } from './lib/search.svelte'
-  import { burstAt } from './lib/feedback.svelte'
 
   import Rail from './components/Rail.svelte'
   import TopBar from './components/TopBar.svelte'
@@ -26,12 +25,11 @@
 
   onMount(() => {
     const stops = [initRouter(), initPrefs(), startAutoRefresh(), startUpdater()]
-    const onGlobalClick = (e: MouseEvent) => queueMicrotask(() => burstAt(e))
-    document.addEventListener('click', onGlobalClick, true)
-    void initAuth()
-    void loadClients()
+    // Auth and catalog reads can hit storage/network; keep them off the
+    // first interactive frame on slow/4x-throttled devices.
+    setTimeout(() => void initAuth(), 0)
+    setTimeout(() => void loadClients(), 0)
     return () => {
-      document.removeEventListener('click', onGlobalClick, true)
       stops.forEach((stop) => stop())
     }
   })
