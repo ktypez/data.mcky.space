@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@clerk/clerk-js": "^6.50.5",
+    "@clerk/clerk-js": "^6.50.6",
     "@ledger/shared": "*",
     "leaflet": "^1.9.4",
     "open-location-code": "^1.0.3"
