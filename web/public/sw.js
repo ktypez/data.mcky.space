@@ -34,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // fonts / map tiles / Clerk CDN / R2 / API
+  if (url.origin !== self.location.origin) return; // fonts / map tiles / R2 / API
   if (url.pathname.startsWith('/api/')) return;     // dev proxy — never cache data here
   // Vite assets are content-hashed: a cached copy is always correct.
   if (url.pathname.startsWith('/assets/')) { event.respondWith(cacheFirst(req)); return; }

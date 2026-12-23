@@ -7,7 +7,6 @@ declare namespace Cloudflare {
     DB: D1Database
     BUCKET: R2Bucket
     R2_PUBLIC_URL: string
-    CLERK_SECRET_KEY?: string
     /** Local `wrangler dev` only (api/.dev.vars). Ignored unless the request
      *  also targets localhost — see lib/auth.ts. */
     DEV_ADMIN_TOKEN?: string
