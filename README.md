@@ -72,10 +72,11 @@ npm run deploy -w api    # wrangler deploy — เปลี่ยน production 
 ```
 
 - ทุก endpoint เดิมยังอยู่และตอบรูปแบบเดิม (`/api/clients`, `/list`, `/map`, `/count`, `/search`, `/:id`, `/trash`, `/api/photo-request`, `/api/profile/theme`, `/api/audit`, `/api/auth`, `/api/ping`)
+- **สิทธิ์:** ทุก endpoint อ่านข้อมูล (`/api/clients`, `/list`, `/map`, `/count`, `/search`, `/clip`, `/:id`, `/api/ping`) เปิดอ่านได้โดยไม่ต้องล็อกอิน แต่ **`notes` (มักมีเบอร์โทร) ส่งให้เฉพาะ admin** ที่ส่ง `Authorization: Bearer <token>` จากเซสชัน Portal `me.mcky.space` (หรือ legacy Clerk ขณะรอเซสชันเก่าหมดอายุ); คนทั่วไปได้ `notes: null` และ `/api/clients/:id?raw=true` คืน `401` — ทุก endpoint ที่เขียน/ลบ/ถังขยะ/รูป/theme/audit ต้องมี token เซสชันที่ถูกต้องทุกตัวมีสิทธิ์ admin เท่ากัน ไม่มีบทบาทแยก
 - `GET /api/clients/clip?name=<ชื่อ>` — ข้อความคลิปบอร์ด (`text/plain`) แบบเดียวกับปุ่มคัดลอกบนเว็บ ค้นจากชื่อลูกค้า/ชื่อร้าน/สาขา เลือกรายการที่อัปเดตล่าสุด (ใช้ `clientClip` ร่วมกับเว็บผ่าน `@ledger/shared`); ไม่พบ → `404`
 - อ่านข้อมูล: revision ETag + `no-cache` → โหลดซ้ำได้ 304; ถังขยะเก็บ 30 วัน; maintenance รายวัน (cron `17 20 * * *`) ล้างรายการหมดอายุและ audit log เก่า
 - ในเครื่อง: `DEV_ADMIN_TOKEN` ใน `api/.dev.vars` (gitignored) ใช้เป็น bearer token ได้เฉพาะ localhost
 
 Deploy เว็บเกิดอัตโนมัติบน `main` (`.github/workflows/deploy.yml`); deploy worker ทำด้วยมือผ่าน workflow **Deploy API Worker** (มีตัวเลือก apply D1 migrations)
 
-`old/`, `design/` เก็บไว้อ้างอิงเท่านั้น ไม่อยู่ใน build/CI
+`old/` เก็บไว้อ้างอิงเท่านั้น ไม่อยู่ใน build/CI

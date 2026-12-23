@@ -19,11 +19,11 @@ export function isUniqueViolation(e: unknown): boolean {
 
 // ---------------------------------------------------------------- reads
 
-export async function listClients(limit?: string): Promise<ClientRow[]> {
+export async function listClients(limit?: string, includeNotes = false): Promise<ClientRow[]> {
   const q = getDb().select().from(clients).orderBy(...byRecent)
   const n = limit && limit !== 'all' ? Number.parseInt(limit, 10) : NaN
   const rows = Number.isFinite(n) && n > 0 ? await q.limit(n) : await q
-  return rows.map(toClientRow)
+  return rows.map((r) => toClientRow(r, includeNotes))
 }
 
 /** Lightweight catalog rows — name/shopName stay RAW db strings (contract). */
@@ -81,7 +81,7 @@ export async function countClients(): Promise<{ count: number }> {
 }
 
 /** Raw rows (historic contract: names stay JSON strings), max 10. */
-export async function searchClients(q: string) {
+export async function searchClients(q: string, includeNotes = false) {
   // Each keyword adds 3 `%kw%` scans that cannot use an index — cap at 5.
   const keywords = q.trim().split(/\s+/).filter(Boolean).slice(0, 5)
   if (keywords.length === 0) return []
@@ -94,7 +94,7 @@ export async function searchClients(q: string) {
     )
   })
   const rows = await getDb().select().from(clients).where(and(...conditions)).limit(10)
-  return rows.map((r) => ({ ...r, lat: roundCoord(r.lat), lng: roundCoord(r.lng) }))
+  return rows.map((r) => ({ ...r, lat: roundCoord(r.lat), lng: roundCoord(r.lng), notes: includeNotes ? r.notes : null }))
 }
 
 export async function getClient(id: string) {

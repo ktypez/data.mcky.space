@@ -3,7 +3,7 @@
   import { route, initRouter } from './lib/router.svelte'
   import { initPrefs } from './lib/prefs.svelte'
   import { auth, initAuth } from './lib/auth.svelte'
-  import { catalog, loadClients, findClient, startAutoRefresh } from './lib/clients.svelte'
+  import { catalog, loadClients, findClient, startAutoRefresh, upgradeToAdmin } from './lib/clients.svelte'
   import { startUpdater } from './lib/updater.svelte'
   import { focusSearch } from './lib/search.svelte'
 
@@ -27,8 +27,11 @@
     const stops = [initRouter(), initPrefs(), startAutoRefresh(), startUpdater()]
     // Auth and catalog reads can hit storage/network; keep them off the
     // first interactive frame on slow/4x-throttled devices.
-    setTimeout(() => void initAuth(), 0)
+    // Public catalog paints immediately; sign-in upgrades it with admin notes.
     setTimeout(() => void loadClients(), 0)
+    setTimeout(() => {
+      void initAuth().then(() => { if (auth.signedIn) upgradeToAdmin() })
+    }, 0)
     return () => {
       stops.forEach((stop) => stop())
     }

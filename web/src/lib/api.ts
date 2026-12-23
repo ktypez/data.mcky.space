@@ -12,6 +12,7 @@ export class ApiError extends Error {
 interface RequestOpts {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
   body?: unknown
+  /** Attach the bearer token when the caller needs admin-only fields. */
   auth?: boolean
   /** Sent as Idempotency-Key so a retried write is applied once. */
   idempotencyKey?: string
