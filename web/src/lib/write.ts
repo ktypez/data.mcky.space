@@ -29,6 +29,7 @@ export interface EditorPayload {
 async function uploadPhotos(clientId: string, base64: string[], deleted: string[], thumbs: Record<string, string | null>) {
   const data = await api<{ images: string[] }>('/api/photo-request', {
     method: 'POST',
+    auth: true,
     timeoutMs: 45_000,
     body: { clientId, images: base64, deletedImages: deleted, thumbs: base64.map((u) => thumbs[u] ?? null) },
   })
@@ -57,14 +58,14 @@ export async function saveClient(c: EditorPayload): Promise<ClientRow> {
   if (c.id) {
     // Row first: drops references to removed photos before R2 cleanup, so a
     // failed cleanup can never leave the row pointing at a missing file.
-    await api(`/api/clients/${encodeURIComponent(id)}`, { method: 'PUT', body, idempotencyKey: newKey() })
+    await api(`/api/clients/${encodeURIComponent(id)}`, { method: 'PUT', auth: true, body, idempotencyKey: newKey() })
     const deleted = c.originalImages.filter((u) => !clean.includes(u))
     const images = base64.length || deleted.length ? await uploadPhotos(id, base64, deleted, c.thumbs) : clean
     return { ...body, images, createdAt: c.createdAt ?? now, updatedAt: now }
   }
 
   // Create: the row must exist before photos can be keyed under its id.
-  await api('/api/clients', { method: 'POST', body, idempotencyKey: newKey() })
+  await api('/api/clients', { method: 'POST', auth: true, body, idempotencyKey: newKey() })
   let images = clean
   if (base64.length) {
     try {
@@ -80,13 +81,13 @@ export async function saveClient(c: EditorPayload): Promise<ClientRow> {
 
 /** Soft delete → 30-day trash. */
 export function deleteClient(id: string) {
-  return api<{ ok: boolean }>(`/api/clients/${encodeURIComponent(id)}`, { method: 'DELETE', idempotencyKey: newKey() })
+  return api<{ ok: boolean }>(`/api/clients/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true, idempotencyKey: newKey() })
 }
 
 export function fetchTrash() {
-  return api<TrashRow[]>('/api/clients/trash')
+  return api<TrashRow[]>('/api/clients/trash', { auth: true })
 }
 
 export function trashAction(id: string, action: TrashAction) {
-  return api<{ ok: boolean }>(`/api/clients/trash?action=${action}`, { method: 'POST', body: { id } })
+  return api<{ ok: boolean }>(`/api/clients/trash?action=${action}`, { method: 'POST', auth: true, body: { id } })
 }

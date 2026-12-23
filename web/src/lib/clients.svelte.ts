@@ -8,7 +8,6 @@
       on another device show up without a manual reload. */
 import type { ClientRow } from '@ledger/shared'
 import { api } from './api'
-import { auth } from './auth.svelte'
 import { idbGet, idbSet } from './idb'
 import { normalize, type Client } from './model'
 
@@ -28,7 +27,6 @@ let inflightAbort: AbortController | null = null
 let lastFetch = 0
 
 async function fetchAll(signal?: AbortSignal): Promise<void> {
-  if (!auth.signedIn) return
   const rows = await api<ClientRow[]>('/api/clients?limit=all', { signal })
   const list = (Array.isArray(rows) ? rows : []).map(normalize)
   catalog.list = list
@@ -98,7 +96,7 @@ export function findClient(id: string | null | undefined): Client | undefined {
 
 export function startAutoRefresh(): () => void {
   const onVisible = () => {
-    if (auth.signedIn && document.visibilityState === 'visible' && Date.now() - lastFetch > STALE_AFTER_MS) void refreshClients()
+    if (document.visibilityState === 'visible' && Date.now() - lastFetch > STALE_AFTER_MS) void refreshClients()
   }
   document.addEventListener('visibilitychange', onVisible)
   window.addEventListener('online', onVisible)

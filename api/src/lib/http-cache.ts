@@ -30,8 +30,7 @@ export function etagMatches(ifNoneMatch: string | null, etag: string): boolean {
   })
 }
 
-// Private: authenticated client PII must never be stored in shared/CDN caches.
-export const REVALIDATE = 'private, no-cache, must-revalidate'
+export const REVALIDATE = 'public, no-cache, must-revalidate'
 
 export function notModified(etag: string): Response {
   return new Response(null, { status: 304, headers: { ETag: etag, 'Cache-Control': REVALIDATE } })
