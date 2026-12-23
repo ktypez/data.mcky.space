@@ -13,7 +13,7 @@ flowchart LR
   U["ผู้ใช้ / Admin"] --> W
 
   subgraph Browser
-    W["DATA Web (web/)<br/>Svelte 5 + Vite 8<br/>oidc-client.ts (PKCE S256)<br/>IndexedDB snapshot + ETag"]
+    W["DATA Web (web/)<br/>Svelte 5 + Vite 8<br/>MckySso kit (PKCE S256)<br/>IndexedDB snapshot + ETag"]
   end
 
   subgraph CF["Cloudflare"]
@@ -44,7 +44,7 @@ sequenceDiagram
   participant Db as ezzylist-db + R2
 
   Admin->>Web: เปิด data.mcky.space
-  Web->>Portal: GET /?authorize=/api/oidc/authorize?client_id=data&code_challenge=...
+  Web->>Portal: GET /api/oidc/authorize?client_id=data&code_challenge=...
   Portal->>Portal: ตรวจ cookie (Auth DB)
   Portal-->>Web: 302 → code
   Web->>Portal: POST /api/oidc/token (code + code_verifier)

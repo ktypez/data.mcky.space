@@ -87,7 +87,7 @@ Deploy เว็บเกิดอัตโนมัติบน `main` (`.githu
 
 ```mermaid
 flowchart LR
-  W["DATA Web<br/>oidc-client.ts (PKCE)"] -->|"GET /?authorize=...<br/>code → token"| P["PORTAL<br/>me.mcky.space OIDC<br/>D1: mcky-identity"]
+  W["DATA Web<br/>MckySso kit (PKCE)"] -->|"GET /api/oidc/authorize<br/>code → token"| P["PORTAL<br/>me.mcky.space OIDC<br/>D1: mcky-identity"]
   W -->|"Bearer JWT"| A["DATA API Worker<br/>data-api · jose JWKS<br/>iss=me.mcky.space"]
   A -.->|"fetch JWKS"| P
   A --> DB[("D1: ezzylist-db + R2<br/>ข้อมูลลูกค้า / รูป / audit")]
