@@ -14,7 +14,6 @@ const clientFields = {
   lat: nullable(t.Number()),
   lng: nullable(t.Number()),
   images: t.Array(t.String()),
-  badge: nullable(t.String()),
   createdAt: t.Number(),
   updatedAt: t.Number(),
 }
@@ -51,7 +50,6 @@ export const ClientListItemShape = t.Object({
   branch: t.String(),
   image: nullable(t.String()),
   thumb: nullable(t.String()),
-  badge: nullable(t.String()),
   hasNotes: t.Boolean(),
   updatedAt: t.Number(),
   createdAt: t.Number(),
@@ -68,7 +66,6 @@ export const ClientInputShape = t.Object({
   lat: t.Optional(t.Any()),
   lng: t.Optional(t.Any()),
   images: t.Optional(t.Array(t.Any())),
-  badge: t.Optional(t.Any()),
   notes: t.Optional(t.Any()),
 })
 

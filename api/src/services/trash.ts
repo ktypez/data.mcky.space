@@ -56,7 +56,6 @@ export function snapshotToRow(id: string, data: Snapshot): ClientDbInsert {
     lat: roundCoord(data.lat),
     lng: roundCoord(data.lng),
     images: sanitizeImages(data.images),
-    badge: typeof data.badge === 'string' ? data.badge : null,
     notes: typeof data.notes === 'string' ? data.notes : null,
     createdAt: Number(data.createdAt) || now,
     updatedAt: now,

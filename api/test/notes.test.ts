@@ -11,7 +11,6 @@ const row: ClientDbRow = {
   lat: 13.7,
   lng: 100.5,
   images: [],
-  badge: null,
   notes: 'โทร 081-234-5678',
   createdAt: 1,
   updatedAt: 2,

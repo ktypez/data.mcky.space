@@ -11,7 +11,9 @@
   let width = $state(1024)
   $effect(() => registerSearchBox(box))
 
-  const placeholder = $derived(width <= 640 ? 'ค้นหาลูกค้า…' : 'ค้นหาชื่อ ร้าน สาขา หรือโน้ต…')
+  const placeholder = $derived(width <= 640
+    ? 'ค้นหาลูกค้า…'
+    : auth.signedIn ? 'ค้นหาชื่อ ร้าน สาขา หรือโน้ต…' : 'ค้นหาชื่อ ร้าน หรือสาขา…')
 
   // The box always searches the ledger: typing anywhere else jumps there.
   function oninput(v: string) {

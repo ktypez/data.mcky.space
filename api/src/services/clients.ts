@@ -36,7 +36,6 @@ export async function listLite() {
       branch: clients.branch,
       // First image only — avoids shipping the whole JSON array per row.
       image: sql<string | null>`json_extract(${clients.images}, '$[0]')`,
-      badge: clients.badge,
       hasNotes: sql<number>`CASE WHEN NULLIF(TRIM(${clients.notes}), '') IS NULL THEN 0 ELSE 1 END`,
       updatedAt: clients.updatedAt,
       createdAt: clients.createdAt,
@@ -51,7 +50,6 @@ export async function listLite() {
     branch: normalizeBranch(r.branch),
     image: r.image ?? null,
     thumb: thumbUrl(r.image),
-    badge: r.badge,
     hasNotes: Boolean(r.hasNotes),
     updatedAt: r.updatedAt,
     createdAt: r.createdAt,
@@ -64,7 +62,7 @@ export async function mapPoints() {
     .select({
       id: clients.id, name: clients.name, shopName: clients.shopName, branch: clients.branch,
       address: clients.address, lat: clients.lat, lng: clients.lng, images: clients.images,
-      badge: clients.badge, createdAt: clients.createdAt, updatedAt: clients.updatedAt,
+      createdAt: clients.createdAt, updatedAt: clients.updatedAt,
     })
     .from(clients)
     .orderBy(...byRecent)

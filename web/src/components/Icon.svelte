@@ -17,8 +17,6 @@
     'chevron-right': '<path d="m9 6 6 6-6 6"/>',
     'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'arrow-up-right': '<path d="M7 17 17 7M8 7h9v9"/>',
-    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-    card: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     book: '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 4v14"/><path d="M9 8h5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',

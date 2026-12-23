@@ -21,7 +21,6 @@ export interface EditorPayload {
   /** base64 data URL → small thumbnail data URL */
   thumbs: Record<string, string | null>
   originalImages: string[]
-  badge: 'penpay' | 'credit' | null
   notes: string | null
   createdAt: number | null
 }
@@ -51,7 +50,6 @@ export async function saveClient(c: EditorPayload): Promise<ClientRow> {
     lat: c.lat,
     lng: c.lng,
     images: clean,
-    badge: c.badge || null,
     notes: c.notes || null,
   }
 

@@ -11,7 +11,6 @@ export const clients = sqliteTable('clients', {
   lat: real('lat'),
   lng: real('lng'),
   images: text('images', { mode: 'json' }).$type<string[]>().notNull().default([]),
-  badge: text('badge'),
   notes: text('notes'),
   createdAt: integer('created_at', { mode: 'number' }).notNull(),
   updatedAt: integer('updated_at', { mode: 'number' }).notNull(),

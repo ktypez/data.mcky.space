@@ -4,9 +4,6 @@
    Vite SPA can import it as source.
    ===================================================================== */
 
-/** Payment badge stored on a client row. `null` = เก็บเงิน (cash). */
-export type Badge = 'penpay' | 'credit'
-
 /** A client row as returned by GET /api/clients and GET /api/clients/:id. */
 export interface ClientRow {
   id: string
@@ -17,7 +14,6 @@ export interface ClientRow {
   lat: number | null
   lng: number | null
   images: string[]
-  badge: string | null
   notes: string | null
   createdAt: number
   updatedAt: number
@@ -39,7 +35,6 @@ export interface ClientInput {
   lat?: number | null
   lng?: number | null
   images?: string[]
-  badge?: string | null
   notes?: string | null
 }
 

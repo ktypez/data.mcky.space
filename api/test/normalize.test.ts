@@ -25,8 +25,8 @@ describe('coords', () => {
 
 describe('clientColumns', () => {
   it('normalises a tolerant payload', () => {
-    const c = clientColumns({ name: 'n', shopName: ['s', ''], branch: '  b ', lat: 1, lng: 2, images: ['data:image/png;base64,AA', 'https://r2/x.jpg', 5], badge: 3, notes: 'hi' })
-    expect(c).toEqual({ name: '["n"]', shopName: '["s"]', branch: 'b', address: '', lat: 1, lng: 2, images: ['https://r2/x.jpg'], badge: null, notes: 'hi' })
+    const c = clientColumns({ name: 'n', shopName: ['s', ''], branch: '  b ', lat: 1, lng: 2, images: ['data:image/png;base64,AA', 'https://r2/x.jpg', 5], notes: 'hi' })
+    expect(c).toEqual({ name: '["n"]', shopName: '["s"]', branch: 'b', address: '', lat: 1, lng: 2, images: ['https://r2/x.jpg'], notes: 'hi' })
   })
   it('never stores base64 blobs as image URLs', () => {
     expect(sanitizeImages(['data:image/jpeg;base64,AAAA'])).toEqual([])

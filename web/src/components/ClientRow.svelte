@@ -6,7 +6,9 @@
   import { thumbUrl } from '@ledger/shared'
   import Monogram from './Monogram.svelte'
   import Badge from './Badge.svelte'
+  import Button from './Button.svelte'
   import Icon from './Icon.svelte'
+  import Dialog from './Dialog.svelte'
 
   let { client, onopen }: { client: Client; onopen: (c: Client) => void } = $props()
 
@@ -14,6 +16,7 @@
   const thumb = $derived(thumbUrl(photo))
   let src = $state<string | null>(null)
   let failed = $state(false)
+  let showNote = $state(false)
   // Prefer the 96 px R2 thumbnail; fall back to the full photo, then monogram.
   $effect(() => { src = thumb ?? photo ?? null; failed = false })
   function onerror() {
@@ -21,6 +24,7 @@
     else failed = true
   }
 
+  const noPhoto = $derived(!photo)
   const shops = $derived(joinNames(shopValues(client)))
   const customers = $derived(joinNames(personValues(client)))
   const branch = $derived(branchValue(client.branch))
@@ -53,20 +57,29 @@
   </span>
 
   <span class="flags">
-    {#if client.payment === 'day'}<Badge tone="ok" icon="bolt">วางบิล</Badge>
-    {:else if client.payment === 'card'}<Badge tone="info" icon="card">บัตรเครดิต</Badge>{/if}
-    {#if !photo}<Badge>ไม่มีรูป</Badge>{/if}
+    {#if noPhoto}<Badge>ไม่มีรูป</Badge>{/if}
   </span>
 
-  <!-- Note marker (replaces the old updated-date column); hover shows the note. -->
+  <!-- Note marker stays visible on phones; tap opens the note without leaving the list. -->
   <span class="note-slot">
-    {#if client.note}<span class="note" title={client.note}><Badge tone="sun" icon="note">มีโน้ต</Badge></span>{/if}
+    {#if client.note}
+      <button class="note tap" title={client.note} aria-label="ดูโน้ต" onclick={(e) => { e.stopPropagation(); showNote = true }}>
+        <Badge tone="sun" icon="note">มีโน้ต</Badge>
+      </button>
+    {/if}
   </span>
 
   <button class="copy tap" aria-label="คัดลอกข้อมูลลูกค้า" title="คัดลอกข้อมูลลูกค้า" onclick={copy}>
     <Icon name="copy" size={15} />
   </button>
 </div>
+
+{#if showNote}
+  <Dialog title={`โน้ต · ${shops}`} icon="note" onclose={() => (showNote = false)}>
+    <p class="note-body">{client.note}</p>
+    {#snippet actions()}<Button variant="outline" onclick={() => (showNote = false)}>ปิด</Button>{/snippet}
+  </Dialog>
+{/if}
 
 <style>
   .row {
@@ -95,7 +108,8 @@
   .branch { flex: none; max-width: 50%; }
   .flags { display: flex; gap: 5px; flex-wrap: wrap; min-width: 0; }
   .note-slot { display: flex; justify-content: flex-end; min-width: 0; }
-  .note { display: inline-flex; }
+  .note { display: inline-flex; border-radius: var(--r-pill); }
+  .note-body { white-space: pre-wrap; line-height: 1.6; }
   .copy {
     width: 34px; height: 34px; display: grid; place-items: center;
     border-radius: 50%; color: var(--ink-3);

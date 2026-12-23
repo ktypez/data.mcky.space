@@ -17,7 +17,7 @@ so there are no roles, no read-only accounts, and no per-user views.
 
 `data.mcky.space` is a private, Thai-language customer book — สมุดทะเบียนลูกค้า.
 It holds each customer's names/aliases, shop name, branch, address, map pin, up
-to two photos, payment badge and notes. Success is a staff member finding the
+to two photos and notes. Success is a staff member finding the
 right customer in seconds on a phone and getting their details into a LINE chat
 without retyping them.
 
@@ -46,7 +46,7 @@ reaches LINE and automation without drifting between tools.
 ## Capabilities and Constraints
 
 - Client fields: `name[]` and `shopName[]` (aliases), branch, address, lat/lng,
-  up to 2 images, payment badge (`penpay` / `credit` / cash), notes.
+  up to 2 images, notes.
 - Search by customer name, shop name and branch; views for recent, name and
   filtered sets.
 - Soft delete with a 30-day trash window; every write carries an idempotency key.

@@ -84,10 +84,10 @@
     <h2 class="serif">Components</h2>
     <div class="gal">
       <div class="cell"><h3>Button</h3><div class="row"><Button>Solid</Button><Button variant="soft">Soft</Button><Button variant="outline">Outline</Button><Button variant="ghost">Ghost</Button><Button variant="danger" size="sm">Danger</Button></div></div>
-      <div class="cell"><h3>Chip</h3><div class="row"><Chip active count={512}>มีรูป</Chip><Chip count={30}>มีโน้ต</Chip><Chip count={84}>วางบิล</Chip></div></div>
+      <div class="cell"><h3>Chip</h3><div class="row"><Chip active count={512}>มีรูป</Chip><Chip count={30}>มีโน้ต</Chip><Chip count={84}>ล่าสุด</Chip></div></div>
       <div class="cell"><h3>Segmented</h3><Segmented options={[{ id: 'one', label: 'ล่าสุด' }, { id: 'two', label: 'ชื่อ' }, { id: 'three', label: 'มีรูป' }]} bind:value={seg} /></div>
       <div class="cell"><h3>Toggle · Kbd</h3><div class="row"><Toggle label="ตัวอย่าง" checked={toggled} onchange={(v) => (toggled = v)} /><Kbd keys={['⌘', 'K']} /><Kbd keys={['/']} /></div></div>
-      <div class="cell"><h3>Badge</h3><div class="row"><Badge>ทั่วไป</Badge><Badge tone="ok" icon="bolt">วางบิล</Badge><Badge tone="info" icon="card">บัตรเครดิต</Badge><Badge tone="sun" icon="note">มีโน้ต</Badge><Badge tone="warn">เหลือ 5 วัน</Badge><Badge tone="danger">ลบ</Badge></div></div>
+      <div class="cell"><h3>Badge</h3><div class="row"><Badge>ไม่มีรูป</Badge><Badge tone="sun" icon="note">มีโน้ต</Badge><Badge tone="warn">เหลือ 5 วัน</Badge><Badge tone="danger">ลบ</Badge></div></div>
       <div class="cell"><h3>Monogram</h3><div class="row">{#each ['ลาบ ก้อย', 'ข้าวมันไก่', 'Mochi', 'ส้มตำ'] as n (n)}<Monogram name={n} size={40} />{/each}</div></div>
       <div class="cell wide"><h3>Search</h3><SearchInput bind:value={demo} placeholder="ค้นหา…" hint={['/']} /></div>
       <div class="cell wide"><h3>Effects</h3><button class="burst" onclick={(e) => burstAt(e, { size: 70 })}>แตะเพื่อดูประกาย</button></div>

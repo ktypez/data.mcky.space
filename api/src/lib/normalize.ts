@@ -50,7 +50,6 @@ export function toClientRow(row: ClientDbRow, includeNotes = false): ClientRow {
     lat: roundCoord(row.lat),
     lng: roundCoord(row.lng),
     images: Array.isArray(row.images) ? row.images : [],
-    badge: row.badge,
     notes: includeNotes ? row.notes : null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -68,7 +67,6 @@ export function clientColumns(data: Record<string, unknown>) {
     lat: coords.lat,
     lng: coords.lng,
     images: sanitizeImages(data.images),
-    badge: optionalText(data.badge),
     notes: optionalText(data.notes),
   }
 }

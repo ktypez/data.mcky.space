@@ -11,7 +11,6 @@ CREATE TABLE IF NOT EXISTS `clients` (
   `lat` real,
   `lng` real,
   `images` text DEFAULT '[]' NOT NULL,
-  `badge` text,
   `notes` text,
   `created_at` integer NOT NULL,
   `updated_at` integer NOT NULL,
