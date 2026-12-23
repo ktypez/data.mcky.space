@@ -49,8 +49,12 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   // Promise makes workerd see a non-Response for early macro returns).
   .onBeforeHandle(async ({ request }) => {
     const path = new URL(request.url).pathname
+    if (!isClientsReadPath(request.method, path)) return
+    // Never answer 304 before the admin check — an unauthenticated request
+    // must not learn from a validator whether the catalog changed.
+    if (!(await isAdmin(request))) return status(401, { error: 'Unauthorized' })
     const inm = request.headers.get('If-None-Match')
-    if (!inm || !isClientsReadPath(request.method, path)) return
+    if (!inm) return
     const rev = await clientsRevFor(request)
     if (rev < 0) return
     const etag = clientDataEtag(path, rev)
@@ -83,22 +87,21 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   // ------------------------------------------------------------- system
   .get('/api/ping', () => ({ ok: true }), { response: OkShape })
 
-  .get('/api/auth', async ({ request }) => {
-    if (request.headers.get('x-clerk-check') !== 'true') return Response.json({ ok: true })
-    if (!request.headers.get('Authorization')) return Response.json({ configured: true })
-    return Response.json({ ok: true, configured: true, admin: await isAdmin(request) })
-  })
-  .post('/api/auth', () => Response.json({ error: 'Deprecated — use Clerk sign-in' }, { status: 410 }))
-  .delete('/api/auth', () => Response.json({ error: 'Deprecated — use Clerk sign-out' }, { status: 410 }))
+  .get('/api/auth', () => Response.json({ ok: true }))
+  .post('/api/auth', () => Response.json({ error: 'Deprecated — use Portal OIDC sign-in' }, { status: 410 }))
+  .delete('/api/auth', () => Response.json({ error: 'Deprecated — use Portal OIDC sign-out' }, { status: 410 }))
 
   // ------------------------------------------------------------- catalog reads
+  // All catalog reads carry real customer PII: require an admin session.
   .get('/api/clients', ({ query }) => listClients(query.limit), {
+    admin: true,
     query: t.Object({ limit: t.Optional(t.String()) }),
     response: t.Array(ClientShape),
   })
-  .get('/api/clients/list', () => listLite(), { response: t.Array(ClientListItemShape) })
-  .get('/api/clients/map', () => mapPoints(), { response: t.Array(ClientMapShape) })
+  .get('/api/clients/list', () => listLite(), { admin: true, response: t.Array(ClientListItemShape) })
+  .get('/api/clients/map', () => mapPoints(), { admin: true, response: t.Array(ClientMapShape) })
   .get('/api/clients/count', ({ request, set }) => cachedByRevision(request, set, countClients), {
+    admin: true,
     response: t.Object({ count: t.Number() }),
   })
   .get('/api/clients/search', async ({ request, set, query }) => {
@@ -106,6 +109,7 @@ const app = new Elysia({ adapter: CloudflareAdapter })
     if (!q) return []
     return cachedByRevision(request, set, () => searchClients(q))
   }, {
+    admin: true,
     query: t.Object({ q: t.Optional(t.String({ maxLength: 200 })) }),
     response: t.Array(RawClientShape),
   })
@@ -118,9 +122,11 @@ const app = new Elysia({ adapter: CloudflareAdapter })
     if (!row) return status(404, { error: 'Not found' })
     // Lowercase key: Elysia checks `set.headers['content-type']` before adding
     // its own default, so a capitalized key would duplicate the header.
+    set.headers['Cache-Control'] = 'private, no-store'
     set.headers['content-type'] = 'text/plain; charset=utf-8'
     return rowClip(row)
   }, {
+    admin: true,
     query: t.Object({ name: t.Optional(t.String({ maxLength: 200 })) }),
     response: { 404: ErrorShape },
   })
@@ -162,6 +168,7 @@ const app = new Elysia({ adapter: CloudflareAdapter })
     if (!row) return status(404, { error: 'Not found' })
     return query.raw === 'true' ? row : toClientRow(row)
   }, {
+    admin: true,
     params: t.Object({ id: t.String() }),
     query: t.Object({ raw: t.Optional(t.String()) }),
     response: { 200: t.Union([RawClientShape, ClientShape]), 404: ErrorShape },

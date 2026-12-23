@@ -12,7 +12,6 @@ export class ApiError extends Error {
 interface RequestOpts {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
   body?: unknown
-  auth?: boolean
   /** Sent as Idempotency-Key so a retried write is applied once. */
   idempotencyKey?: string
   signal?: AbortSignal
@@ -24,11 +23,10 @@ const DEFAULT_TIMEOUT_MS = 15_000
 export async function api<T>(path: string, opts: RequestOpts = {}): Promise<T> {
   const headers: Record<string, string> = {}
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json'
-  if (opts.auth) {
-    const token = await getToken()
-    if (!token) throw new ApiError('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 401)
-    headers.Authorization = `Bearer ${token}`
-  }
+  // Every API route (reads included) requires an admin session.
+  const token = await getToken()
+  if (!token) throw new ApiError('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 401)
+  headers.Authorization = `Bearer ${token}`
   if (opts.idempotencyKey) headers['Idempotency-Key'] = opts.idempotencyKey
 
   const controller = new AbortController()

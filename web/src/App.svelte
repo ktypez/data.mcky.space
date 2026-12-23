@@ -27,8 +27,11 @@
     const stops = [initRouter(), initPrefs(), startAutoRefresh(), startUpdater()]
     // Auth and catalog reads can hit storage/network; keep them off the
     // first interactive frame on slow/4x-throttled devices.
-    setTimeout(() => void initAuth(), 0)
-    setTimeout(() => void loadClients(), 0)
+    setTimeout(() => {
+      void initAuth().then(() => {
+        if (auth.signedIn) void loadClients()
+      })
+    }, 0)
     return () => {
       stops.forEach((stop) => stop())
     }
