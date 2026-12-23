@@ -199,8 +199,8 @@ export class MckyOidc {
         url.searchParams.set('state', state)
         url.searchParams.set('code_challenge', challenge)
         url.searchParams.set('code_challenge_method', 'S256')
-        // Route through the portal page: it holds the Clerk session and will
-        // replay this authorize request with the proper Authorization header.
+        // Route through the portal page: it holds the first-party session
+        // cookie and will replay this authorize request.
         const portal = new URL('https://me.mcky.space/')
         portal.searchParams.set('authorize', url.toString())
         window.location.assign(portal.toString())

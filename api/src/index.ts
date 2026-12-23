@@ -85,12 +85,12 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   .get('/api/ping', () => ({ ok: true }), { response: OkShape })
 
   .get('/api/auth', async ({ request }) => {
-    if (request.headers.get('x-clerk-check') !== 'true') return Response.json({ ok: true })
+    if (request.headers.get('x-portal-check') !== 'true') return Response.json({ ok: true })
     if (!request.headers.get('Authorization')) return Response.json({ configured: true })
     return Response.json({ ok: true, configured: true, admin: await isAdmin(request) })
   })
-  .post('/api/auth', () => Response.json({ error: 'Deprecated — use Clerk sign-in' }, { status: 410 }))
-  .delete('/api/auth', () => Response.json({ error: 'Deprecated — use Clerk sign-out' }, { status: 410 }))
+  .post('/api/auth', () => Response.json({ error: 'Deprecated — use Portal sign-in' }, { status: 410 }))
+  .delete('/api/auth', () => Response.json({ error: 'Deprecated — use Portal sign-out' }, { status: 410 }))
 
   // ------------------------------------------------------------- catalog reads
   .get('/api/clients', async ({ request, query }) => listClients(query.limit, await isAdmin(request)), {
