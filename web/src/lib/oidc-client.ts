@@ -34,15 +34,15 @@ async function challenge(verifier: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))
   return b64url(new Uint8Array(digest))
 }
-async function postForm(url: string, params: Record<string, string>): Promise<Response> {
+async function postJson(url: string, body: Record<string, string>): Promise<Response> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 10_000)
   try {
     return await fetch(url, {
       method: 'POST',
       signal: controller.signal,
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(params),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
     })
   } finally { clearTimeout(timer) }
 }
@@ -127,7 +127,7 @@ export class MckySso {
   async logout(): Promise<void> {
     const refresh = this.tokens?.refresh_token
     if (refresh) {
-      try { await postForm(REVOKE, { token: refresh }) } catch { /* best effort */ }
+      try { await postJson(REVOKE, { token: refresh }) } catch { /* best effort */ }
     }
     this.clear()
   }
@@ -150,7 +150,7 @@ export class MckySso {
     this.notify()
   }
   private async exchange(code: string, verifier: string): Promise<void> {
-    const res = await postForm(TOKEN, {
+    const res = await postJson(TOKEN, {
       grant_type: 'authorization_code', client_id: this.clientId, code,
       code_verifier: verifier, redirect_uri: this.redirectUri,
     })
@@ -182,7 +182,7 @@ export class MckySso {
     if (this.refreshing) return this.refreshing
     this.refreshing = (async () => {
       if (!this.tokens?.refresh_token) return null
-      const res = await postForm(TOKEN, {
+      const res = await postJson(TOKEN, {
         grant_type: 'refresh_token', client_id: this.clientId, refresh_token: this.tokens.refresh_token,
       })
       if (!res.ok) { if (res.status >= 400 && res.status < 500) this.clear(); return null }
