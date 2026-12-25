@@ -96,7 +96,7 @@
 <Splash />
 
 <style>
-  .shell { display: flex; min-height: 100dvh; }
+  .shell { position: relative; z-index: 1; display: flex; min-height: 100dvh; }
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   main { flex: 1; padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   .page-in { animation: page-in var(--dur-slow) var(--ease); }
