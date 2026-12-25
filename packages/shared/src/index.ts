@@ -101,25 +101,20 @@ export const googleMapsUrl = (lat: number, lng: number) => `https://maps.google.
 export interface ClipSource {
   names?: string[]
   shopNames?: string[]
-  /** Display title fallback: first shop name, else first customer name. */
-  name?: string
-  /** First customer name fallback. */
-  customer?: string
   branch?: string
   address?: string
   lat?: number | null
   lng?: number | null
 }
 
-/** Name / shop / branch / address / maps — exactly the legacy copy output. */
+/** Name / shop / branch / address / maps — one line per real value, never
+ *  promoting a customer name into the shop line (that duplicated it). */
 export function clientClip(c: ClipSource): string {
-  const names = c.names ?? []
-  const shops = c.shopNames ?? []
-  const customer = c.customer ?? names[0] ?? ''
-  const title = c.name ?? shops[0] ?? names[0] ?? ''
+  const names = toNameArray(c.names)
+  const shops = toNameArray(c.shopNames)
   const parts: string[] = []
-  for (const n of names.length ? names : customer ? [customer] : []) parts.push(`👤 : ${n}`)
-  for (const s of shops.length ? shops : title ? [title] : []) parts.push(`🏠 : ${shopNameValue(s)}`)
+  for (const n of names) parts.push(`👤 : ${n}`)
+  for (const s of shops) parts.push(`🏠 : ${shopNameValue(s)}`)
   const branch = branchValue(c.branch ?? '')
   if (branch) parts.push(`สาขา : ${branch}`)
   if (c.address) parts.push(`ที่อยู่ : ${c.address}`)
