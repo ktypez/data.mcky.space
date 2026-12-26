@@ -23,9 +23,6 @@ colors:
   sunflower: "#e9a800"
   sunflower-wash: "#fcefc2"
   sunflower-deep: "#8a5a00"
-  ok-green: "#2f7d4f"
-  bill-amber: "#a76a00"
-  link-blue: "#2b62c4"
   delete-red: "#c2412d"
 typography:
   display:
@@ -210,10 +207,6 @@ highlighter change with it.
 
 ### Status
 
-- **OK Green** (#2f7d4f) — "วางบิล" and success toasts.
-- **Bill Amber** (#a76a00) and **Sun Yellow** (#f2b705) — note markers,
-  warnings.
-- **Link Blue** (#2b62c4) — "บัตรเครดิต" credit badge.
 - **Delete Red** (#c2412d) — destructive actions and their badges.
 
 ### Named Rules
@@ -405,7 +398,7 @@ a mouse the change is quieter — a one-pixel lift and a border or fill shift.
 
 - **Client row:** the index card. 44px photo (96px R2 thumbnail, full photo
   fallback, then a name-hued monogram), shop name, customer names and branch on
-  a second line, status badges, note marker, copy button. Hover tints the row
+  a second line, note marker, copy button. Hover tints the row
   with 32% sunflower-wash and an inset 3px sunflower edge; the copy button
   emits a confirmation burst.
 - **Monogram:** a 8px-rounded square with a hue derived from the name

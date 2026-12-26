@@ -3,14 +3,21 @@ import { clientClip, fmtDate, fmtDateFull, branchValue, fmtBytes } from '../src/
 import { shopValues, personValues, joinNames } from '../src/lib/names'
 
 describe('clientClip', () => {
-  it('matches the legacy clipboard format', () => {
-    const text = clientClip({ names: ['สมชาย', 'สมหญิง'], customer: 'สมชาย', shopNames: ['ร้าน ข้าวมันไก่'], name: 'ร้าน ข้าวมันไก่', branch: 'สาขา: บางนา', address: '1/2 ถนนสุขุมวิท', lat: 13.7, lng: 100.5 })
+  it('formats names, shop, branch, address and maps', () => {
+    const text = clientClip({ names: ['สมชาย', 'สมหญิง'], shopNames: ['ร้าน ข้าวมันไก่'], branch: 'สาขา: บางนา', address: '1/2 ถนนสุขุมวิท', lat: 13.7, lng: 100.5 })
     expect(text).toBe([
       '👤 : สมชาย', '👤 : สมหญิง', '🏠 : ข้าวมันไก่', 'สาขา : บางนา', 'ที่อยู่ : 1/2 ถนนสุขุมวิท', 'แผนที่ : https://maps.google.com/?q=13.7,100.5',
     ].join('\n'))
   })
+  it('uses only customer names when there is no shop', () => {
+    expect(clientClip({ names: ['สมชาย'], shopNames: [], address: '123 ถนนสุขุมวิท' }))
+      .toBe('👤 : สมชาย\nที่อยู่ : 123 ถนนสุขุมวิท')
+  })
+  it('uses only shop names when there is no customer', () => {
+    expect(clientClip({ names: [], shopNames: ['ร้าน ข้าวมันไก่'] })).toBe('🏠 : ข้าวมันไก่')
+  })
   it('skips empty parts', () => {
-    expect(clientClip({ names: [], customer: '', shopNames: [], name: 'X', branch: '', address: '', lat: null, lng: null })).toBe('🏠 : X')
+    expect(clientClip({ names: [], shopNames: [], branch: '', address: '', lat: null, lng: null })).toBe('')
   })
 })
 

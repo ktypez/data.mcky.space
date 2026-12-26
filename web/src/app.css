@@ -169,11 +169,14 @@
 
 /* ------------------------------------------------------------------ base */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html, body { margin: 0; }
-html { scrollbar-gutter: stable; }
-body {
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scrollbar-gutter: stable;
   background: var(--paper);
+}
+html, body { margin: 0; }
+body {
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--fs-md);
@@ -192,7 +195,7 @@ body {
    titles sit and strongest along the bottom edge. */
 html[data-backdrop="on"] body::before {
   content: "";
-  position: fixed; inset: 0; z-index: -1;
+  position: fixed; inset: 0; z-index: 0;
   pointer-events: none;
   background: var(--backdrop-img) center bottom / cover no-repeat;
   image-rendering: pixelated;

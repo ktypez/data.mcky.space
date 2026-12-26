@@ -27,15 +27,11 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2022',
       cssCodeSplit: true,
-      // clerk-js (~1.5 MB, 570 KB gzip) is import()-ed after first paint and
-      // never preloaded; it is the only chunk above the default 500 KB.
-      chunkSizeWarningLimit: 1600,
       rollupOptions: {
         output: {
           // Long-lived vendor chunks: app deploys don't bust map/auth caches.
           manualChunks(id: string) {
             if (id.includes('node_modules/leaflet')) return 'leaflet'
-            if (id.includes('node_modules/@clerk')) return 'clerk'
           },
         },
       },

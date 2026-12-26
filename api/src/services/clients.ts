@@ -19,11 +19,11 @@ export function isUniqueViolation(e: unknown): boolean {
 
 // ---------------------------------------------------------------- reads
 
-export async function listClients(limit?: string): Promise<ClientRow[]> {
+export async function listClients(limit?: string, includeNotes = false): Promise<ClientRow[]> {
   const q = getDb().select().from(clients).orderBy(...byRecent)
   const n = limit && limit !== 'all' ? Number.parseInt(limit, 10) : NaN
   const rows = Number.isFinite(n) && n > 0 ? await q.limit(n) : await q
-  return rows.map(toClientRow)
+  return rows.map((r) => toClientRow(r, includeNotes))
 }
 
 /** Lightweight catalog rows — name/shopName stay RAW db strings (contract). */
@@ -36,7 +36,6 @@ export async function listLite() {
       branch: clients.branch,
       // First image only — avoids shipping the whole JSON array per row.
       image: sql<string | null>`json_extract(${clients.images}, '$[0]')`,
-      badge: clients.badge,
       hasNotes: sql<number>`CASE WHEN NULLIF(TRIM(${clients.notes}), '') IS NULL THEN 0 ELSE 1 END`,
       updatedAt: clients.updatedAt,
       createdAt: clients.createdAt,
@@ -51,7 +50,6 @@ export async function listLite() {
     branch: normalizeBranch(r.branch),
     image: r.image ?? null,
     thumb: thumbUrl(r.image),
-    badge: r.badge,
     hasNotes: Boolean(r.hasNotes),
     updatedAt: r.updatedAt,
     createdAt: r.createdAt,
@@ -64,7 +62,7 @@ export async function mapPoints() {
     .select({
       id: clients.id, name: clients.name, shopName: clients.shopName, branch: clients.branch,
       address: clients.address, lat: clients.lat, lng: clients.lng, images: clients.images,
-      badge: clients.badge, createdAt: clients.createdAt, updatedAt: clients.updatedAt,
+      createdAt: clients.createdAt, updatedAt: clients.updatedAt,
     })
     .from(clients)
     .orderBy(...byRecent)
@@ -81,7 +79,7 @@ export async function countClients(): Promise<{ count: number }> {
 }
 
 /** Raw rows (historic contract: names stay JSON strings), max 10. */
-export async function searchClients(q: string) {
+export async function searchClients(q: string, includeNotes = false) {
   // Each keyword adds 3 `%kw%` scans that cannot use an index — cap at 5.
   const keywords = q.trim().split(/\s+/).filter(Boolean).slice(0, 5)
   if (keywords.length === 0) return []
@@ -94,7 +92,7 @@ export async function searchClients(q: string) {
     )
   })
   const rows = await getDb().select().from(clients).where(and(...conditions)).limit(10)
-  return rows.map((r) => ({ ...r, lat: roundCoord(r.lat), lng: roundCoord(r.lng) }))
+  return rows.map((r) => ({ ...r, lat: roundCoord(r.lat), lng: roundCoord(r.lng), notes: includeNotes ? r.notes : null }))
 }
 
 export async function getClient(id: string) {

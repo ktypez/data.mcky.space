@@ -3,7 +3,7 @@
   import { route, initRouter } from './lib/router.svelte'
   import { initPrefs } from './lib/prefs.svelte'
   import { auth, initAuth } from './lib/auth.svelte'
-  import { catalog, loadClients, findClient, startAutoRefresh } from './lib/clients.svelte'
+  import { catalog, loadClients, findClient, startAutoRefresh, upgradeToAdmin } from './lib/clients.svelte'
   import { startUpdater } from './lib/updater.svelte'
   import { focusSearch } from './lib/search.svelte'
 
@@ -27,10 +27,10 @@
     const stops = [initRouter(), initPrefs(), startAutoRefresh(), startUpdater()]
     // Auth and catalog reads can hit storage/network; keep them off the
     // first interactive frame on slow/4x-throttled devices.
+    // Public catalog paints immediately; sign-in upgrades it with admin notes.
+    setTimeout(() => void loadClients(), 0)
     setTimeout(() => {
-      void initAuth().then(() => {
-        if (auth.signedIn) void loadClients()
-      })
+      void initAuth().then(() => { if (auth.signedIn) upgradeToAdmin() })
     }, 0)
     return () => {
       stops.forEach((stop) => stop())
@@ -96,7 +96,7 @@
 <Splash />
 
 <style>
-  .shell { display: flex; min-height: 100dvh; }
+  .shell { position: relative; z-index: 1; display: flex; min-height: 100dvh; }
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   main { flex: 1; padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   .page-in { animation: page-in var(--dur-slow) var(--ease); }

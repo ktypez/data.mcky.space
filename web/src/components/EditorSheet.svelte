@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { MAX_IMAGES } from '@ledger/shared'
   import type { Client } from '../lib/model'
-  import { normalize, paymentToBadge } from '../lib/model'
+  import { normalize } from '../lib/model'
   import { saveClient } from '../lib/write'
   import { upsertClient, refreshClients } from '../lib/clients.svelte'
   import { closeSheet, swapToRecord } from '../lib/router.svelte'
@@ -10,19 +10,11 @@
   import Dialog from './Dialog.svelte'
   import Button from './Button.svelte'
   import Icon from './Icon.svelte'
-  import Segmented from './Segmented.svelte'
   import MapPicker from './MapPicker.svelte'
   import LocationField from './LocationField.svelte'
   import PhotoUpload from './PhotoUpload.svelte'
 
   let { client }: { client: Client | null } = $props()
-
-  type BadgeChoice = 'none' | 'penpay' | 'credit'
-  const BADGES = [
-    { id: 'none', label: 'เก็บเงิน' },
-    { id: 'penpay', label: 'วางบิล' },
-    { id: 'credit', label: 'บัตรเครดิต' },
-  ] as const
 
   // Form state is seeded once from the record being edited.
   const seed = untrack(() => client)
@@ -35,7 +27,6 @@
   let lng = $state<number | null>(seed?.lng ?? null)
   let images = $state<string[]>(seed ? [...seed.photos] : [])
   let thumbs = $state<Record<string, string | null>>({})
-  let badge = $state<BadgeChoice>(paymentToBadge(seed?.payment ?? null) ?? 'none')
   let notes = $state(seed?.note ?? '')
   const originalImages = seed ? [...seed.photos] : []
 
@@ -44,7 +35,7 @@
   let error = $state('')
   let confirmLeave = $state(false)
 
-  const fieldsSnapshot = () => JSON.stringify([names, shops, branch, address, lat, lng, badge, notes])
+  const fieldsSnapshot = () => JSON.stringify([names, shops, branch, address, lat, lng, notes])
   const initialFields = fieldsSnapshot()
   const imagesChanged = $derived(images.length !== originalImages.length || images.some((src, i) => src !== originalImages[i]))
   const dirty = $derived(imagesChanged || fieldsSnapshot() !== initialFields)
@@ -89,7 +80,6 @@
         images: $state.snapshot(images),
         thumbs: $state.snapshot(thumbs),
         originalImages,
-        badge: badge === 'none' ? null : badge,
         notes: notes.trim() || null,
         createdAt: seed?.createdAt ?? null,
       })
@@ -158,11 +148,6 @@
       </legend>
       <MapPicker {lat} {lng} onchange={setCoords} />
       <LocationField {lat} {lng} onchange={setCoords} />
-    </fieldset>
-
-    <fieldset>
-      <legend>ประเภทชำระ</legend>
-      <Segmented options={BADGES} bind:value={badge} label="ประเภทชำระ" />
     </fieldset>
 
     <label class="field"><span class="lbl">โน้ต</span><textarea class="field-input" bind:value={notes} rows="3" placeholder="โน้ตเพิ่มเติม"></textarea></label>

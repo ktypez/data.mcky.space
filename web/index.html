@@ -22,9 +22,11 @@
     <link rel="preconnect" href="https://data-api.fall3n.workers.dev" crossorigin />
     <title>DATA Ledger</title>
     <style>
-      /* Pre-paint theme background: prevents a transparent/white first frame on slow CSS or JS. */
+      /* Pre-paint theme background on <html> so the fixed backdrop can layer
+         above it without a transparent/white first frame. */
       html[data-theme="dark"] { background: #121211; color-scheme: dark; }
       html[data-theme="light"] { background: #f7f6f2; color-scheme: light; }
+      html { background-color: var(--paper); }
     </style>
     <script>
       /* Resolve palette + light/dark before first paint (no flash). */

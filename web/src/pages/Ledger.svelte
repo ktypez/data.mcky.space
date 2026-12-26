@@ -1,6 +1,6 @@
 <script lang="ts">
   import { catalog, loadClients } from '../lib/clients.svelte'
-  import { auth } from '../lib/auth.svelte'
+  import { auth, login } from '../lib/auth.svelte'
   import { openRecord, openEditor } from '../lib/router.svelte'
   import { VIEWS, query, viewQuery, type ViewId } from '../lib/model'
   import { burstAt } from '../lib/feedback.svelte'
@@ -44,6 +44,8 @@
     {#snippet aside()}
       {#if auth.signedIn}
         <span class="desk-add"><Button icon="plus" onclick={(e) => { burstAt(e, { tone: 'ok', size: 44 }); openEditor(null) }}>เพิ่มลูกค้า</Button></span>
+      {:else if !auth.checking}
+        <span class="desk-add"><Button variant="outline" onclick={() => login()}>เข้าสู่ระบบ</Button></span>
       {/if}
     {/snippet}
   </PageHeader>
@@ -56,6 +58,7 @@
   <div class="summary">
     <span class="tnum"><b>{rows.length.toLocaleString('th-TH')}</b> จาก {total.toLocaleString('th-TH')} รายการ</span>
     {#if q || filtered}<button class="reset" onclick={clear}>ล้างตัวกรอง</button>{/if}
+    {#if !auth.checking && !auth.signedIn}<span class="guest-hint">ดูข้อมูลได้ทั่วไป · เข้าสู่ระบบเพื่อดูโน้ตและแก้ไข</span>{/if}
     {#if catalog.loading && total > 0}<span class="sync"><i></i>กำลังซิงก์</span>{/if}
   </div>
 
@@ -75,9 +78,12 @@
       <div class="state">
         <span class="state-ic"><Icon name="search" size={22} /></span>
         <h3 class="serif">{total === 0 ? 'ยังไม่มีลูกค้าในสมุด' : 'ไม่พบรายการที่ตรงกัน'}</h3>
-        <p>{total === 0 ? 'เริ่มบันทึกลูกค้ารายแรกได้เลย' : 'ลองคำค้นอื่น หรือล้างตัวกรอง'}</p>
+        <p>{total === 0
+          ? (auth.signedIn ? 'เริ่มบันทึกลูกค้ารายแรกได้เลย' : 'เข้าสู่ระบบเพื่อเพิ่มลูกค้ารายแรก')
+          : 'ลองคำค้นอื่น หรือล้างตัวกรอง'}</p>
         {#if total > 0}<Button variant="outline" onclick={clear}>ล้างตัวกรอง</Button>
-        {:else if auth.signedIn}<Button icon="plus" onclick={() => openEditor(null)}>เพิ่มลูกค้า</Button>{/if}
+        {:else if auth.signedIn}<Button icon="plus" onclick={() => openEditor(null)}>เพิ่มลูกค้า</Button>
+        {:else if !auth.checking}<Button variant="outline" onclick={() => login()}>เข้าสู่ระบบ</Button>{/if}
       </div>
     {:else}
       <div class="list" role="list">
@@ -111,6 +117,7 @@
   .summary b { color: var(--hl-ink); font-weight: 600; }
   .reset { font-size: var(--fs-xs); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
   .sync { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-2xs); }
+  .guest-hint { margin-left: auto; font-size: var(--fs-2xs); color: var(--ink-4); text-align: right; }
   .sync i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); animation: pulse 1.2s ease-in-out infinite; }
 
   .card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: clip; transition: box-shadow var(--dur) var(--ease); }
@@ -148,5 +155,7 @@
     .tools { flex-direction: column; align-items: stretch; }
     .views :global(.seg) { display: flex; width: 100%; }
     .views :global(.seg button) { flex: 1 0 auto; }
+    .summary { flex-wrap: wrap; gap: 8px 14px; }
+    .guest-hint { margin-left: 0; flex-basis: 100%; text-align: left; }
   }
 </style>

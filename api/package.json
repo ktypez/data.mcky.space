@@ -15,12 +15,12 @@
     "@elysiajs/openapi": "^1.4.16",
     "@ledger/shared": "*",
     "drizzle-orm": "^0.45.2",
-    "elysia": "^1.4.32",
+    "elysia": "^1.4.34",
     "jose": "^6.3.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261217.1",
-    "typescript": "^6.0.3",
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.176.0"
   }

@@ -48,29 +48,26 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   // NOTE: hook callbacks must stay `async` (a sync wrapper returning a
   // Promise makes workerd see a non-Response for early macro returns).
   .onBeforeHandle(async ({ request }) => {
-    const path = new URL(request.url).pathname
-    if (!isClientsReadPath(request.method, path)) return
-    // Never answer 304 before the admin check — an unauthenticated request
-    // must not learn from a validator whether the catalog changed.
-    if (!(await isAdmin(request))) return status(401, { error: 'Unauthorized' })
+    const url = new URL(request.url)
     const inm = request.headers.get('If-None-Match')
-    if (!inm) return
+    if (!inm || !isClientsReadPath(request.method, url.pathname, url.search)) return
     const rev = await clientsRevFor(request)
     if (rev < 0) return
-    const etag = clientDataEtag(path, rev)
+    const etag = clientDataEtag(url.pathname, rev, await isAdmin(request))
     if (etagMatches(inm, etag)) return notModified(etag)
   })
   .mapResponse(async ({ request, response, set }) => {
     if (set.status !== undefined && set.status !== 200) return
-    const path = new URL(request.url).pathname
-    if (!isClientsReadPath(request.method, path)) return
+    const url = new URL(request.url)
+    if (!isClientsReadPath(request.method, url.pathname, url.search)) return
     if (response instanceof Response || response === undefined) return
     const rev = await clientsRevFor(request)
     if (rev < 0) return // counter unreadable: never fake a validator
-    const etag = clientDataEtag(path, rev)
+    const admin = await isAdmin(request)
+    const etag = clientDataEtag(url.pathname, rev, admin)
     if (etagMatches(request.headers.get('If-None-Match'), etag)) return notModified(etag)
     set.headers['ETag'] = etag
-    set.headers['Cache-Control'] = REVALIDATE
+    set.headers['Cache-Control'] = admin ? 'private, no-cache, must-revalidate' : REVALIDATE
   })
 
   // Machine-readable spec + Scalar UI at /docs.
@@ -87,29 +84,30 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   // ------------------------------------------------------------- system
   .get('/api/ping', () => ({ ok: true }), { response: OkShape })
 
-  .get('/api/auth', () => Response.json({ ok: true }))
-  .post('/api/auth', () => Response.json({ error: 'Deprecated — use Portal OIDC sign-in' }, { status: 410 }))
-  .delete('/api/auth', () => Response.json({ error: 'Deprecated — use Portal OIDC sign-out' }, { status: 410 }))
+  .get('/api/auth', async ({ request }) => {
+    if (request.headers.get('x-portal-check') !== 'true') return Response.json({ ok: true })
+    if (!request.headers.get('Authorization')) return Response.json({ configured: true })
+    return Response.json({ ok: true, configured: true, admin: await isAdmin(request) })
+  })
+  .post('/api/auth', () => Response.json({ error: 'Deprecated — use Portal sign-in' }, { status: 410 }))
+  .delete('/api/auth', () => Response.json({ error: 'Deprecated — use Portal sign-out' }, { status: 410 }))
 
   // ------------------------------------------------------------- catalog reads
-  // All catalog reads carry real customer PII: require an admin session.
-  .get('/api/clients', ({ query }) => listClients(query.limit), {
-    admin: true,
+  .get('/api/clients', async ({ request, query }) => listClients(query.limit, await isAdmin(request)), {
     query: t.Object({ limit: t.Optional(t.String()) }),
     response: t.Array(ClientShape),
   })
-  .get('/api/clients/list', () => listLite(), { admin: true, response: t.Array(ClientListItemShape) })
-  .get('/api/clients/map', () => mapPoints(), { admin: true, response: t.Array(ClientMapShape) })
+  .get('/api/clients/list', () => listLite(), { response: t.Array(ClientListItemShape) })
+  .get('/api/clients/map', () => mapPoints(), { response: t.Array(ClientMapShape) })
   .get('/api/clients/count', ({ request, set }) => cachedByRevision(request, set, countClients), {
-    admin: true,
     response: t.Object({ count: t.Number() }),
   })
   .get('/api/clients/search', async ({ request, set, query }) => {
     const q = query.q?.trim()
     if (!q) return []
-    return cachedByRevision(request, set, () => searchClients(q))
+    const admin = await isAdmin(request)
+    return cachedByRevision(request, set, () => searchClients(q, admin))
   }, {
-    admin: true,
     query: t.Object({ q: t.Optional(t.String({ maxLength: 200 })) }),
     response: t.Array(RawClientShape),
   })
@@ -117,16 +115,15 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   // Plain-text clipboard, matched by name/shop/branch. Declared before
   // /:id so "clip" is never parsed as a client id. Text is byte-identical
   // to the web copy button (both use clientClip from @ledger/shared).
-  .get('/api/clients/clip', async ({ query, set }) => {
+  .get('/api/clients/clip', async ({ request, query, set }) => {
     const row = await findClientForClip(query.name ?? '')
     if (!row) return status(404, { error: 'Not found' })
     // Lowercase key: Elysia checks `set.headers['content-type']` before adding
     // its own default, so a capitalized key would duplicate the header.
-    set.headers['Cache-Control'] = 'private, no-store'
+    set.headers['Cache-Control'] = (await isAdmin(request)) ? 'private, no-cache' : 'public, no-cache'
     set.headers['content-type'] = 'text/plain; charset=utf-8'
     return rowClip(row)
   }, {
-    admin: true,
     query: t.Object({ name: t.Optional(t.String({ maxLength: 200 })) }),
     response: { 404: ErrorShape },
   })
@@ -163,15 +160,16 @@ const app = new Elysia({ adapter: CloudflareAdapter })
   })
 
   // ------------------------------------------------------------- client by id
-  .get('/api/clients/:id', async ({ params, query }) => {
+  .get('/api/clients/:id', async ({ request, params, query }) => {
     const row = await getClient(params.id)
     if (!row) return status(404, { error: 'Not found' })
-    return query.raw === 'true' ? row : toClientRow(row)
+    const raw = query.raw === 'true'
+    if (raw && !(await isAdmin(request))) return status(401, { error: 'Unauthorized' })
+    return raw ? row : toClientRow(row, await isAdmin(request))
   }, {
-    admin: true,
     params: t.Object({ id: t.String() }),
     query: t.Object({ raw: t.Optional(t.String()) }),
-    response: { 200: t.Union([RawClientShape, ClientShape]), 404: ErrorShape },
+    response: { 200: t.Union([RawClientShape, ClientShape]), 401: ErrorShape, 404: ErrorShape },
   })
   .put('/api/clients/:id', async ({ request, params, body }) =>
     reply(await updateClient(request, params.id, body as Record<string, unknown>)), {

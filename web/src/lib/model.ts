@@ -4,8 +4,6 @@
 import type { ClientRow } from '@ledger/shared'
 import { toNameArray } from '@ledger/shared'
 
-export type Payment = 'day' | 'card' | null
-
 export interface Client {
   id: string
   /** Display title: first shop name, else first customer name. */
@@ -14,7 +12,6 @@ export interface Client {
   customer: string
   names: string[]
   shopNames: string[]
-  payment: Payment
   note: string
   photos: string[]
   branch: string
@@ -29,13 +26,6 @@ export interface Client {
 
 const first = (v: unknown) => toNameArray(v)[0] ?? ''
 
-export function badgeToPayment(badge: unknown): Payment {
-  return badge === 'penpay' ? 'day' : badge === 'credit' ? 'card' : null
-}
-export function paymentToBadge(p: Payment): 'penpay' | 'credit' | null {
-  return p === 'day' ? 'penpay' : p === 'card' ? 'credit' : null
-}
-
 export function normalize(row: Partial<ClientRow> | Record<string, unknown>): Client {
   const r = row as Partial<ClientRow>
   const ts = Number(r?.updatedAt) || 0
@@ -45,7 +35,6 @@ export function normalize(row: Partial<ClientRow> | Record<string, unknown>): Cl
     customer: first(r?.name),
     names: toNameArray(r?.name),
     shopNames: toNameArray(r?.shopName),
-    payment: badgeToPayment(r?.badge),
     note: typeof r?.notes === 'string' && r.notes.trim() ? r.notes : '',
     photos: Array.isArray(r?.images) ? r.images.filter((x): x is string => typeof x === 'string' && !!x) : [],
     branch: typeof r?.branch === 'string' ? r.branch : '',
@@ -58,12 +47,7 @@ export function normalize(row: Partial<ClientRow> | Record<string, unknown>): Cl
   }
 }
 
-export const PAYMENT = {
-  day: { id: 'day', label: 'วางบิล', short: 'วางบิล', tone: 'ok' },
-  card: { id: 'card', label: 'บัตรเครดิต', short: 'บัตร', tone: 'info' },
-} as const
-
-export type FilterId = 'all' | 'photo' | 'nophoto' | 'note' | 'recent' | 'day' | 'card'
+export type FilterId = 'all' | 'photo' | 'nophoto' | 'note' | 'recent'
 export type SortId = 'recent' | 'name'
 
 export interface FilterDef { id: FilterId; label: string; test: (c: Client, ctx: { recentCutoff: number }) => boolean }
@@ -74,9 +58,10 @@ export const FILTERS: FilterDef[] = [
   { id: 'nophoto', label: 'ไม่มีรูป', test: (c) => c.photos.length === 0 },
   { id: 'note', label: 'มีโน้ต', test: (c) => !!c.note },
   { id: 'recent', label: 'ล่าสุด', test: (c, ctx) => c.updatedTs >= ctx.recentCutoff },
-  { id: 'day', label: 'วางบิล', test: (c) => c.payment === 'day' },
-  { id: 'card', label: 'บัตรเครดิต', test: (c) => c.payment === 'card' },
 ]
+
+/** Filters meaningful for signed-out visitors (no access to notes). */
+export const PUBLIC_FILTER_IDS = new Set<FilterId>(['all', 'photo', 'nophoto', 'recent'])
 
 export const SORTS: { id: SortId; label: string; cmp: (a: Client, b: Client) => number }[] = [
   { id: 'recent', label: 'ล่าสุด', cmp: (a, b) => b.updatedTs - a.updatedTs },
@@ -132,13 +117,12 @@ export function query(list: Client[], { q = '', filter = 'all', sort = 'recent' 
 
 /* Ledger view bar: one segmented control for sort + the common filters.
    Filter views list newest first. */
-export type ViewId = 'recent' | 'name' | 'photo' | 'nophoto' | 'card'
+export type ViewId = 'recent' | 'name' | 'photo' | 'nophoto'
 export const VIEWS: { id: ViewId; label: string; filter: FilterId; sort: SortId }[] = [
   { id: 'recent', label: 'ล่าสุด', filter: 'all', sort: 'recent' },
   { id: 'name', label: 'ชื่อ', filter: 'all', sort: 'name' },
   { id: 'photo', label: 'มีรูป', filter: 'photo', sort: 'recent' },
   { id: 'nophoto', label: 'ไม่มีรูป', filter: 'nophoto', sort: 'recent' },
-  { id: 'card', label: 'บัตรเครดิต', filter: 'card', sort: 'recent' },
 ]
 export function viewQuery(view: ViewId): { filter: FilterId; sort: SortId } {
   const v = VIEWS.find((x) => x.id === view) ?? VIEWS[0]

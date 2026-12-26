@@ -1,7 +1,7 @@
 // Portal OIDC session for DATA LEDGER — replaces clerk-js.
 // The `sub` from the portal is the legacy Clerk id, and the data API already
 // trusts issuer https://me.mcky.space with audience 'data'/'work'.
-import { MckyOidc } from './oidc-client'
+import { MckySso } from './oidc-client'
 import { toast } from './feedback.svelte'
 
 const DEV_TOKEN: string | undefined = import.meta.env.DEV
@@ -20,7 +20,7 @@ export const auth: AuthState = $state({
   checking: true, signedIn: false, name: '', email: '', userId: null,
 })
 
-const oidc = new MckyOidc('data')
+const oidc = new MckySso('data')
 let started: Promise<void> | null = null
 
 function sync(): void {
@@ -51,7 +51,6 @@ export function initAuth(): Promise<void> {
     } catch {
       // Portal unreachable — stay in guest mode.
     }
-    setTimeout(() => void oidc.prepareLogin().catch(() => null), 0)
     sync()
   })()
   return started
@@ -64,9 +63,8 @@ export async function getToken(): Promise<string | null> {
 
 export function login(redirect = window.location.href): void {
   if (DEV_TOKEN) return
-  // Preserve the caller's destination through the OIDC redirect.
-  oidc.setReturnTo(redirect)
-  void oidc.login().catch(() => {
+  // Preserve the caller's destination through the SSO redirect.
+  void oidc.login(redirect).catch(() => {
     toast('ต้องเปิดผ่าน HTTPS หรือ localhost เพื่อเข้าสู่ระบบ', { tone: 'warn', icon: 'info' })
   })
 }

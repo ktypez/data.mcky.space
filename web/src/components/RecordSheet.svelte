@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { Client } from '../lib/model'
-  import { PAYMENT } from '../lib/model'
   import { fmtDateTime, copyText, clientClip, googleMapsUrl } from '../lib/format'
   import { shopValues, personValues, joinNames } from '../lib/names'
   import { auth } from '../lib/auth.svelte'
@@ -37,7 +36,6 @@
   const photo = $derived(photos[index])
   const shops = $derived(joinNames(shopValues(client)))
   const customers = $derived(joinNames(personValues(client)))
-  const pay = $derived(client.payment ? PAYMENT[client.payment] : null)
   const hasCoords = $derived(typeof client.lat === 'number' && typeof client.lng === 'number')
 
   function step(delta: number, e?: Event) {
@@ -105,7 +103,6 @@
     </div>
 
     <div class="tags">
-      {#if pay}<Badge tone={pay.tone} icon={client.payment === 'card' ? 'card' : 'bolt'}>{pay.label}</Badge>{:else}<Badge>ทั่วไป</Badge>{/if}
       {#if photos.length}<Badge icon="photo">มีรูป {photos.length}</Badge>{/if}
       {#if client.note}<Badge tone="sun" icon="note">มีโน้ต</Badge>{/if}
     </div>
@@ -137,7 +134,6 @@
         <div><dt>ชื่อร้าน</dt><dd>{joinNames(client.shopNames) || '—'}</dd></div>
         <div><dt>ลูกค้า</dt><dd>{joinNames(client.names) || '—'}</dd></div>
         {#if client.branch}<div><dt>สาขา</dt><dd>{client.branch}</dd></div>{/if}
-        <div><dt>การชำระ</dt><dd>{pay ? pay.label : 'เก็บเงิน'}</dd></div>
         <div><dt>สร้างเมื่อ</dt><dd>{fmtDateTime(client.createdAt)}</dd></div>
         <div><dt>อัปเดตล่าสุด</dt><dd>{fmtDateTime(client.updatedTs)}</dd></div>
         <div><dt>รหัส</dt><dd class="mono">{client.id}</dd></div>

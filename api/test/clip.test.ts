@@ -19,13 +19,18 @@ describe('rowClip', () => {
     ].join('\n'))
   })
 
-  it('promotes the first customer name when there is no shop', () => {
+  it('uses only customer names when there is no shop (no duplicate)', () => {
     const text = rowClip({ ...base, shopName: '[]', branch: '', address: '' })
-    expect(text).toBe('👤 : สมชาย\n👤 : สมหญิง\n🏠 : สมชาย\nแผนที่ : https://maps.google.com/?q=13.7,100.5')
+    expect(text).toBe('👤 : สมชาย\n👤 : สมหญิง\nแผนที่ : https://maps.google.com/?q=13.7,100.5')
+  })
+
+  it('uses only shop names when there is no customer', () => {
+    expect(rowClip({ ...base, name: '[]', branch: '', address: '', lat: null, lng: null }))
+      .toBe('🏠 : ข้าวมันไก่')
   })
 
   it('omits the map line without both coordinates', () => {
     expect(rowClip({ ...base, shopName: '[]', branch: '', address: '', lat: null, lng: null }))
-      .toBe('👤 : สมชาย\n👤 : สมหญิง\n🏠 : สมชาย')
+      .toBe('👤 : สมชาย\n👤 : สมหญิง')
   })
 })

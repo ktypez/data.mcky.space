@@ -1,15 +1,11 @@
 import { env } from 'cloudflare:workers'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 
-// Portal custom OIDC (me.mcky.space) + legacy Clerk issuers while old
-// sessions drain out. Any valid app session is an admin.
+// Portal custom OIDC (me.mcky.space) is the sole trusted issuer.
+// Any valid app session is an admin.
 const PORTAL_ISSUER = 'https://me.mcky.space'
-const CLERK_JWKS = 'https://clerk.mcky.space/.well-known/jwks.json'
 const TRUSTED_ISSUERS = [
   { issuer: PORTAL_ISSUER, jwksUrl: `${PORTAL_ISSUER}/.well-known/jwks.json`, audience: ['data', 'work'] },
-  { issuer: 'https://clerk.mcky.space', jwksUrl: CLERK_JWKS },
-  { issuer: 'https://clerk.com', jwksUrl: CLERK_JWKS },
-  { issuer: 'https://clerk.com/v1', jwksUrl: CLERK_JWKS },
 ] as const
 
 const jwksCache = new Map<string, ReturnType<typeof createRemoteJWKSet>>()
@@ -52,24 +48,22 @@ export async function isAdmin(request: Request): Promise<boolean> {
   const hit = verified.get(token)
   if (hit && hit > now) return true
 
-  for (const trusted of TRUSTED_ISSUERS) {
-    try {
-      const { payload } = await jwtVerify(token, jwks(trusted.jwksUrl), {
-        issuer: trusted.issuer,
-        ...('audience' in trusted ? { audience: [...trusted.audience] } : {}),
-        clockTolerance: 60,
-      })
-      if (typeof payload.sub !== 'string' || payload.sub === '') continue
-      // Never cache past the token's own expiry.
-      const exp = typeof payload.exp === 'number' ? payload.exp * 1000 : now + VERIFIED_TTL
-      verified.set(token, Math.min(now + VERIFIED_TTL, exp))
-      if (verified.size > VERIFIED_MAX) verified.delete(verified.keys().next().value!)
-      return true
-    } catch {
-      // Try the next explicitly trusted issuer.
-    }
+  const trusted = TRUSTED_ISSUERS[0]
+  try {
+    const { payload } = await jwtVerify(token, jwks(trusted.jwksUrl), {
+      issuer: trusted.issuer,
+      audience: [...trusted.audience],
+      clockTolerance: 60,
+    })
+    if (typeof payload.sub !== 'string' || payload.sub === '') return false
+    // Never cache past the token's own expiry.
+    const exp = typeof payload.exp === 'number' ? payload.exp * 1000 : now + VERIFIED_TTL
+    verified.set(token, Math.min(now + VERIFIED_TTL, exp))
+    if (verified.size > VERIFIED_MAX) verified.delete(verified.keys().next().value!)
+    return true
+  } catch {
+    return false
   }
-  return false
 }
 
 export function clientIp(request: Request): string {

@@ -38,8 +38,9 @@ export function sanitizeImages(value: unknown): string[] {
   return value.filter((v): v is string => typeof v === 'string' && /^https?:\/\//.test(v))
 }
 
-/** DB row → wire shape: names decoded, branch trimmed, coords rounded. */
-export function toClientRow(row: ClientDbRow): ClientRow {
+/** DB row → wire shape: names decoded, branch trimmed, coords rounded.
+ *  `notes` often carries phone numbers, so only admins receive it. */
+export function toClientRow(row: ClientDbRow, includeNotes = false): ClientRow {
   return {
     id: row.id,
     name: toNameArray(row.name),
@@ -49,8 +50,7 @@ export function toClientRow(row: ClientDbRow): ClientRow {
     lat: roundCoord(row.lat),
     lng: roundCoord(row.lng),
     images: Array.isArray(row.images) ? row.images : [],
-    badge: row.badge,
-    notes: row.notes,
+    notes: includeNotes ? row.notes : null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }
@@ -67,7 +67,6 @@ export function clientColumns(data: Record<string, unknown>) {
     lat: coords.lat,
     lng: coords.lng,
     images: sanitizeImages(data.images),
-    badge: optionalText(data.badge),
     notes: optionalText(data.notes),
   }
 }

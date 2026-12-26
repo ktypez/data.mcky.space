@@ -21,6 +21,8 @@ export const catalog = $state({
   error: null as string | null,
   /** true once data came from the network this session (not just cache). */
   fresh: false,
+  /** true once the catalog in memory has admin-only notes. */
+  hasAdminNotes: false,
 })
 
 let inflight: Promise<void> | null = null
@@ -28,14 +30,16 @@ let inflightAbort: AbortController | null = null
 let lastFetch = 0
 
 async function fetchAll(signal?: AbortSignal): Promise<void> {
-  if (!auth.signedIn) return
-  const rows = await api<ClientRow[]>('/api/clients?limit=all', { signal })
+  const admin = auth.signedIn
+  const rows = await api<ClientRow[]>('/api/clients?limit=all', { signal, auth: admin })
   const list = (Array.isArray(rows) ? rows : []).map(normalize)
   catalog.list = list
   catalog.error = null
   catalog.fresh = true
+  catalog.hasAdminNotes = admin
   lastFetch = Date.now()
-  void idbSet(SNAPSHOT_KEY, rows)
+  // Never let a public (notes-free) snapshot overwrite an admin one.
+  if (admin || !catalog.hasAdminNotes) void idbSet(SNAPSHOT_KEY, rows)
 }
 
 /** First load: snapshot → network. `force` cancels any stalled load and re-runs. */
@@ -54,6 +58,7 @@ export function loadClients(force = false): Promise<void> {
       if (controller.signal.aborted) return
       if (Array.isArray(snap) && snap.length && !catalog.fresh) {
         catalog.list = snap.map(normalize)
+        catalog.hasAdminNotes = snap.some((r) => typeof r.notes === 'string')
         catalog.loading = false
       }
     }
@@ -82,10 +87,19 @@ export async function refreshClients(): Promise<void> {
   try { await fetchAll() } catch { /* a later load will catch up */ }
 }
 
+/** Called after sign-in: upgrade a public catalog with admin-only notes. */
+export function upgradeToAdmin(): void {
+  if (auth.signedIn && (!catalog.hasAdminNotes || !catalog.fresh)) void refreshClients()
+}
+
 export function upsertClient(client: Client): void {
-  const i = catalog.list.findIndex((c) => c.id === client.id)
-  if (i >= 0) catalog.list[i] = client
-  else catalog.list.unshift(client)
+  if (catalog.hasAdminNotes) {
+    const i = catalog.list.findIndex((c) => c.id === client.id)
+    if (i >= 0) catalog.list[i] = client
+    else catalog.list.unshift(client)
+  } else {
+    void refreshClients()
+  }
 }
 
 export function removeClient(id: string): void {
@@ -98,7 +112,7 @@ export function findClient(id: string | null | undefined): Client | undefined {
 
 export function startAutoRefresh(): () => void {
   const onVisible = () => {
-    if (auth.signedIn && document.visibilityState === 'visible' && Date.now() - lastFetch > STALE_AFTER_MS) void refreshClients()
+    if (document.visibilityState === 'visible' && Date.now() - lastFetch > STALE_AFTER_MS) void refreshClients()
   }
   document.addEventListener('visibilitychange', onVisible)
   window.addEventListener('online', onVisible)
