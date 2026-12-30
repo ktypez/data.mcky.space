@@ -40,7 +40,7 @@
            onkeydown={(e) => { if (e.key === 'Enter') { e.preventDefault(); search(e) } }} />
     <button class="sq" onclick={search} aria-label="ค้นหาตำแหน่ง"><Icon name="search" size={16} /></button>
   </div>
-  {#if feedback}<p class="fb" class:fail={!feedback.ok}>{feedback.msg}</p>{/if}
+  {#if feedback}<p class={['fb', { fail: !feedback.ok }]}>{feedback.msg}</p>{/if}
   <button class="here" onclick={locate} disabled={locating}><Icon name="locate" size={15} /> <span class="reserve"><span class="ghost" aria-hidden="true">ใช้ตำแหน่งปัจจุบัน</span><span class="ghost" aria-hidden="true">กำลังค้นหา…</span><span>{locating ? 'กำลังค้นหา…' : 'ใช้ตำแหน่งปัจจุบัน'}</span></span></button>
 </div>
 

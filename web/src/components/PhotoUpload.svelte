@@ -51,12 +51,12 @@
 </script>
 
 <div class="scrim" role="presentation" onclick={(e) => e.target === e.currentTarget && close()}>
-  <div class="modal" role="dialog" aria-modal="true" aria-label="เพิ่มรูปร้านค้า" tabindex="-1" use:layer={close}>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="เพิ่มรูปร้านค้า" tabindex="-1" {@attach layer(() => close())}>
     <h2 class="serif">เพิ่มรูปร้านค้า</h2>
     {#if busy}
       <div class="busy">กำลังบีบอัดรูป…</div>
     {:else if !dataUrl}
-      <label class="drop" class:over
+      <label class={['drop', { over }]}
              ondragover={(e) => { e.preventDefault(); over = true }}
              ondragleave={() => (over = false)}
              ondrop={(e) => { e.preventDefault(); over = false; const f = e.dataTransfer?.files?.[0]; if (f) handle(f) }}>

@@ -5,7 +5,7 @@
 
 <div class="layer" aria-hidden="true">
   {#each bursts as b (b.id)}
-    <span class="burst {b.tone}" class:still={b.still} style="left:{b.x}px; top:{b.y}px; --s:{b.size}px">
+    <span class={['burst', b.tone, { still: b.still }]} style="left:{b.x}px; top:{b.y}px; --s:{b.size}px">
       <i class="ring"></i>
       {#each RAYS as deg}<i class="ray" style="--a:{deg}deg"></i>{/each}
     </span>

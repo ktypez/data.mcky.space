@@ -77,7 +77,7 @@
   })
 </script>
 
-<div class="map-wrap" class:dark={prefs.resolved === 'dark'}>
+<div class={['map-wrap', { dark: prefs.resolved === 'dark' }]}>
   {#if failed}
     <div class="fail">ไม่สามารถโหลดแผนที่ได้ — ใส่พิกัดด้านล่างแทนได้</div>
   {:else}

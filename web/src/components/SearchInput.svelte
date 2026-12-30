@@ -16,7 +16,7 @@
   } = $props()
 </script>
 
-<label class="search" class:compact>
+<label class={['search', { compact }]}>
   <Icon name="search" size={17} />
   <input bind:this={input} bind:value type="search" {placeholder} autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label={label ?? placeholder}
          oninput={() => oninput?.(value)} {onkeydown} />

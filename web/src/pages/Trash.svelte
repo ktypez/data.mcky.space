@@ -130,9 +130,9 @@
       {:else}
         <div role="list">
           {#each items as c, i (c.id)}
-            {@const left = daysLeft(c.deletedAt)}
-            {@const img = photoOf(c)}
-            <div class="row" class:active={i === focused} role="listitem" onmouseenter={() => (focused = i)}>
+            {const left = $derived(daysLeft(c.deletedAt))}
+            {const img = $derived(photoOf(c))}
+            <div class={['row', { active: i === focused }]} role="listitem" onmouseenter={() => (focused = i)}>
               <button bind:this={rowEls[i]} class="who" disabled={busyId === c.id}
                       onfocus={() => (focused = i)} onkeydown={(e) => onRowKey(e, i)} onclick={(e) => restore(c, e)}
                       aria-label={`กู้คืน ${title(c)}`}>
@@ -157,7 +157,7 @@
 </div>
 
 {#if confirmItem}
-  {@const c = confirmItem}
+  {const c = $derived(confirmItem)}
   <Dialog title="ลบถาวร?" icon="trash" tone="danger" onclose={() => !busyId && (confirmItem = null)}>
     “{title(c)}” จะถูกลบถาวร รวมถึงรูปภาพทั้งหมด และไม่สามารถกู้คืนได้
     {#snippet actions()}

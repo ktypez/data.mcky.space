@@ -14,7 +14,7 @@
   let { variant = 'solid', size = 'md', icon, iconRight, reserve, children, class: cls = '', type = 'button', ...rest }: Props = $props()
 </script>
 
-<button {type} class="btn {variant} {size} {cls}" class:fx-shine={variant === 'solid' || variant === 'danger'} {...rest}>
+<button {type} class={['btn', variant, size, cls, { 'fx-shine': variant === 'solid' || variant === 'danger' }]} {...rest}>
   {#if icon}<Icon name={icon} size={size === 'sm' ? 15 : 16} />{/if}
   {#if children}{#if reserve?.length}<span class="label reserve">{#each reserve as text}<span class="ghost" aria-hidden="true">{text}</span>{/each}<span class="current">{@render children()}</span></span>{:else}<span class="label">{@render children()}</span>{/if}{/if}
   {#if iconRight}<Icon name={iconRight} size={size === 'sm' ? 15 : 16} />{/if}

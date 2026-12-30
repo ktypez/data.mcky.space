@@ -8,7 +8,7 @@
   const pct = $derived(((value - min) / (max - min)) * 100)
 </script>
 
-<div class="slider" class:inline>
+<div class={['slider', { inline }]}>
   {#if inline}
     <label for={id}>{label}</label>
     <input {id} type="range" {min} {max} {step} {value} style="--p:{pct}%" oninput={(e) => oninput(Number(e.currentTarget.value))} />

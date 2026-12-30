@@ -170,7 +170,7 @@
 
 {#if lightbox && photo}
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="รูปภาพ" tabindex="-1"
-       use:layer={() => (lightbox = false)} onkeydown={onLightboxKey}
+       {@attach layer(() => (lightbox = false))} onkeydown={onLightboxKey}
        onclick={(e) => e.target === e.currentTarget && (lightbox = false)}>
     <img src={photo} alt={`รูปที่ ${index + 1}`} />
     {#if photos.length > 1}

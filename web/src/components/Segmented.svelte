@@ -22,7 +22,7 @@
 
 <div class="seg" role="radiogroup" aria-label={label} tabindex="-1" onkeydown={onkey}>
   {#each options as o (o.id)}
-    <button role="radio" aria-checked={o.id === value} tabindex={o.id === value ? 0 : -1} class:on={o.id === value} onclick={() => pick(o.id)}>
+    <button role="radio" aria-checked={o.id === value} tabindex={o.id === value ? 0 : -1} class={{ on: o.id === value }} onclick={() => pick(o.id)}>
       {o.label}
     </button>
   {/each}
