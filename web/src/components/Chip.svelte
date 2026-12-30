@@ -3,7 +3,7 @@
   let { active = false, count, onclick, children }: { active?: boolean; count?: number; onclick?: (e: MouseEvent) => void; children: Snippet } = $props()
 </script>
 
-<button class="chip" class:on={active} aria-pressed={active} {onclick}>
+<button class={['chip', { on: active }]} aria-pressed={active} {onclick}>
   <span>{@render children()}</span>
   {#if count !== undefined}<b class="tnum">{count}</b>{/if}
 </button>

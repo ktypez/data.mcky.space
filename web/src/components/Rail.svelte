@@ -26,7 +26,7 @@
   <nav>
     <span class="nav-label">DATA Ledger</span>
     {#each items as it (it.id)}
-      <a href={pathFor(it.id)} class:on={route.page === it.id} aria-current={route.page === it.id ? 'page' : undefined} onclick={(e) => nav(e, it.id)}>
+      <a href={pathFor(it.id)} class={{ on: route.page === it.id }} aria-current={route.page === it.id ? 'page' : undefined} onclick={(e) => nav(e, it.id)}>
         <Icon name={it.icon} size={15} />
         <span>{it.label}</span>
         {#if it.count}<b class="tnum">{it.count}</b>{/if}

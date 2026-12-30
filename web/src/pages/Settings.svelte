@@ -41,7 +41,7 @@
       <span class="lbl">พาเลต</span>
       <div class="swatches" role="radiogroup" aria-label="พาเลต">
         {#each PALETTES as p (p.id)}
-          <button class="sw" class:on={prefs.palette === p.id} role="radio" aria-checked={prefs.palette === p.id}
+          <button class={['sw', { on: prefs.palette === p.id }]} role="radio" aria-checked={prefs.palette === p.id}
                   title={`${p.label} — ${p.note}`} aria-label={p.label} onclick={(e) => pickPalette(p.id, e)}
                   style="--a:{p.swatch[0]}; --b:{p.swatch[1]}">
             {#if prefs.palette === p.id}<Icon name="check" size={13} stroke={2.4} />{/if}
@@ -58,7 +58,7 @@
       <span class="lbl">ฟอนต์</span>
       <div class="fonts" role="radiogroup" aria-label="ฟอนต์">
         {#each FONTS as f (f.id)}
-          <button class="font" class:on={prefs.look.font === f.id} role="radio" aria-checked={prefs.look.font === f.id}
+          <button class={['font', { on: prefs.look.font === f.id }]} role="radio" aria-checked={prefs.look.font === f.id}
                   title={f.note} style="font-family:{f.stack}" onclick={(e) => pickFont(f.id, e)}>{f.label}</button>
         {/each}
       </div>

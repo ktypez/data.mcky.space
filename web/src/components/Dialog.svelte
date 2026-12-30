@@ -14,7 +14,7 @@
 </script>
 
 <div class="scrim" role="presentation" onclick={(e) => e.target === e.currentTarget && onclose()}>
-  <div class="dialog" role="alertdialog" aria-modal="true" aria-label={title} tabindex="-1" use:layer={onclose}>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-label={title} tabindex="-1" {@attach layer(() => onclose())}>
     <span class="ic {tone}"><Icon name={icon} size={20} /></span>
     <h2 class="serif">{title}</h2>
     <div class="text">{@render children()}</div>

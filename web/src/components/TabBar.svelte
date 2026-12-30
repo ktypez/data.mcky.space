@@ -12,7 +12,7 @@
 
 <nav class="tabs safe-area-inset-bottom" aria-label="เมนูหลัก">
   {#each items as it (it.id)}
-    <a href={pathFor(it.id)} class:on={route.page === it.id} aria-current={route.page === it.id ? 'page' : undefined}
+    <a href={pathFor(it.id)} class={{ on: route.page === it.id }} aria-current={route.page === it.id ? 'page' : undefined}
        onclick={(e) => { e.preventDefault(); go(it.id) }}>
       <Icon name={it.icon} size={19} />
       <span>{it.label}</span>
