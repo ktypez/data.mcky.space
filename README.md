@@ -41,13 +41,13 @@ src/
   lib/clients.svelte.ts    แคตตาล็อก: IndexedDB snapshot → revalidate ด้วย ETag (304) → sync เมื่อกลับมาที่แท็บ
   lib/auth.svelte.ts       Portal OIDC session (me.mcky.space)
   lib/write.ts             บันทึก / อัปโหลดรูป / ลบ / ถังขยะ (idempotency key ทุกการเขียน)
-  lib/prefs.svelte.ts      พาเลต · โหมด · ความลึก · ขอบโค้ง · ฟอนต์ · พื้นกระดาษ · เอฟเฟกต์ · แบนเนอร์
+  lib/prefs.svelte.ts      พาเลต · โหมด · ความลึก · ขอบโค้ง · ฟอนต์ · เอฟเฟกต์
   lib/layers.ts            Esc ปิดชั้นบนสุด, focus trap, คืน focus
   app.css                  design tokens (4 พาเลต × สว่าง/มืด)
-public/sw.js               service worker: network-first สำหรับหน้า, cache-first สำหรับ /assets/*
+  public/sw.js             service worker: network-first สำหรับหน้า, cache-first สำหรับ /assets/*
 ```
 
-- ดีไซน์อ้างอิง [cofounder.co/how-to/start](https://cofounder.co/how-to/start): กระดาษโทนอุ่น เส้นบาง หัวข้อ serif ปุ่ม pill ภาพ pixel-art
+- ดีไซน์แรงบันดาลใจ [blood.so](https://blood.so): พื้นขาว เส้นบาง หัวข้อ Inter Tight แอ็กเซนต์แดง; รายละเอียดระบบอยู่ใน `web/PRODUCT.md` และ `web/DESIGN.md`
 - ลิงก์เก่า `?view=trash|settings|tokens` ถูกแปลงเป็น path ใหม่อัตโนมัติ; ลิงก์ระเบียน `/?c=<id>` ใช้ได้เหมือนเดิม
 - Cloudflare Pages เสิร์ฟ `index.html` ให้ทุก path (ไม่มี `404.html` = โหมด SPA)
 - ค่าตั้งค่า: `mochi.palette`, `mochi.theme` (คงเดิม) และ `ledger.settings.v2`

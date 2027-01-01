@@ -70,10 +70,6 @@
     <div class="row"><Slider inline label="ความลึกของการ์ด" display={elevName} min={0} max={4} value={prefs.look.elev} oninput={(v) => updateLook({ elev: v })} /></div>
     <div class="row"><Slider inline label="ขอบโค้ง" display={`× ${radiusScale}`} value={prefs.look.radius} oninput={(v) => updateLook({ radius: v })} /></div>
     <div class="row">
-      <span class="lbl">พื้นหลัง <small>ภาพทุ่งหญ้าพิกเซลจาง ๆ</small></span>
-      <Toggle label="พื้นหลัง" checked={prefs.look.backdrop} onchange={(v) => updateLook({ backdrop: v })} />
-    </div>
-    <div class="row">
       <span class="lbl">เอฟเฟกต์ <small>ประกายเมื่อกดปุ่ม</small></span>
       <Toggle label="เอฟเฟกต์" checked={prefs.look.effects} onchange={(v) => updateLook({ effects: v })} />
     </div>

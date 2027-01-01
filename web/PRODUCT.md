@@ -53,7 +53,7 @@ reaches LINE and automation without drifting between tools.
 - Single-business data model: no tenant isolation and no per-user permissions.
 - Appearance is user-configurable and persisted per browser: 4 pastel palettes
   (mochi, matcha, soda, sakura) × light/dark, plus font, card elevation, corner
-  radius, paper backdrop and button effects.
+  radius and button effects.
 - Interface copy is Thai-only.
 - Nothing yet defines audit history, import/export, or per-staff attribution.
 
@@ -72,8 +72,8 @@ reaches LINE and automation without drifting between tools.
   Future work must not fabricate clients, testimonials, benchmarks or usage
   numbers, and must not expose real data in demos or screenshots.
 - No marketing copy, logo files or brand assets exist in the repo.
-- `README.md` references cofounder.co/how-to/start as a historical design
-  reference, not a commitment.
+- `README.md` references blood.so as the design inspiration for the current
+  crisp index look, not a binding brand commitment.
 
 ## Product Principles
 

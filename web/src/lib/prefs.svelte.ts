@@ -36,14 +36,13 @@ export interface LookSettings {
   elev: number      // 0…4
   radius: number    // 0…100
   font: FontId
-  backdrop: boolean // faded pixel-art landscape behind the app
   effects: boolean  // confirmation bursts
 }
 
 const KEY_P = 'mochi.palette'
 const KEY_T = 'mochi.theme'
 const KEY_S = 'ledger.settings.v2'
-export const DEFAULTS: LookSettings = { elev: 2, radius: 50, font: 'standard', backdrop: true, effects: true }
+export const DEFAULTS: LookSettings = { elev: 2, radius: 50, font: 'standard', effects: true }
 
 function readLS(key: string): string | null {
   try { return localStorage.getItem(key) } catch { return null }
@@ -77,26 +76,26 @@ export const prefs = $state({
 
 const media = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null
 const loadedFonts = new Set<string>()
-const applied = { palette: '', theme: '', elev: '', radius: '', font: '', backdrop: '' }
+const applied = { palette: '', theme: '', elev: '', radius: '', font: '' }
 let paletteTimer: ReturnType<typeof setTimeout> | null = null
 
 type PaletteTokens = Record<'light' | 'dark', Record<string, string>>
 const PALETTE_TOKENS: Record<PaletteId, PaletteTokens> = {
   mochi: {
-    light: { '--acc': '#dc1019', '--acc-ink': '#ffffff', '--acc-soft': '#ffccc9', '--acc-text': '#dc1019', '--hl': '#dc1019', '--hl-soft': '#ffccc9', '--hl-ink': '#b00d14', '--backdrop-img': 'url("/fieldguide/backdrop-ink-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-ink-day.webp")' },
-    dark: { '--acc': '#ff605e', '--acc-ink': '#121214', '--acc-soft': '#3a1a1a', '--acc-text': '#ff605e', '--hl': '#ff605e', '--hl-soft': '#3a1a1a', '--hl-ink': '#ff8b89', '--backdrop-img': 'url("/fieldguide/backdrop-ink-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-ink-night.webp")' },
+    light: { '--acc': '#dc1019', '--acc-ink': '#ffffff', '--acc-soft': '#ffccc9', '--acc-text': '#dc1019', '--hl': '#dc1019', '--hl-soft': '#ffccc9', '--hl-ink': '#b00d14' },
+    dark: { '--acc': '#ff605e', '--acc-ink': '#121214', '--acc-soft': '#3a1a1a', '--acc-text': '#ff605e', '--hl': '#ff605e', '--hl-soft': '#3a1a1a', '--hl-ink': '#ff8b89' },
   },
   matcha: {
-    light: { '--acc': '#2f6b4a', '--acc-ink': '#fff', '--acc-soft': '#e5f0e9', '--acc-text': '#2f6b4a', '--hl': '#2f6b4a', '--hl-soft': '#e5f0e9', '--hl-ink': '#235239', '--backdrop-img': 'url("/fieldguide/backdrop-matcha-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-matcha-day.webp")' },
-    dark: { '--acc': '#7cc49b', '--acc-ink': '#0f1f16', '--acc-soft': '#1b2a21', '--acc-text': '#8fd1ab', '--hl': '#7cc49b', '--hl-soft': '#1b2a21', '--hl-ink': '#8fd1ab', '--backdrop-img': 'url("/fieldguide/backdrop-matcha-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-matcha-night.webp")' },
+    light: { '--acc': '#2f6b4a', '--acc-ink': '#fff', '--acc-soft': '#e5f0e9', '--acc-text': '#2f6b4a', '--hl': '#2f6b4a', '--hl-soft': '#e5f0e9', '--hl-ink': '#235239' },
+    dark: { '--acc': '#7cc49b', '--acc-ink': '#0f1f16', '--acc-soft': '#1b2a21', '--acc-text': '#8fd1ab', '--hl': '#7cc49b', '--hl-soft': '#1b2a21', '--hl-ink': '#8fd1ab' },
   },
   soda: {
-    light: { '--acc': '#2459b8', '--acc-ink': '#fff', '--acc-soft': '#e5edfa', '--acc-text': '#2459b8', '--hl': '#2459b8', '--hl-soft': '#e5edfa', '--hl-ink': '#1b458e', '--backdrop-img': 'url("/fieldguide/backdrop-soda-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-soda-day.webp")' },
-    dark: { '--acc': '#82a9f2', '--acc-ink': '#0d1830', '--acc-soft': '#19243a', '--acc-text': '#99b9f5', '--hl': '#82a9f2', '--hl-soft': '#19243a', '--hl-ink': '#99b9f5', '--backdrop-img': 'url("/fieldguide/backdrop-soda-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-soda-night.webp")' },
+    light: { '--acc': '#2459b8', '--acc-ink': '#fff', '--acc-soft': '#e5edfa', '--acc-text': '#2459b8', '--hl': '#2459b8', '--hl-soft': '#e5edfa', '--hl-ink': '#1b458e' },
+    dark: { '--acc': '#82a9f2', '--acc-ink': '#0d1830', '--acc-soft': '#19243a', '--acc-text': '#99b9f5', '--hl': '#82a9f2', '--hl-soft': '#19243a', '--hl-ink': '#99b9f5' },
   },
   sakura: {
-    light: { '--acc': '#b8436b', '--acc-ink': '#fff', '--acc-soft': '#f8e6ed', '--acc-text': '#b8436b', '--hl': '#b8436b', '--hl-soft': '#f8e6ed', '--hl-ink': '#8d3251', '--backdrop-img': 'url("/fieldguide/backdrop-sakura-day.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-sakura-day.webp")' },
-    dark: { '--acc': '#ec92b2', '--acc-ink': '#2a0f19', '--acc-soft': '#321c25', '--acc-text': '#f2a6c1', '--hl': '#ec92b2', '--hl-soft': '#321c25', '--hl-ink': '#f2a6c1', '--backdrop-img': 'url("/fieldguide/backdrop-sakura-night.png")', '--backdrop-anim': 'url("/fieldguide/backdrop-sakura-night.webp")' },
+    light: { '--acc': '#b8436b', '--acc-ink': '#fff', '--acc-soft': '#f8e6ed', '--acc-text': '#b8436b', '--hl': '#b8436b', '--hl-soft': '#f8e6ed', '--hl-ink': '#8d3251' },
+    dark: { '--acc': '#ec92b2', '--acc-ink': '#2a0f19', '--acc-soft': '#321c25', '--acc-text': '#f2a6c1', '--hl': '#ec92b2', '--hl-soft': '#321c25', '--hl-ink': '#f2a6c1' },
   },
 }
 
@@ -144,8 +143,6 @@ export function applyPrefs(): void {
   const f = FONTS.find((x) => x.id === s.font) ?? FONTS[0]
   ensureFont(f.href)
   if (applied.font !== f.stack) { el.style.setProperty('--font-body', f.stack); applied.font = f.stack }
-  const backdrop = s.backdrop ? 'on' : 'off'
-  if (applied.backdrop !== backdrop) { el.dataset.backdrop = backdrop; applied.backdrop = backdrop }
   const meta = document.querySelector('meta[name="theme-color"]')
   const color = resolved === 'dark' ? '#121214' : '#FFFFFF'
   if (meta?.getAttribute('content') !== color) meta?.setAttribute('content', color)

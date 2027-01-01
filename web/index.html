@@ -22,8 +22,7 @@
     <link rel="preconnect" href="https://data-api.fall3n.workers.dev" crossorigin />
     <title>DATA Ledger</title>
     <style>
-      /* Pre-paint theme background on <html> so the fixed backdrop can layer
-         above it without a transparent/white first frame. */
+      /* Pre-paint theme background to avoid a transparent/white first frame. */
       html[data-theme="dark"] { background: #121214; color-scheme: dark; }
       html[data-theme="light"] { background: #ffffff; color-scheme: light; }
       html { background-color: var(--paper); }
@@ -40,8 +39,6 @@
           el.setAttribute('data-theme', dark ? 'dark' : 'light');
           el.style.setProperty('background-color', dark ? '#121214' : '#ffffff');
           el.style.colorScheme = dark ? 'dark' : 'light';
-          var look = JSON.parse(localStorage.getItem('ledger.settings.v2') || '{}');
-          el.setAttribute('data-backdrop', look.backdrop === false ? 'off' : 'on');
         } catch (e) {}
       })();
     </script>
