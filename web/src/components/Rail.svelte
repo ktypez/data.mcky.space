@@ -42,40 +42,35 @@
     position: sticky; top: 0;
     height: 100dvh; width: var(--rail-w); flex: none;
     display: flex; flex-direction: column;
-    padding: 26px 20px 22px;
+    padding: 22px 20px 22px;
     border-right: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    background: var(--paper);
   }
-  .mark { display: block; width: max-content; padding: 2px 8px; margin-left: 4px; border-radius: var(--r-sm); }
+  .mark { display: block; width: max-content; padding: 2px 8px; margin-left: 0; border-radius: var(--r-sm); }
   .mark img {
-    width: 40px; height: 40px; border-radius: 10px;
-    transform-origin: 50% 100%;
-    transition: transform var(--dur-slow) var(--ease-spring);
-  }
-  @media (hover: hover) {
-    .mark:hover img { transform: rotate(-4deg); }
+    width: 34px; height: 34px; border-radius: var(--r-sm);
   }
 
   nav { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
-  .nav-label { padding: 0 10px 8px; font-size: var(--fs-2xs); color: var(--ink-4); letter-spacing: .02em; }
+  .nav-label { padding: 0 10px 10px; font-size: var(--fs-2xs); font-weight: 700; color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
   nav a {
-    display: flex; align-items: center; gap: 10px;
-    height: 34px; padding: 0 10px;
+    display: flex; align-items: center; gap: 9px;
+    height: 40px; padding: 0 10px;
     border-radius: var(--r-sm);
     color: var(--ink-3);
     font-size: var(--fs-sm);
+    font-weight: 550;
     text-decoration: none;
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
   }
   @media (hover: hover) {
-    nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--sunk) 60%, transparent); }
+    nav a:hover { color: var(--acc); background: var(--surface-2); }
   }
-  nav a:active { box-shadow: var(--btn-press-soft); }
-  nav a.on { background: var(--btn-face); color: var(--ink); font-weight: 500; box-shadow: var(--btn-raised), 0 0 0 1px var(--line); }
-  nav a.on :global(svg) { color: var(--hl-ink); }
+  nav a.on { background: var(--surface-2); color: var(--ink); font-weight: 690; box-shadow: inset 3px 0 0 var(--acc); }
+  nav a.on :global(svg) { color: var(--acc); }
   nav a span { flex: 1; }
-  nav b { font-weight: 400; font-size: var(--fs-2xs); color: var(--ink-4); }
-  nav a.on b { padding: 1px 7px; border-radius: var(--r-pill); background: var(--hl-soft); color: var(--hl-ink); font-weight: 500; }
+  nav b { font-weight: 600; font-size: var(--fs-2xs); color: var(--ink-4); }
+  nav a.on b { color: var(--acc); font-weight: 690; }
   .foot { margin-top: 26px; padding: 0 10px; font-size: var(--fs-2xs); line-height: 1.6; color: var(--ink-4); }
 
   @media (max-width: 960px) { .rail { display: none; } }

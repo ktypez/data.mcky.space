@@ -12,12 +12,12 @@
 <style>
   .badge {
     display: inline-flex; align-items: center; gap: 5px;
-    height: 22px; padding: 0 8px;
-    border-radius: var(--r-pill);
+    height: 22px; padding: 0 7px;
+    border-radius: var(--r-xs);
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink-2);
-    font-size: var(--fs-2xs); font-weight: 500; white-space: nowrap;
+    font-size: var(--fs-2xs); font-weight: 620; white-space: nowrap;
   }
   i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-4); }
   .ok   { color: var(--ok);     background: var(--ok-soft);     border-color: transparent; } .ok i { background: var(--ok); }

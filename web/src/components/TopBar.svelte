@@ -71,40 +71,36 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     height: var(--topbar-h); padding: 0 28px;
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
-    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    background: var(--paper);
   }
   .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; color: var(--ink); }
+  .brand:hover { color: var(--ink); }
   .find { flex: 1; min-width: 0; max-width: 480px; margin-inline: auto; }
-  .word { font-size: 26px; line-height: 1; letter-spacing: -0.015em; }
-  .mini-mark { display: none; height: 28px; width: 28px; border-radius: 8px; }
+  .word { font-size: 25px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .mini-mark { display: none; height: 28px; width: 28px; border-radius: var(--r-sm); }
 
   .actions { display: flex; align-items: center; gap: 8px; flex: none; }
   .icon-btn {
-    width: 36px; height: 36px; display: grid; place-items: center;
-    border-radius: 50%; color: var(--ink-2);
+    width: 40px; height: 40px; display: grid; place-items: center;
+    border-radius: var(--r-md); color: var(--ink-2);
   }
   .pill {
     display: inline-flex; align-items: center; gap: 8px;
-    height: 36px; padding: 0 16px;
-    border-radius: var(--r-pill); border: 1px solid transparent;
-    font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
-    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+    height: 40px; padding: 0 14px;
+    border-radius: var(--r-md); border: 1px solid transparent;
+    font-size: var(--fs-sm); font-weight: 610; white-space: nowrap;
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
-  button.pill:active { transform: scale(.97); }
-  .pill.solid { background: var(--btn-gloss), var(--ink); color: var(--paper); border-color: color-mix(in srgb, var(--ink) 80%, #000); box-shadow: var(--btn-solid); }
+  .pill.solid { background: var(--ink); color: var(--paper); }
   @media (hover: hover) {
-    .pill.solid:hover { background: var(--btn-gloss), color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+    .pill.solid:hover { background: var(--acc); color: #fff; }
   }
-  .pill.solid:active { box-shadow: var(--btn-press); }
-  .pill.outline { padding: 0 12px 0 4px; border-color: var(--line-2); background: var(--btn-face); color: var(--ink-2); box-shadow: var(--btn-raised); }
+  .pill.outline { padding: 0 10px 0 4px; border-color: var(--line-2); background: var(--surface); color: var(--ink-2); }
   @media (hover: hover) {
-    .pill.outline:hover { border-color: var(--ink-4); color: var(--ink); }
+    .pill.outline:hover { border-color: var(--ink); color: var(--ink); }
   }
-  .pill.outline:active { box-shadow: var(--btn-press-soft); }
   .pill.ghost { color: var(--ink-4); }
-  .avatar { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--hl-soft); color: var(--hl-ink); font-size: var(--fs-xs); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hl) 35%, transparent); }
+  .avatar { width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--acc-soft); color: var(--acc-text); font-size: var(--fs-xs); font-weight: 700; }
   .who { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
 
   @media (max-width: 960px) {

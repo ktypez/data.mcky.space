@@ -47,7 +47,7 @@
 <style>
   .loc { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .row { display: flex; gap: 8px; }
-  .sq { width: 42px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--btn-face); color: var(--ink-2); box-shadow: var(--btn-raised); transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease); }
+  .sq { width: 42px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
   @media (hover: hover) {
     .sq:hover { border-color: var(--ink-4); color: var(--ink); }
   }

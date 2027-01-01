@@ -11,20 +11,19 @@
 <style>
   .chip {
     display: inline-flex; align-items: center; gap: 7px; flex: none;
-    height: 32px; padding: 0 12px;
+    height: 32px; padding: 0 11px;
     border: 1px solid var(--line);
-    border-radius: var(--r-pill);
-    background: var(--btn-face);
+    border-radius: var(--r-md);
+    background: var(--surface);
     color: var(--ink-2);
-    font-size: var(--fs-xs); font-weight: 500;
-    box-shadow: var(--btn-raised);
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+    font-size: var(--fs-xs); font-weight: 575;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
   @media (hover: hover) {
-    .chip:hover { border-color: var(--line-2); color: var(--ink); }
+    .chip:hover { border-color: var(--ink); color: var(--acc); }
   }
-  .chip:active { transform: scale(.96); box-shadow: var(--btn-press-soft); }
-  b { font-weight: 500; color: var(--ink-3); font-size: var(--fs-2xs); }
-  .on { background: var(--btn-gloss), var(--acc); border-color: var(--acc); color: var(--acc-ink); box-shadow: var(--btn-solid); }
+  b { font-weight: 690; color: var(--ink-3); font-size: var(--fs-2xs); }
+  .on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .on:hover { color: var(--paper); }
   .on b { color: color-mix(in srgb, var(--acc-ink) 70%, transparent); }
 </style>

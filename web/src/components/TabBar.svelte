@@ -29,16 +29,14 @@
       height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
       padding-bottom: env(safe-area-inset-bottom);
       border-top: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: var(--paper);
     }
     a {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      color: var(--ink-3); text-decoration: none; font-size: 10.5px;
+      color: var(--ink-3); text-decoration: none; font-size: 10.5px; font-weight: 550;
+      box-shadow: inset 0 3px 0 transparent;
     }
-    a :global(svg) { width: 44px; height: 26px; padding: 4px 12px; border-radius: var(--r-pill); transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
-    a:active :global(svg) { transform: scale(.92); }
-    a.on { color: var(--ink); font-weight: 500; }
-    a.on :global(svg) { color: var(--hl-ink); background: var(--hl-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hl) 30%, transparent); }
+    a :global(svg) { transition: color var(--dur) var(--ease); }
+    a.on { color: var(--acc); font-weight: 690; box-shadow: inset 0 3px 0 var(--acc); }
   }
 </style>

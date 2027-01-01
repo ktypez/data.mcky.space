@@ -108,22 +108,20 @@
     .sw:hover { transform: scale(1.08) translateY(-1px); }
   }
   .sw:active { transform: scale(.94); }
-  .sw.on::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--hl); }
+  .sw.on::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-pill); pointer-events: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--acc); }
   .sw-name { min-width: 56px; margin-left: 4px; font-size: var(--fs-xs); color: var(--ink-3); }
 
   .fonts { display: flex; flex-wrap: wrap; gap: 6px; }
   .font {
-    position: relative; height: 34px; padding: 0 14px; border-radius: var(--r-pill);
-    border: 1px solid var(--line); background: var(--btn-face); color: var(--ink-2); font-size: var(--fs-sm);
-    box-shadow: var(--btn-raised);
+    position: relative; height: 34px; padding: 0 14px; border-radius: var(--r-md);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sm); font-weight: 550;
     transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   }
   @media (hover: hover) {
     .font:hover { border-color: var(--line-2); color: var(--ink); }
   }
-  .font:active { transform: scale(.96); box-shadow: var(--btn-press-soft); }
-  .font.on { border-color: color-mix(in srgb, var(--ink) 80%, #000); background: var(--btn-gloss), var(--ink); color: var(--paper); }
-  .font.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: var(--btn-solid); }
+  .font:active { background: var(--surface-2); }
+  .font.on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
   .foot { margin-top: 18px; padding-left: 4px; font-size: var(--fs-xs); color: var(--ink-3); }
   .foot a { color: var(--ink-2); text-underline-offset: 3px; }

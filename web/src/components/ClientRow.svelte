@@ -43,7 +43,7 @@
     {#if src && !failed}
       <img {src} alt="" loading="lazy" decoding="async" width="44" height="44" {onerror} />
     {:else}
-      <Monogram name={client.name} size={44} />
+      <Monogram name={client.name} size={40} />
     {/if}
   </span>
 
@@ -57,7 +57,7 @@
   </span>
 
   <span class="flags">
-    {#if noPhoto}<Badge>ไม่มีรูป</Badge>{/if}
+    {#if noPhoto}<span class="no-photo">ไม่มีรูป</span>{/if}
   </span>
 
   <!-- Note marker stays visible on phones; tap opens the note without leaving the list. -->
@@ -84,39 +84,40 @@
 <style>
   .row {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1.6fr) minmax(0, 1fr) 80px 36px;
-    align-items: center; gap: 16px;
-    min-height: 72px; padding: 12px 20px;
+    grid-template-columns: 40px minmax(0, 1.6fr) minmax(0, 1fr) 80px 36px;
+    align-items: center; gap: 14px;
+    min-height: 62px; padding: 10px 18px;
     border-bottom: 1px solid var(--line);
     cursor: pointer; outline: none;
-    content-visibility: auto; contain-intrinsic-size: auto 72px;
+    content-visibility: auto; contain-intrinsic-size: auto 62px;
     transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
   .row:last-child { border-bottom: 0; }
-  .row:focus-visible { background: color-mix(in srgb, var(--hl-soft) 32%, var(--surface)); box-shadow: inset 3px 0 0 var(--hl); }
+  .row:focus-visible { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--acc); }
   @media (hover: hover) {
-    .row:hover { background: color-mix(in srgb, var(--hl-soft) 32%, var(--surface)); box-shadow: inset 3px 0 0 var(--hl); }
+    .row:hover { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--acc); }
   }
-  .row:active { background: color-mix(in srgb, var(--hl-soft) 55%, var(--surface)); }
-  .ava { width: 44px; height: 44px; border-radius: var(--r-sm); overflow: hidden; background: var(--sunk); }
+  .row:active { background: var(--sunk); }
+  .ava { width: 40px; height: 40px; border-radius: var(--r-sm); overflow: hidden; background: var(--sunk); }
   .ava img { width: 100%; height: 100%; object-fit: cover; }
   .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .name { font-size: var(--fs-md); font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font-size: var(--fs-md); font-weight: 650; letter-spacing: -.015em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sub { display: flex; gap: 6px; min-width: 0; font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; }
   .sub span { overflow: hidden; text-overflow: ellipsis; }
   .sub i { font-style: normal; color: var(--ink-4); }
   .branch { flex: none; max-width: 50%; }
   .flags { display: flex; gap: 5px; flex-wrap: wrap; min-width: 0; }
+  .no-photo { font-size: var(--fs-2xs); color: var(--ink-4); }
   .note-slot { display: flex; justify-content: flex-end; min-width: 0; }
-  .note { display: inline-flex; border-radius: var(--r-pill); }
+  .note { display: inline-flex; border-radius: var(--r-sm); }
   .note-body { white-space: pre-wrap; line-height: 1.6; }
   .copy {
     width: 34px; height: 34px; display: grid; place-items: center;
-    border-radius: 50%; color: var(--ink-3);
+    border-radius: var(--r-sm); color: var(--ink-3);
   }
 
   @media (max-width: 760px) {
-    .row { grid-template-columns: 44px minmax(0, 1fr) auto 34px; gap: 12px; padding: 12px 14px; }
+    .row { grid-template-columns: 40px minmax(0, 1fr) auto 34px; gap: 10px; padding: 10px 12px; }
     .flags { display: none; }
   }
 </style>

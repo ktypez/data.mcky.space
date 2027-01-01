@@ -30,31 +30,27 @@
 
 <style>
   .seg {
-    display: inline-flex; gap: 2px; padding: 3px; flex: none;
+    display: inline-flex; gap: 0; padding: 0; flex: none;
     max-width: 100%; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none;
-    border: 1px solid var(--line);
-    border-radius: var(--r-pill);
-    background: var(--sunk);
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / .06);
+    border-bottom: 1px solid var(--line);
+    background: transparent;
   }
   button {
-    position: relative; height: 30px; padding: 0 13px;
-    border-radius: var(--r-pill);
+    position: relative; height: 38px; padding: 0 14px;
+    border-radius: 0;
     color: var(--ink-3);
-    font-size: var(--fs-xs); font-weight: 500; white-space: nowrap;
+    font-size: var(--fs-sm); font-weight: 550; white-space: nowrap;
     display: inline-flex; align-items: center; gap: 6px;
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
   }
-  button:active { transform: scale(.96); }
   .seg::-webkit-scrollbar { display: none; }
   button { flex: none; }
   @media (hover: hover) {
-    button:hover { color: var(--ink); }
+    button:hover { color: var(--acc); }
   }
-  .on { background: var(--btn-face); color: var(--ink); }
+  .on { color: var(--ink); font-weight: 690; }
   .on::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    box-shadow: var(--btn-raised), 0 0 0 1px var(--line);
-    background: radial-gradient(circle at 8px 50%, var(--hl) 0 3px, var(--hl-soft) 3.5px 5px, transparent 5.5px);
+    content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 3px;
+    background: var(--acc); border-radius: 3px 3px 0 0;
   }
 </style>

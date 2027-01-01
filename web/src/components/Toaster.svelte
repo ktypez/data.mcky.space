@@ -23,7 +23,7 @@
     pointer-events: auto;
     display: inline-flex; align-items: center; gap: 9px;
     min-height: 40px; padding: 8px 16px 8px 10px;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-md);
     background: var(--ink); color: var(--paper);
     font-size: var(--fs-sm); font-weight: 500; text-align: left;
     box-shadow: var(--shadow-lg);

@@ -23,57 +23,48 @@
 <style>
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    height: 38px; padding: 0 16px;
-    border-radius: var(--r-pill);
+    height: 42px; padding: 0 16px;
+    border-radius: var(--r-md);
     border: 1px solid transparent;
-    font-size: var(--fs-sm); font-weight: 500; line-height: 1;
+    font-size: var(--fs-sm); font-weight: 610; line-height: 1;
     white-space: nowrap;
     transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-      box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+      box-shadow var(--dur) var(--ease);
   }
-  .btn.sm { height: 32px; padding: 0 12px; font-size: var(--fs-xs); gap: 6px; }
+  .btn.sm { height: 34px; padding: 0 12px; font-size: var(--fs-xs); gap: 6px; }
   .btn:disabled { opacity: .45; }
   .label { display: inline-flex; align-items: center; }
   .label.reserve { display: inline-grid; }
   .label.reserve > * { grid-area: 1 / 1; }
   .label.reserve .ghost { visibility: hidden; }
 
-  /* Tactile: lift on hover (pointer devices only), press in on tap. */
+  /* flat primary, red on hover like blood.so */
+  .solid { background: var(--ink); color: var(--paper); }
   @media (hover: hover) {
-    .btn:not(.ghost):hover:not(:disabled) { transform: translateY(-1px); }
+    .solid:hover:not(:disabled) { background: var(--acc); color: #fff; }
   }
-  .btn:active:not(:disabled) { transform: translateY(0) scale(.97); }
+  .solid:active:not(:disabled) { background: var(--acc); }
 
-  /* glossy dark pill */
-  .solid { background: var(--btn-gloss), var(--acc); color: var(--acc-ink); border-color: color-mix(in srgb, var(--acc) 80%, #000); box-shadow: var(--btn-solid); }
+  /* hairline outline */
+  .outline { background: var(--surface); color: var(--ink); border-color: var(--line-2); }
   @media (hover: hover) {
-    .solid:hover:not(:disabled) { background: var(--btn-gloss), color-mix(in srgb, var(--acc) 90%, var(--paper)); }
+    .outline:hover:not(:disabled) { border-color: var(--ink); }
   }
-  .solid:active:not(:disabled) { box-shadow: var(--btn-press); }
-
-  /* raised paper pill */
-  .outline { background: var(--btn-face); color: var(--ink); border-color: var(--line-2); box-shadow: var(--btn-raised); }
-  @media (hover: hover) {
-    .outline:hover:not(:disabled) { border-color: var(--ink-4); }
-  }
-  .outline:active:not(:disabled) { background: var(--sunk); box-shadow: var(--btn-press-soft); }
+  .outline:active:not(:disabled) { background: var(--surface-2); }
 
   .ghost { color: var(--ink-2); }
   @media (hover: hover) {
-    .ghost:hover:not(:disabled) { background: var(--sunk); color: var(--ink); }
+    .ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--acc); }
   }
-  .ghost:active:not(:disabled) { box-shadow: var(--btn-press-soft); }
 
-  .soft { background: var(--acc-soft); color: var(--acc-text); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 1px 2px rgb(20 18 12 / .06); }
+  .soft { background: var(--acc-soft); color: var(--acc-text); }
   @media (hover: hover) {
-    .soft:hover:not(:disabled) { background: color-mix(in srgb, var(--acc-soft) 80%, var(--acc)); }
+    .soft:hover:not(:disabled) { background: color-mix(in srgb, var(--acc-soft) 80%, var(--acc)); color: #fff; }
   }
-  .soft:active:not(:disabled) { box-shadow: var(--btn-press-soft); }
 
-  .danger { background: var(--btn-gloss), var(--danger); color: #fff; border-color: color-mix(in srgb, var(--danger) 80%, #000); box-shadow: var(--btn-solid); --sheen: rgb(255 255 255 / .35); }
+  .danger { background: var(--danger); color: #fff; }
   @media (hover: hover) {
-    .danger:hover:not(:disabled) { background: var(--btn-gloss), color-mix(in srgb, var(--danger) 88%, #000); }
+    .danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 88%, #000); }
   }
-  .danger:active:not(:disabled) { box-shadow: var(--btn-press); }
   :global([data-theme="dark"]) .danger { color: var(--paper); }
 </style>

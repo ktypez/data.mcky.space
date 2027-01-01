@@ -107,31 +107,31 @@
 {/if}
 
 <style>
-  .page { max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
-  .tools { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+  .page { max-width: var(--content-max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
+  .tools { display: flex; gap: 12px; align-items: center; margin-top: 4px; }
   .searching { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--ink-3); }
-  .searching b { color: var(--ink); font-weight: 500; }
+  .searching b { color: var(--ink); font-weight: 690; }
   .views { flex: none; min-width: 0; max-width: 100%; }
 
   .summary { display: flex; align-items: center; gap: 14px; margin: 18px 0 10px; font-size: var(--fs-sm); color: var(--ink-3); }
-  .summary b { color: var(--hl-ink); font-weight: 600; }
+  .summary b { color: var(--ink); font-weight: 690; }
   .reset { font-size: var(--fs-xs); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
   .sync { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-2xs); }
   .guest-hint { margin-left: auto; font-size: var(--fs-2xs); color: var(--ink-4); text-align: right; }
   .sync i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); animation: pulse 1.2s ease-in-out infinite; }
 
-  .card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: clip; transition: box-shadow var(--dur) var(--ease); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-card); overflow: clip; }
   .more { padding: 18px; text-align: center; font-size: var(--fs-xs); color: var(--ink-4); }
 
-  .skel { display: flex; align-items: center; gap: 16px; height: 72px; padding: 0 20px; border-bottom: 1px solid var(--line); }
-  .skel .a { width: 44px; height: 44px; border-radius: var(--r-sm); }
+  .skel { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+  .skel .a { width: 40px; height: 40px; border-radius: var(--r-sm); }
   .skel .l { flex: 1; display: flex; flex-direction: column; gap: 8px; }
   .skel i { display: block; height: 10px; border-radius: 6px; width: 46%; }
   .skel i + i { width: 28%; }
   .skel .a, .skel i { background: linear-gradient(90deg, var(--sunk), var(--surface-2), var(--sunk)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 
   .state { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 56px 24px; text-align: center; }
-  .state-ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--sunk); color: var(--ink-3); margin-bottom: 6px; }
+  .state-ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--sunk); color: var(--ink-3); margin-bottom: 6px; }
   .state-ic.warn { background: var(--warn-soft); color: var(--warn); }
   .state h3 { font-size: var(--fs-xl); }
   .state p { font-size: var(--fs-sm); color: var(--ink-3); margin-bottom: 10px; }
@@ -141,11 +141,11 @@
   .fab {
     position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(var(--tabbar-h) + 20px + env(safe-area-inset-bottom));
     z-index: 60; width: 56px; height: 56px; display: none; place-items: center;
-    border-radius: 50%; background: var(--btn-gloss), var(--ink); color: var(--paper);
-    box-shadow: var(--btn-solid-hover);
-    transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
+    border-radius: var(--r-md); background: var(--ink); color: var(--paper);
+    transition: background var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   }
-  .fab:active { transform: scale(.94); box-shadow: var(--btn-press), var(--btn-solid); }
+  @media (hover: hover) { .fab:hover { background: var(--acc); color: #fff; } }
+  .fab:active { transform: scale(.96); }
 
   @keyframes shimmer { to { background-position: -200% 0; } }
   @keyframes pulse { 50% { opacity: .3; } }

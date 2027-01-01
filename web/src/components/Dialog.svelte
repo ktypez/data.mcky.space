@@ -31,16 +31,16 @@
   }
   .dialog {
     width: min(100%, 400px); padding: 24px;
-    border: 1px solid var(--line); border-radius: var(--r-lg);
+    border: 1px solid var(--line-2); border-radius: var(--r-md);
     background: var(--surface); box-shadow: var(--shadow-lg);
     overflow: clip;
     outline: none;
     animation: pop var(--dur-slow) var(--ease-spring);
   }
-  .ic { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--sunk); color: var(--ink-2); }
+  .ic { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--sunk); color: var(--ink-2); }
   .ic.danger { background: var(--danger-soft); color: var(--danger); }
   .ic.warn { background: var(--warn-soft); color: var(--warn); }
-  h2 { margin-top: 16px; font-size: var(--fs-xl); }
+  h2 { margin-top: 16px; font-size: var(--fs-xl); font-weight: 815; }
   .text { margin-top: 6px; font-size: var(--fs-sm); color: var(--ink-2); }
   .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
   @keyframes fade { from { opacity: 0; } }

@@ -187,7 +187,7 @@
   .crumb .mono { font-size: var(--fs-2xs); }
   .detail-page { width: min(100% - 40px, 900px); margin: 0 auto; padding: 18px 0 40px; }
   .page-header { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
-  .back { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: var(--r-pill); color: var(--ink-2); font-size: var(--fs-sm); }
+  .back { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: var(--r-sm); color: var(--ink-2); font-size: var(--fs-sm); }
   @media (hover: hover) {
     .back:hover { background: var(--surface-2); color: var(--ink); }
   }

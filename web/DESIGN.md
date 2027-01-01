@@ -2,21 +2,21 @@
 name: DATA Ledger
 description: A private Thai customer ledger styled as a card index drawer — warm paper, ink text, one highlighter, read in seconds on a phone.
 colors:
-  paper: "#f7f6f2"
-  paper-dark: "#121211"
+  paper: "#ffffff"
+  paper-dark: "#121214"
   card-white: "#ffffff"
-  card-white-dark: "#1a1a18"
-  chalk-wash: "#fbfaf7"
-  well: "#f1efea"
-  rule: "#e8e6e0"
-  rule-strong: "#d9d6ce"
-  soft-carbon: "#141413"
-  soft-carbon-dark: "#f3f2ed"
-  graphite: "#4f4d48"
-  faint-ink: "#8a8882"
-  ghost-ink: "#b7b4ad"
-  accent-ink: "#141413"
-  accent-ink-dark: "#f3f2ed"
+  card-white-dark: "#121214"
+  chalk-wash: "#f7f7f8"
+  well: "#f1f1f3"
+  rule: "#dddde0"
+  rule-strong: "#c7c7ca"
+  soft-carbon: "#101011"
+  soft-carbon-dark: "#fafafa"
+  graphite: "#3a3a3f"
+  faint-ink: "#58585c"
+  ghost-ink: "#8e8e94"
+  accent-ink: "#dc1019"
+  accent-ink-dark: "#ff605e"
   accent-matcha: "#2f6b4a"
   accent-soda: "#2459b8"
   accent-sakura: "#b8436b"
@@ -26,25 +26,25 @@ colors:
   delete-red: "#c2412d"
 typography:
   display:
-    fontFamily: "Instrument Serif, Noto Serif Thai, ui-serif, Georgia, serif"
-    fontSize: "clamp(34px, 4.6vw, 52px)"
-    fontWeight: 400
-    lineHeight: 1.15
-    letterSpacing: "-0.01em"
+    fontFamily: "Inter Tight, Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 4.8vw, 58px)"
+    fontWeight: 815
+    lineHeight: 1.03
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Instrument Serif, Noto Serif Thai, ui-serif, Georgia, serif"
-    fontSize: "30px"
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "-0.015em"
+    fontFamily: "Inter Tight, Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(28px, 3.2vw, 40px)"
+    fontWeight: 815
+    lineHeight: 1.03
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Instrument Serif, Noto Serif Thai, ui-serif, Georgia, serif"
+    fontFamily: "Inter Tight, Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "22px"
-    fontWeight: 400
-    lineHeight: 1.15
+    fontWeight: 800
+    lineHeight: 1.1
   body:
     fontFamily: "Inter, Noto Sans Thai, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "14.5px"
+    fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.55
   body-secondary:
@@ -138,30 +138,26 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Card Index Drawer"**
+**Creative North Star: "The Crisp Index"** (inspired by [blood.so](https://blood.so))
 
-The system borrows a drawer's *structure*, not its props. Clients sit as index
-cards in one open drawer: tabbed dividers become the Ledger views, thin rules
-separate each card, stamped labels become badges, and a card's face is a photo
-or a monogram. Nothing is torn, textured or faux-aged — the drawer is a
-crisp, trustworthy web surface that happens to be organized the way a
-shopkeeper already files paper.
+A clean, dense directory: white ground, near-black ink, hairline rules and one
+red accent (`#dc1019`, dark `#ff605e`). Clients sit in a single hairline-separated
+index; tabbed dividers become the Ledger views with a 3px red underline, and a
+card's face is a photo or a monogram. Typography is tight Inter Tight for
+display + Inter for reading, with Noto Sans Thai at the same optical size and
+tabular numerals for counts, dates and coordinates.
 
-Warm paper and soft carbon ink carry the page. One highlighter (sunflower)
-does the marking: the active tab, the row you are on, the lower half of a page
-title, the focus ring. The rest is quiet, so a phone in the field can show a
-dozen clients without decoration competing with the address you need.
-
-The phone is the working tool, the desktop is the filing desk. Touch gets
-physical feedback — pills press in, confirmations ring out; a mouse gets a
-near-flat surface that shifts colour and lifts a single pixel at most.
+Red marks only: the active nav/tab, focus rings, hover edges and primary
+actions. The rest stays neutral so a phone in the field can show a dozen clients
+without decoration competing with the address you need.
 
 **Key Characteristics:**
-- One drawer, one accent: each palette tints the accent and highlighter only.
-- Serif names, sans everything else, Thai first-class in both.
-- Hairline rules and 8–22px corners; pills reserved for actions and badges.
-- Depth is a dial (`--elev` 0–2), not a fixed style: cards lift off paper.
-- Phone-tactile, desktop-flat; motion only on state change or confirmation.
+- One accent per screen; the four palettes swap accent and highlight while
+  paper, ink and rules stay neutral.
+- Inter Tight for names and page titles, Inter + Noto Sans Thai for everything else.
+- Hairline 1px rules, 4–14px corners, flat controls with crisp borders.
+- Depth is still a dial (`--elev` 0–2), but borders do most of the work.
+- Look-up speed wins: copy button on every row, keyword search always in reach.
 
 ## Colors
 

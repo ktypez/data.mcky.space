@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="description" content="สมุดทะเบียนลูกค้า ร้านค้า ที่อยู่ พิกัด และรูปภาพ" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -17,15 +17,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
     />
     <link rel="preconnect" href="https://data-api.fall3n.workers.dev" crossorigin />
     <title>DATA Ledger</title>
     <style>
       /* Pre-paint theme background on <html> so the fixed backdrop can layer
          above it without a transparent/white first frame. */
-      html[data-theme="dark"] { background: #121211; color-scheme: dark; }
-      html[data-theme="light"] { background: #f7f6f2; color-scheme: light; }
+      html[data-theme="dark"] { background: #121214; color-scheme: dark; }
+      html[data-theme="light"] { background: #ffffff; color-scheme: light; }
       html { background-color: var(--paper); }
     </style>
     <script>
@@ -38,7 +38,7 @@
           var el = document.documentElement;
           el.setAttribute('data-palette', p);
           el.setAttribute('data-theme', dark ? 'dark' : 'light');
-          el.style.setProperty('background-color', dark ? '#121211' : '#f7f6f2');
+          el.style.setProperty('background-color', dark ? '#121214' : '#ffffff');
           el.style.colorScheme = dark ? 'dark' : 'light';
           var look = JSON.parse(localStorage.getItem('ledger.settings.v2') || '{}');
           el.setAttribute('data-backdrop', look.backdrop === false ? 'off' : 'on');
