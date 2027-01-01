@@ -82,20 +82,20 @@ let paletteTimer: ReturnType<typeof setTimeout> | null = null
 type PaletteTokens = Record<'light' | 'dark', Record<string, string>>
 const PALETTE_TOKENS: Record<PaletteId, PaletteTokens> = {
   mochi: {
-    light: { '--acc': '#dc1019', '--acc-ink': '#ffffff', '--acc-soft': '#ffccc9', '--acc-text': '#dc1019', '--hl': '#dc1019', '--hl-soft': '#ffccc9', '--hl-ink': '#b00d14' },
-    dark: { '--acc': '#ff605e', '--acc-ink': '#121214', '--acc-soft': '#3a1a1a', '--acc-text': '#ff605e', '--hl': '#ff605e', '--hl-soft': '#3a1a1a', '--hl-ink': '#ff8b89' },
+    light: { '--acc': '#dc1019', '--acc-ink': '#ffffff', '--acc-soft': '#ffccc9', '--acc-text': '#dc1019' },
+    dark: { '--acc': '#ff605e', '--acc-ink': '#121214', '--acc-soft': '#3a1a1a', '--acc-text': '#ff605e' },
   },
   matcha: {
-    light: { '--acc': '#2f6b4a', '--acc-ink': '#fff', '--acc-soft': '#e5f0e9', '--acc-text': '#2f6b4a', '--hl': '#2f6b4a', '--hl-soft': '#e5f0e9', '--hl-ink': '#235239' },
-    dark: { '--acc': '#7cc49b', '--acc-ink': '#0f1f16', '--acc-soft': '#1b2a21', '--acc-text': '#8fd1ab', '--hl': '#7cc49b', '--hl-soft': '#1b2a21', '--hl-ink': '#8fd1ab' },
+    light: { '--acc': '#2f6b4a', '--acc-ink': '#fff', '--acc-soft': '#e5f0e9', '--acc-text': '#2f6b4a' },
+    dark: { '--acc': '#7cc49b', '--acc-ink': '#0f1f16', '--acc-soft': '#1b2a21', '--acc-text': '#8fd1ab' },
   },
   soda: {
-    light: { '--acc': '#2459b8', '--acc-ink': '#fff', '--acc-soft': '#e5edfa', '--acc-text': '#2459b8', '--hl': '#2459b8', '--hl-soft': '#e5edfa', '--hl-ink': '#1b458e' },
-    dark: { '--acc': '#82a9f2', '--acc-ink': '#0d1830', '--acc-soft': '#19243a', '--acc-text': '#99b9f5', '--hl': '#82a9f2', '--hl-soft': '#19243a', '--hl-ink': '#99b9f5' },
+    light: { '--acc': '#2459b8', '--acc-ink': '#fff', '--acc-soft': '#e5edfa', '--acc-text': '#2459b8' },
+    dark: { '--acc': '#82a9f2', '--acc-ink': '#0d1830', '--acc-soft': '#19243a', '--acc-text': '#99b9f5' },
   },
   sakura: {
-    light: { '--acc': '#b8436b', '--acc-ink': '#fff', '--acc-soft': '#f8e6ed', '--acc-text': '#b8436b', '--hl': '#b8436b', '--hl-soft': '#f8e6ed', '--hl-ink': '#8d3251' },
-    dark: { '--acc': '#ec92b2', '--acc-ink': '#2a0f19', '--acc-soft': '#321c25', '--acc-text': '#f2a6c1', '--hl': '#ec92b2', '--hl-soft': '#321c25', '--hl-ink': '#f2a6c1' },
+    light: { '--acc': '#b8436b', '--acc-ink': '#fff', '--acc-soft': '#f8e6ed', '--acc-text': '#b8436b' },
+    dark: { '--acc': '#ec92b2', '--acc-ink': '#2a0f19', '--acc-soft': '#321c25', '--acc-text': '#f2a6c1' },
   },
 }
 

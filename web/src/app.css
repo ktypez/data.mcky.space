@@ -1,211 +1,107 @@
 /* =====================================================================
-   DATA Ledger — design tokens
-   "Crisp index" inspired by blood.so: white ground, tight Inter Tight
-   display type, hairline rules, tabular numerals and one red accent.
-   Legacy palette ids (mochi/matcha/soda/sakura) swap the accent while
-   keeping saved preferences intact.
+   DATA Ledger — extensions on top of the MCKY brand tokens
+   (./mcky-brand.css, copied verbatim from Portal).
+
+   This file must NOT redefine a role the brand already owns
+   (type scale, neutrals, accent, radius, motion, base reset).
+   It only adds what the Ledger needs beyond the brand layer:
+
+     1. Palette swap      — legacy ids (mochi/matcha/soda/sakura) repoint
+                            the accent triad so saved preferences survive.
+     2. Look dials        — --elev and --r-scale are user settings here.
+     3. Ledger layout     — rail width, mobile tab bar height, card shadow.
+     4. Extra status roles the brand does not ship: warn / info / sun.
+     5. Control + utility helpers (.tap, .field-input, .serif, …).
    ===================================================================== */
 
+/* ----------------------------------------------------------- 1. palettes */
+/* mochi (default) IS the brand red; the others only repoint --acc*. */
+[data-palette="matcha"] { --acc: #2f6b4a; --acc-ink: #ffffff; --acc-soft: #e5f0e9; --acc-text: #2f6b4a; }
+[data-palette="soda"]   { --acc: #2459b8; --acc-ink: #ffffff; --acc-soft: #e5edfa; --acc-text: #2459b8; }
+[data-palette="sakura"] { --acc: #b8436b; --acc-ink: #ffffff; --acc-soft: #f8e6ed; --acc-text: #b8436b; }
+[data-theme="dark"][data-palette="matcha"] { --acc: #7cc49b; --acc-ink: #0f1f16; --acc-soft: #1b2a21; --acc-text: #8fd1ab; }
+[data-theme="dark"][data-palette="soda"]   { --acc: #82a9f2; --acc-ink: #0d1830; --acc-soft: #19243a; --acc-text: #99b9f5; }
+[data-theme="dark"][data-palette="sakura"] { --acc: #ec92b2; --acc-ink: #2a0f19; --acc-soft: #321c25; --acc-text: #f2a6c1; }
+
+/* --------------------------------------------------------- 2. look dials */
 :root {
-  /* type */
-  --font-sans: "Inter", "Noto Sans Thai", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Inter Tight", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-sans);
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-
-  --fs-2xs: 11px;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 30px;
-  --fs-3xl: clamp(34px, 4.8vw, 58px);
-
-  /* shape (settings → --r-scale): tighter than the paper era */
+  /* Settings → ความลึก (0…4 → 0…2) scales the Ledger card shadow. */
+  --elev: 1;
+  /* Settings → ขอบโค้ง (0…100 → 0.4…1.6). The brand ships a fixed radius
+     scale; the dial re-expresses the same brand steps times the factor. */
   --r-scale: 1;
   --r-xs: calc(4px * var(--r-scale));
   --r-sm: calc(6px * var(--r-scale));
   --r-md: calc(8px * var(--r-scale));
   --r-lg: calc(10px * var(--r-scale));
   --r-xl: calc(14px * var(--r-scale));
-  --r-pill: 999px;
-
-  /* elevation (settings → --elev 0…2): mostly flat, borders do the work */
-  --elev: 1;
-  --shadow-sm: 0 1px 2px rgb(16 16 17 / calc(0.04 * var(--elev)));
-  --shadow-md: 0 1px 2px rgb(16 16 17 / calc(0.04 * var(--elev))), 0 6px 16px -8px rgb(16 16 17 / calc(0.10 * var(--elev)));
-  --shadow-lg: 0 2px 6px rgb(16 16 17 / calc(0.05 * var(--elev))), 0 24px 56px -18px rgb(16 16 17 / calc(0.20 * var(--elev)));
-  --shadow-card: 0 1px 2px rgb(16 16 17 / calc(0.03 * var(--elev)));
-
-  /* motion */
-  --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
-  --dur-fast: 110ms;
-  --dur: 180ms;
-  --dur-slow: 320ms;
+}
 
-  /* layout */
+/* -------------------------------------------------------- 3. ledger layout */
+:root {
   --rail-w: 216px;
-  --topbar-h: 68px;
-  --content-max: 1192px;
   --tabbar-h: 0px;
-
-  /* neutrals — light (blood.so) */
-  --paper: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f7f7f8;
-  --sunk: #f1f1f3;
-  --line: #dddde0;
-  --line-2: #c7c7ca;
-  --ink: #101011;
-  --ink-2: #3a3a3f;
-  --ink-3: #58585c;
-  --ink-4: #8e8e94;
-  --scrim: rgb(16 16 17 / 0.32);
-
-  /* status */
-  --ok: #2f7d4f;      --ok-soft: #e7f3ea;
-  --warn: #a76a00;    --warn-soft: #fbf0d9;
-  --info: #2b62c4;    --info-soft: #e6eefb;
-  --danger: #dc1019;  --danger-soft: #ffccc9;
-  --sun: #b76e00;     --sun-soft: #fff2d4;
-
-  /* accent (palette) */
-  --acc: #dc1019;
-  --acc-ink: #ffffff;
-  --acc-soft: #ffccc9;
-  --acc-text: #dc1019;
-  --hl: #dc1019;
-  --hl-soft: #ffccc9;
-  --hl-ink: #b00d14;
-
-  /* flat controls, crisp borders, no gloss */
-  --btn-raised: none;
-  --btn-raised-hover: none;
-  --btn-solid: none;
-  --btn-solid-hover: none;
-  --btn-press: none;
-  --btn-press-soft: inset 0 1px 2px rgb(16 16 17 / .10);
-  --btn-gloss: none;
-  --btn-face: var(--surface-2);
-  --sheen: rgb(255 255 255 / .28);
-
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  accent-color: var(--acc);
-  color-scheme: light;
+  --shadow-card: 0 1px 2px rgb(16 16 17 / calc(0.03 * var(--elev)));
 }
-
 [data-theme="dark"] {
-  --paper: #121214;
-  --surface: #121214;
-  --surface-2: #1d1d21;
-  --sunk: #17171b;
-  --line: #36363b;
-  --line-2: #55555c;
-  --ink: #fafafa;
-  --ink-2: #d4d4d8;
-  --ink-3: #b1b1b6;
-  --ink-4: #7e7e86;
-  --scrim: rgb(0 0 0 / 0.6);
-
-  --ok: #6cc28c;      --ok-soft: #1c2c21;
-  --warn: #e3ad4b;    --warn-soft: #2e2615;
-  --info: #7fa8f0;    --info-soft: #18233a;
-  --danger: #ff605e;  --danger-soft: #3a1a1a;
-  --sun: #f6c843;     --sun-soft: #2d2714;
-
-  --acc: #ff605e;
-  --acc-ink: #121214;
-  --acc-soft: #3a1a1a;
-  --acc-text: #ff605e;
-  --hl: #ff605e;
-  --hl-soft: #3a1a1a;
-  --hl-ink: #ff8b89;
-
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / calc(0.3 * var(--elev)));
-  --shadow-md: 0 1px 2px rgb(0 0 0 / calc(0.3 * var(--elev))), 0 8px 22px -8px rgb(0 0 0 / calc(0.5 * var(--elev)));
-  --shadow-lg: 0 2px 6px rgb(0 0 0 / calc(0.3 * var(--elev))), 0 30px 70px -20px rgb(0 0 0 / calc(0.7 * var(--elev)));
   --shadow-card: 0 1px 2px rgb(0 0 0 / calc(0.2 * var(--elev)));
-  color-scheme: dark;
+}
+@media (max-width: 960px) {
+  :root { --tabbar-h: 60px; }
 }
 
-/* palettes: accent + highlight swap (blood.so red = mochi default) */
-[data-palette="matcha"] { --acc: #2f6b4a; --acc-ink: #fff; --acc-soft: #e5f0e9; --acc-text: #2f6b4a; --hl: #2f6b4a; --hl-soft: #e5f0e9; --hl-ink: #235239; }
-[data-palette="soda"]   { --acc: #2459b8; --acc-ink: #fff; --acc-soft: #e5edfa; --acc-text: #2459b8; --hl: #2459b8; --hl-soft: #e5edfa; --hl-ink: #1b458e; }
-[data-palette="sakura"] { --acc: #b8436b; --acc-ink: #fff; --acc-soft: #f8e6ed; --acc-text: #b8436b; --hl: #b8436b; --hl-soft: #f8e6ed; --hl-ink: #8d3251; }
-[data-theme="dark"][data-palette="matcha"] { --acc: #7cc49b; --acc-ink: #0f1f16; --acc-soft: #1b2a21; --acc-text: #8fd1ab; --hl: #7cc49b; --hl-soft: #1b2a21; --hl-ink: #8fd1ab; }
-[data-theme="dark"][data-palette="soda"]   { --acc: #82a9f2; --acc-ink: #0d1830; --acc-soft: #19243a; --acc-text: #99b9f5; --hl: #82a9f2; --hl-soft: #19243a; --hl-ink: #99b9f5; }
-[data-theme="dark"][data-palette="sakura"] { --acc: #ec92b2; --acc-ink: #2a0f19; --acc-soft: #321c25; --acc-text: #f2a6c1; --hl: #ec92b2; --hl-soft: #321c25; --hl-ink: #f2a6c1; }
-
-/* ------------------------------------------------------------------ base */
-*, *::before, *::after { box-sizing: border-box; }
-html {
-  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
-  scrollbar-gutter: stable;
-  background: var(--paper);
+/* ------------------------------------------------- 4. extra status roles */
+/* Brand ships ok/danger only. These three are Ledger-specific and kept in
+   the same role/soft pairing. Hue is ≥15° from MCKY red (brand rule). */
+:root {
+  --warn:       #a76a00;  --warn-soft:  #fbf0d9;   /* pending / attention   */
+  --info:       #2b62c4;  --info-soft:  #e6eefb;   /* neutral information   */
+  --sun:        #b76e00;  --sun-soft:   #fff2d4;   /* note marker (admin)   */
 }
-html, body { margin: 0; }
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--fs-md);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  min-height: 100dvh;
-  /* clip (not hidden): stops sideways scroll without creating a scroll
-     container, so the document scrolls and sticky rail/top bar still work */
-  overflow-x: clip;
+[data-theme="dark"] {
+  --warn:       #e3ad4b;  --warn-soft:  #2e2615;
+  --info:       #7fa8f0;  --info-soft:  #18233a;
+  --sun:        #f6c843;  --sun-soft:   #2d2714;
 }
-/* Layers mark <html> with .layer-open for keyboard routing; background scroll is intercepted in layers.ts without mutating root overflow. */
 
-h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--ink); line-height: 1.1; letter-spacing: -.025em; }
-p { margin: 0; }
-a { color: inherit; }
-a:hover { color: var(--acc); }
-img { display: block; max-width: 100%; }
-button, input, textarea, select { font: inherit; letter-spacing: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; padding: 0; }
-button:disabled { cursor: default; }
-a, button, [role="button"], input, select, textarea, summary, label {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 3px; }
-::selection { background: var(--hl-soft); color: var(--ink); }
-
-.serif { font-family: var(--font-serif); font-weight: 800; letter-spacing: -.025em; }
+/* ------------------------------------------------------------ 5. helpers */
+.serif { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; }
 .mono { font-family: var(--font-mono); }
 .tnum { font-variant-numeric: tabular-nums; }
 .muted { color: var(--ink-3); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+a:hover { color: var(--acc); }
+a, button, [role="button"], input, select, textarea, summary, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: var(--font-body, var(--font-sans));
+  text-rendering: optimizeLegibility;
+  /* clip (not hidden): stops sideways scroll without creating a scroll
+     container, so the document scrolls and sticky rail/top bar still work */
+  overflow-x: clip;
+}
 
-/* ---------------------------------------------------------- tactile bits */
 /* Light sweep across solid buttons (disabled when Settings → เอฟเฟกต์ is off). */
 html[data-effects="on"] .fx-shine { position: relative; overflow: clip; isolation: isolate; }
 html[data-effects="on"] .fx-shine::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(110deg, transparent 32%, var(--sheen) 50%, transparent 68%);
+  background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / .28) 50%, transparent 68%);
   transform: translateX(-120%);
 }
 @media (hover: hover) {
   html[data-effects="on"] .fx-shine:hover:not(:disabled)::after { transform: translateX(120%); transition: transform .8s var(--ease); }
 }
-/* Round icon buttons: lift into a little raised disc on hover, press in on tap. */
-.tap {
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
+/* Icon buttons: soft fill + accent on hover, sunk on tap. */
+.tap { transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
 @media (hover: hover) {
   .tap:hover:not(:disabled) { background: var(--surface-2); color: var(--acc); }
 }
 .tap:active:not(:disabled) { background: var(--sunk); }
 
-/* text inputs share one look */
+/* Text inputs share one look. */
 .field-input {
   width: 100%;
   min-height: 42px;
@@ -219,24 +115,12 @@ html[data-effects="on"] .fx-shine::after {
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .field-input::placeholder { color: var(--ink-4); }
-.field-input:focus { border-color: var(--acc); box-shadow: 0 0 0 2px var(--hl-soft); }
+.field-input:focus { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc-soft); }
 input { caret-color: var(--acc); }
 textarea.field-input { resize: vertical; min-height: 88px; line-height: 1.5; }
 
-/* scrollbars */
-* { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
-}
-
 /* Leaflet container inherits our type */
 .leaflet-container { font-family: var(--font-sans); background: var(--sunk); }
-
-/* Mobile: bottom tab bar replaces the rail. */
-@media (max-width: 960px) {
-  :root { --tabbar-h: 60px; }
-}
 
 /* Mobile & coarse-pointer safeguards (desktop layout unchanged). */
 @media (max-width: 767px), (pointer: coarse) {

@@ -80,7 +80,7 @@
 
 <style>
   .page { max-width: 720px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 96px; }
-  .group { margin: 24px 0 8px 4px; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); }
+  .group { margin: 24px 0 8px 4px; font-family: var(--font-body, var(--font-sans)); font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); }
   .card {
     border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
     box-shadow: var(--shadow-card); overflow: clip; contain: layout paint;

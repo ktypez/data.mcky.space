@@ -77,6 +77,23 @@ rounded:
 
 # Design System: DATA Ledger
 
+## Token source
+
+The Ledger does not own its primitives. `src/mcky-brand.css` is a **verbatim
+copy** of Portal's `src/styles/mcky-brand.css` (see Portal `docs/design-tokens.md`)
+and is imported first in `main.ts`. `src/app.css` only extends it and must never
+redefine a brand role. When the brand file changes upstream, copy it over again.
+
+`src/app.css` adds only:
+
+| Extension | Why the brand does not ship it |
+| --- | --- |
+| Palette swap (`mochi/matcha/soda/sakura`) | Ledger-only preference; repoints `--acc*` so saved choices survive |
+| `--elev`, `--r-scale` | Ledger-only Settings dials; re-express brand radius steps |
+| `--rail-w`, `--tabbar-h`, `--shadow-card` | Ledger layout (rail, mobile tab bar) |
+| `--warn*`, `--info*`, `--sun*` | Status roles beyond ok/danger (note marker, attention) |
+| `.tap`, `.field-input`, `.fx-shine`, `.serif`… | Helpers built from roles, no literals |
+
 ## Overview
 
 **Creative North Star: "The Crisp Index"** (inspired by [blood.so](https://blood.so))
@@ -105,8 +122,8 @@ without decoration competing with the address you need.
 ### Primary
 
 One accent is active at a time. The palette name is the user-facing vocabulary
-(Settings → พาเลต), and only `--acc`, `--acc-ink`, `--acc-soft`, `--acc-text`,
-`--hl`, `--hl-soft` and `--hl-ink` change with it.
+(Settings → พาเลต), and only the `--acc`, `--acc-ink`, `--acc-soft` and `--acc-text` roles
+change with it.
 
 - **Blood Red** (`#dc1019`, dark `#ff605e`): the default palette.
 - **Matcha Leaf** (`#2f6b4a`), **Soda Sky** (`#2459b8`), **Sakura Petal**
@@ -130,12 +147,15 @@ amber for note markers and warnings, red for destructive actions.
 **The Accent-Only Palette Rule.** A palette changes the accent only. Paper,
 card, ink and rules stay neutral in every palette.
 
+**The Brand-First Rule.** Never write a brand value as a literal in a
+component; use the role. Never alias a brand role under a second name.
+
 **The Red-Marks Rule.** The accent marks active state, focus and hover; it is
 never a large background fill.
 
 ## Typography
 
-Inter Tight (with Noto Sans Thai) names things — pages, shops, record titles —
+`--font-display` (Inter Tight with Noto Sans Thai) names things — pages, shops, record titles —
 while Inter + Noto Sans Thai does the reading. Thai is first-class in both.
 
 **The Thai-Leading Rule.** Never set Thai body below 1.5 line-height; 1.55 is
@@ -146,7 +166,7 @@ the house value.
 ## Layout
 
 A fixed 216px rail on desktop and a 60px bottom tab bar below 960px. The
-content column caps at 1192px, with `clamp(16px, 4vw, 40px)` side padding and
+content column caps at 1120px (`--content-max`), with `clamp(16px, 4vw, 40px)` side padding and
 a 68px top bar holding the search field.
 
 The Ledger is one bordered card containing hairline-separated rows, each at

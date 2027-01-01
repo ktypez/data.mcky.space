@@ -51,7 +51,7 @@
   @media (hover: hover) {
     .sq:hover { border-color: var(--ink-4); color: var(--ink); }
   }
-  .sq:active { transform: scale(.95); box-shadow: var(--btn-press-soft); }
+  .sq:active { background: var(--surface-2); }
   .fb { font-size: var(--fs-xs); color: var(--ok); }
   .fb.fail { color: var(--danger); }
   .here { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 500; color: var(--acc-text); }

@@ -37,7 +37,7 @@
     color: var(--ink-3);
     transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
-  .search:focus-within { border-color: var(--acc); box-shadow: 0 0 0 2px var(--hl-soft); }
+  .search:focus-within { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc-soft); }
   .search:focus-within > :global(svg) { color: var(--acc); }
   input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--ink); font-size: var(--fs-md); }
   input::placeholder { color: var(--ink-4); }

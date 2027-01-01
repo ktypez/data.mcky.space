@@ -18,11 +18,10 @@
     { n: '--paper', label: 'Paper' }, { n: '--surface', label: 'Surface' }, { n: '--surface-2', label: 'Surface · 2' }, { n: '--sunk', label: 'Sunken' },
     { n: '--ink', label: 'Ink' }, { n: '--ink-2', label: 'Ink · 2' }, { n: '--ink-3', label: 'Ink · 3' }, { n: '--ink-4', label: 'Ink · 4' },
     { n: '--line', label: 'Line' }, { n: '--line-2', label: 'Line · 2' },
-    { n: '--acc', label: 'Accent' }, { n: '--acc-soft', label: 'Accent · soft' }, { n: '--acc-text', label: 'Accent · text' },
-    { n: '--hl', label: 'Highlight' }, { n: '--hl-soft', label: 'Highlight · soft' }, { n: '--hl-ink', label: 'Highlight · text' },
+    { n: '--acc', label: 'Accent' }, { n: '--acc-ink', label: 'Accent · ink' }, { n: '--acc-soft', label: 'Accent · soft' }, { n: '--acc-text', label: 'Accent · text' },
     { n: '--ok', label: 'OK' }, { n: '--warn', label: 'Warn' }, { n: '--info', label: 'Info' }, { n: '--danger', label: 'Danger' }, { n: '--sun', label: 'Sun' },
   ]
-  const TYPE = ['--fs-3xl', '--fs-2xl', '--fs-xl', '--fs-lg', '--fs-md', '--fs-sm', '--fs-xs', '--fs-2xs']
+  const TYPE = ['--fs-display', '--fs-xl', '--fs-lg', '--fs-md', '--fs-sm', '--fs-xs', '--fs-2xs']
 
   let vals = $state<Record<string, string>>({})
   function read() {
@@ -75,7 +74,7 @@
   <section class="block">
     <h2 class="serif">Type</h2>
     <div class="type">
-      <p class="serif" style="font-size:var(--fs-3xl)">สมุดทะเบียน · Ledger</p>
+      <p class="serif" style="font-size:var(--fs-display)">สมุดทะเบียน · Ledger</p>
       {#each TYPE as t (t)}<div class="type-row"><code>{t}</code><span style="font-size:var({t})">ลูกค้า ร้านค้า ที่อยู่ 0123</span></div>{/each}
     </div>
   </section>
@@ -105,9 +104,9 @@
   .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .back { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink-2); font-size: var(--fs-xs); font-weight: 500; text-decoration: none; }
   @media (hover: hover) { .back:hover { background: var(--sunk); color: var(--ink); } }
-  .back:active { box-shadow: var(--btn-press-soft); }
+  .back:active { background: var(--surface-2); }
   .block { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); contain: layout paint; }
-  .block h2 { font-size: var(--fs-2xl); margin-bottom: 18px; }
+  .block h2 { font-size: var(--fs-xl); margin-bottom: 18px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
   .tok { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
   .sw { width: 42px; height: 42px; flex: none; border-radius: var(--r-sm); border: 1px solid var(--line); }

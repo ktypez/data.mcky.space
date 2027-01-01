@@ -211,7 +211,7 @@
   .count { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border-radius: var(--r-pill); background: rgb(0 0 0 / .5); color: #fff; font-size: var(--fs-2xs); }
 
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
-  .title { margin-top: 12px; font-size: var(--fs-2xl); line-height: 1.15; letter-spacing: -0.015em; word-break: break-word; }
+  .title { margin-top: 12px; font-size: var(--fs-xl); line-height: 1.1; letter-spacing: -0.03em; word-break: break-word; }
   .subtitle { margin-top: 4px; font-size: var(--fs-sm); color: var(--ink-2); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 

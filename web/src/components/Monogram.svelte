@@ -13,7 +13,7 @@
     border-radius: var(--r-sm);
     background: hsl(var(--h) 45% 92%);
     color: hsl(var(--h) 35% 32%);
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     line-height: 1;
   }
   :global([data-theme="dark"]) .mono { background: hsl(var(--h) 22% 20%); color: hsl(var(--h) 45% 78%); }
