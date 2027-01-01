@@ -61,7 +61,9 @@ export class MckySso {
     redirectUri?: string,
     scopes = 'openid profile email',
   ) {
-    this.redirectUri = redirectUri ?? `${window.location.origin}${window.location.pathname}`
+    // Portal only allows the app root as redirect_uri; `login(returnTo)`
+    // remembers the exact destination in sessionStorage instead.
+    this.redirectUri = redirectUri ?? `${window.location.origin}/`
     this.scopes = scopes
   }
 
