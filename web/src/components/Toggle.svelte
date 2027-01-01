@@ -11,7 +11,6 @@
     position: relative; flex: none;
     width: 40px; height: 24px; border-radius: var(--r-pill);
     background: var(--line-2);
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / .14);
     transition: background var(--dur) var(--ease);
   }
   .toggle:active i { width: 22px; }
@@ -19,8 +18,8 @@
   i {
     position: absolute; top: 3px; left: 3px;
     width: 18px; height: 18px; border-radius: 50%;
-    background: linear-gradient(180deg, #fff, #f1f0ec); box-shadow: 0 1px 1px rgb(0 0 0 / .12), 0 2px 5px rgb(0 0 0 / .18);
-    transition: transform var(--dur) var(--ease-spring), width var(--dur-fast) var(--ease);
+    background: var(--surface);
+    transition: transform var(--dur) var(--ease), width var(--dur-fast) var(--ease);
   }
   .on { background: var(--acc); }
   .on i { transform: translateX(16px); background: var(--acc-ink); }

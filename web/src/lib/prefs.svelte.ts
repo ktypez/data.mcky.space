@@ -76,7 +76,7 @@ export const prefs = $state({
 
 const media = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null
 const loadedFonts = new Set<string>()
-const applied = { palette: '', theme: '', elev: '', radius: '', font: '' }
+const applied = { palette: '', theme: '', elev: '', radius: '', font: '', effects: '' }
 let paletteTimer: ReturnType<typeof setTimeout> | null = null
 
 type PaletteTokens = Record<'light' | 'dark', Record<string, string>>
@@ -143,6 +143,8 @@ export function applyPrefs(): void {
   const f = FONTS.find((x) => x.id === s.font) ?? FONTS[0]
   ensureFont(f.href)
   if (applied.font !== f.stack) { el.style.setProperty('--font-body', f.stack); applied.font = f.stack }
+  const effects = s.effects ? 'on' : 'off'
+  if (applied.effects !== effects) { el.dataset.effects = effects; applied.effects = effects }
   const meta = document.querySelector('meta[name="theme-color"]')
   const color = resolved === 'dark' ? '#121214' : '#FFFFFF'
   if (meta?.getAttribute('content') !== color) meta?.setAttribute('content', color)
